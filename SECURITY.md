@@ -27,7 +27,7 @@ Do not publish credentials, customer data, or exploit details in public issues. 
 - Review database grants and connection TLS for the actual provider.
 - Add an operational retention/cleanup policy for rate-limit and audit records.
 - Commit a dependency lockfile and switch CI/container installs to `npm ci`.
-- Complete dependency vulnerability scanning and scheduled updates.
+- Review results from the newly added `npm audit --audit-level=high` CI step and scheduled CodeQL workflow; configure dependency update automation after repository ownership settings are confirmed.
 - Evaluate a restrictive Content Security Policy after validating Next.js script/style requirements.
 - CI tests cover the public lead API against PostgreSQL, same-origin rejection, consent validation/versioning, rate limiting, CMS safe rendering, and role capability helpers. CI also verifies that the runtime database role cannot insert privileged admin accounts.
 - Still test session revocation, login/logout cookie behaviour, unauthenticated admin API denial, and full role boundaries in a deployed test environment.
