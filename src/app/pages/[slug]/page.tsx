@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { PageIntro } from "@/components/page-intro";
 import { ContentBlocks } from "@/components/content-blocks";
 import { getPublishedPage } from "@/lib/content";
+import { createPageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -10,7 +11,7 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
   const {slug}=await params;const page=await getPublishedPage(slug);
   if(!page)return {};
   const seo=page.seo||{};
-  return {title:typeof seo.title==="string"?seo.title:page.title,description:typeof seo.description==="string"?seo.description:page.summary};
+  return createPageMetadata(typeof seo.title==="string"?seo.title:page.title,typeof seo.description==="string"?seo.description:page.summary,"/pages/"+slug);
 }
 
 export default async function CmsPage({params}:{params:Promise<{slug:string}>}){
