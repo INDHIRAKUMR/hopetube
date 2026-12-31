@@ -36,10 +36,10 @@ Never put production secrets in Git, Docker images, build args, screenshots, or 
 7. Deploy one application instance behind HTTPS.
 8. Confirm `GET /api/health` reports database readiness.
 9. Create the first owner account from a trusted terminal using `ADMIN_DATABASE_URL` and `npm run admin:create`.
-9. Sign in at `/admin/login`; verify owner-only publishing controls.
-10. Submit a test enquiry using non-personal test data; verify persistence, admin visibility, status updates, and audit entries.
-11. Verify rate limits, origin rejection, unauthenticated admin API denial, and role restrictions.
-12. Complete legal content, contact-channel verification, notification integration, accessibility review, and browser testing before launch.
+10. Sign in at `/admin/login`; verify owner-only publishing controls.
+11. Submit a test enquiry using non-personal test data; verify persistence, admin visibility, status updates, and audit entries.
+12. Verify rate limits, origin rejection, unauthenticated admin API denial, and role restrictions.
+13. Complete legal content, contact-channel verification, notification integration, accessibility review, and browser testing before launch.
 
 ## Local Docker Compose
 
@@ -57,6 +57,25 @@ docker compose up --build -d
 ```
 
 The database is not published on the host port. The web container receives only the runtime account. Existing volumes do not rerun initialisation scripts; apply migrations and grants using a controlled database-admin session.
+
+To create the first local admin, open a shell in the web container and run the bootstrap script with the database-owner connection. Use URL-safe database passwords and enter secrets interactively:
+
+```bash
+docker compose exec web sh
+read -r -s -p "Database owner password: " DB_ADMIN_PASSWORD
+echo
+export ADMIN_DATABASE_URL="postgresql://dofacle_admin:${DB_ADMIN_PASSWORD}@database:5432/dofacle"
+unset DB_ADMIN_PASSWORD
+read -r -p "Admin email: " ADMIN_EMAIL
+read -r -s -p "New admin password (16+ characters): " ADMIN_PASSWORD
+echo
+export ADMIN_EMAIL ADMIN_PASSWORD ADMIN_NAME="DOFACLE Owner" ADMIN_ROLE="owner"
+npm run admin:create
+unset ADMIN_PASSWORD ADMIN_DATABASE_URL
+exit
+```
+
+Replace the database name and role if you changed the example values. The privileged URL exists only in this one-off container shell and is not part of the web service environment.
 
 The Docker health check requires a configured, reachable database. The app port is bound to loopback; put a trusted HTTPS reverse proxy in front of it.
 
