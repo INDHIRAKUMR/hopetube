@@ -75,7 +75,7 @@ No email/CRM notification provider is configured. Leads are stored in the admin 
 
 ## Editorial workflow
 
-The CMS supports draft/review/published/archived entries, JSON content, SEO metadata, editor attribution, revision snapshots, audit events, draft preview, and owner-controlled publishing. Published page entries render at `/pages/[slug]` through a safe block renderer (headings, paragraphs, lists, callouts, and approved links; no arbitrary HTML). The homepage and service pages remain source-managed in `src/app` and `src/data/services.ts`. Media metadata, navigation, and global settings have schema foundations but do not yet have upload/editor interfaces; media storage provider selection remains open.
+The CMS provides a structured page editor (headings, paragraphs, lists, callouts, and approved CTA links), SEO title/description fields, draft preview, revision snapshots, audit events, and owner-controlled publishing. Published page entries render at `/pages/[slug]` through a safe block renderer; arbitrary HTML is not accepted. Other content types remain reserved in the data model until public renderers exist. The homepage and service pages remain source-managed in `src/app` and `src/data/services.ts`. Media metadata, navigation, and global settings have schema foundations but do not yet have upload/editor interfaces; media storage provider selection remains open.
 
 ## Legal and launch safeguards
 
