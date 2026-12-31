@@ -18,7 +18,7 @@ export async function GET() {
   const admin = await getAdminSession();
   if (!admin || !canManageContent(admin.role)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   const result = await db.query("SELECT id,content_type,title,slug,summary,body,seo,status,updated_at,published_at FROM content_entries ORDER BY updated_at DESC LIMIT 200");
-  return NextResponse.json({ items: result.rows });
+  return NextResponse.json({ items: result.rows }, { headers: { 'Cache-Control': 'no-store' } });
 }
 
 export async function POST(request: NextRequest) {
