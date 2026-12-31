@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PageIntro } from "@/components/page-intro";
 
-export const metadata: Metadata = { title: "About", description: "Learn about the principles behind DOFACLE's technology and digital engineering approach." };
+export const metadata = createPageMetadata("About", "Learn about the principles behind DOFACLE's technology and digital engineering approach.", "/about");
 
 const values = [
   ["Clarity", "Make the problem, trade-offs, and next step understandable."],
