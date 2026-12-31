@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { getService, services } from "../src/data/services";
+import { createPageMetadata } from "../src/lib/seo";
 
 test("service slugs are unique and URL-safe", () => {
   const slugs = services.map((service) => service.slug);
@@ -25,7 +26,6 @@ test("service lookup returns a matching record and rejects unknown slugs", () =>
   assert.equal(getService("not-a-real-service"), undefined);
 });
 
-import { createPageMetadata } from "../src/lib/seo";
 
 test("page metadata includes canonical and route-specific social URL", () => {
   const metadata = createPageMetadata("Solutions", "Capability overview", "/solutions");
