@@ -48,7 +48,7 @@ npm run check
 2. Apply `database/schema.sql` using a migration/admin database role.
 3. Create an application database role with only required permissions. Do not use the database owner account in the web application.
 4. Copy `.env.example` to `.env.local` and configure `DATABASE_URL`, `DATABASE_SSL` if required, `RATE_LIMIT_SECRET` (at least 32 random characters), and `SITE_URL` (exact deployed origin, no trailing slash).
-5. Configure the deployment proxy to set a trusted `x-real-ip` header. Do not expose the app directly to untrusted forwarding headers.
+5. Configure the deployment proxy to overwrite a trusted `x-real-ip` header. The application ignores other forwarding headers; do not expose the origin directly to untrusted clients.
 6. Create the first owner account from a secure terminal. Do not put credentials in source control or CI logs:
 
 ```bash
