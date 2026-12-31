@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { services } from "@/data/services";
 import { db } from "@/lib/db";
 
+export const dynamic = "force-dynamic";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = "https://dofacle.com";
   const routes = ["", "/solutions", "/work", "/about", "/contact", ...services.map((service) => `/solutions/${service.slug}`)];
