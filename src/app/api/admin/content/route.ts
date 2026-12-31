@@ -38,6 +38,7 @@ export async function POST(request: NextRequest) {
        RETURNING id,content_type,title,slug,status,updated_at`,
       [item.contentType,item.title,item.slug,item.summary,JSON.stringify(item.body),JSON.stringify(item.seo),item.status,admin.id],
     );
+    await db.query("INSERT INTO content_revisions (content_entry_id,snapshot,changed_by) SELECT id,jsonb_build_object('contentType',content_type,'title',title,'slug',slug,'summary',summary,'body',body,'seo',seo,'status',status),$2 FROM content_entries WHERE id=$1", [result.rows[0].id,admin.id]);
     await db.query("INSERT INTO audit_logs (actor_user_id,action,resource_type,resource_id) VALUES ($1,'content.create','content_entry',$2)", [admin.id,result.rows[0].id]);
     return NextResponse.json({ item: result.rows[0] }, { status: 201 });
   } catch {
