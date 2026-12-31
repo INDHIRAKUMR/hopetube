@@ -1,0 +1,52 @@
+import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
+import { db } from "@/lib/db";
+import { getAdminSession, canManageContent } from "@/lib/admin-auth";
+
+const updateSchema = z.object({
+  title: z.string().trim().min(2).max(180).optional(),
+  slug: z.string().trim().min(2).max(180).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).optional(),
+  summary: z.string().trim().max(500).optional(),
+  body: z.record(z.string(), z.unknown()).optional(),
+  seo: z.record(z.string(), z.unknown()).optional(),
+  status: z.enum(["draft","review","published","archived"]).optional(),
+});
+
+export async function PATCH(request: NextRequest, context: { params: Promise<{ id: string }> }) {
+  const admin = await getAdminSession();
+  if (!admin || !canManageContent(admin.role)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (request.headers.get("origin") !== process.env.SITE_URL) return NextResponse.json({ error: "Request origin could not be verified." }, { status: 403 });
+  const { id } = await context.params;
+  let raw: unknown;
+  try { raw = await request.json(); } catch { return NextResponse.json({ error: "Invalid request." }, { status: 400 }); }
+  const parsed = updateSchema.safeParse(raw);
+  if (!parsed.success) return NextResponse.json({ error: "Please check the supplied fields." }, { status: 400 });
+  if (parsed.data.status === "published" && admin.role !== "owner") return NextResponse.json({ error: "Only an owner can publish content." }, { status: 403 });
+  const patch = parsed.data;
+  try {
+    const result = await db.query(
+      `UPDATE content_entries SET
+       title=COALESCE($2,title), slug=COALESCE($3,slug), summary=COALESCE($4,summary),
+       body=COALESCE($5::jsonb,body), seo=COALESCE($6::jsonb,seo),
+       status=COALESCE($7,status), updated_by=$8, updated_at=now(),
+       published_by=CASE WHEN $7='published' THEN $8 ELSE published_by END,
+       published_at=CASE WHEN $7='published' THEN COALESCE(published_at,now()) ELSE published_at END
+       WHERE id=$1 RETURNING id,content_type,title,slug,status,updated_at`,
+      [id,patch.title ?? null,patch.slug ?? null,patch.summary ?? null,patch.body ? JSON.stringify(patch.body) : null,patch.seo ? JSON.stringify(patch.seo) : null,patch.status ?? null,admin.id],
+    );
+    if (!result.rowCount) return NextResponse.json({ error: "Content not found." }, { status: 404 });
+    await db.query("INSERT INTO audit_logs (actor_user_id,action,resource_type,resource_id) VALUES ($1,'content.update','content_entry',$2)", [admin.id,id]);
+    return NextResponse.json({ item: result.rows[0] });
+  } catch { return NextResponse.json({ error: "Content could not be updated." }, { status: 409 }); }
+}
+
+export async function DELETE(request: NextRequest, context: { params: Promise<{ id: string }> }) {
+  const admin = await getAdminSession();
+  if (!admin || admin.role !== "owner") return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (request.headers.get("origin") !== process.env.SITE_URL) return NextResponse.json({ error: "Request origin could not be verified." }, { status: 403 });
+  const { id } = await context.params;
+  const result = await db.query("DELETE FROM content_entries WHERE id=$1 RETURNING id", [id]);
+  if (!result.rowCount) return NextResponse.json({ error: "Content not found." }, { status: 404 });
+  await db.query("INSERT INTO audit_logs (actor_user_id,action,resource_type,resource_id) VALUES ($1,'content.delete','content_entry',$2)", [admin.id,id]);
+  return NextResponse.json({ deleted: true });
+}
