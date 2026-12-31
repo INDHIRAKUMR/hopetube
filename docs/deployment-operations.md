@@ -70,7 +70,7 @@ read -r -p "Admin email: " ADMIN_EMAIL
 read -r -s -p "New admin password (16+ characters): " ADMIN_PASSWORD
 echo
 export ADMIN_EMAIL ADMIN_PASSWORD ADMIN_NAME="DOFACLE Owner" ADMIN_ROLE="owner"
-npm run admin:create
+node scripts/create-admin.mjs
 unset ADMIN_PASSWORD ADMIN_DATABASE_URL
 exit
 ```
