@@ -8,7 +8,7 @@ export function ContactForm() {
   const [values,setValues] = useState(initial);
   const [status,setStatus] = useState<"idle"|"sending"|"success"|"error">("idle");
   const [message,setMessage] = useState("");
-  const update = (key: keyof typeof initial, value: string | boolean) => setValues((current)=>({...current,[key]:value}));
+  const update = <K extends keyof typeof initial,>(key: K, value: (typeof initial)[K]) => setValues((current)=>({...current,[key]:value}));
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
