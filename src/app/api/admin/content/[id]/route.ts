@@ -24,6 +24,9 @@ export async function PATCH(request: NextRequest, context: { params: Promise<{ i
   if (!parsed.success) return NextResponse.json({ error: "Please check the supplied fields." }, { status: 400 });
   if (parsed.data.status === "published" && admin.role !== "owner") return NextResponse.json({ error: "Only an owner can publish content." }, { status: 403 });
   const patch = parsed.data;
+  const current = await db.query<{status:string}>("SELECT status FROM content_entries WHERE id=$1", [id]);
+  if (!current.rowCount) return NextResponse.json({ error: "Content not found." }, { status: 404 });
+  if (current.rows[0].status === "published" && admin.role !== "owner") return NextResponse.json({ error: "Only an owner can edit published content." }, { status: 403 });
   try {
     const result = await db.query(
       `UPDATE content_entries SET
