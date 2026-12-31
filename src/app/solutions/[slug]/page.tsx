@@ -3,12 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageIntro } from "@/components/page-intro";
 import { getService, services } from "@/data/services";
+import { createPageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() { return services.map((service) => ({ slug: service.slug })); }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params; const service = getService(slug);
-  return service ? { title: service.title, description: service.summary } : {};
+  return service ? createPageMetadata(service.title, service.summary, "/solutions/" + slug) : {};
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
