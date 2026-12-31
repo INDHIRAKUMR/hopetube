@@ -12,8 +12,10 @@ export async function POST(request: NextRequest) {
   if (!process.env.DATABASE_URL || !process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 32) {
     return NextResponse.json({ error: "Admin authentication is not configured." }, { status: 503 });
   }
+  const rawText = await request.text();
+  if (new TextEncoder().encode(rawText).byteLength > 5000) return NextResponse.json({ error: "Request body is too large." }, { status: 413 });
   let raw: unknown;
-  try { raw = await request.json(); } catch { return NextResponse.json({ error: "Invalid request." }, { status: 400 }); }
+  try { raw = JSON.parse(rawText); } catch { return NextResponse.json({ error: "Invalid request." }, { status: 400 }); }
   const parsed = schema.safeParse(raw);
   if (!parsed.success) return NextResponse.json({ error: "Enter a valid email and password." }, { status: 400 });
 
