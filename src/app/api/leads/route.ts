@@ -29,8 +29,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Enquiry service is not configured yet." }, { status: 503 });
   }
 
+  const rawText = await request.text();
+  if (new TextEncoder().encode(rawText).byteLength > 20000) return NextResponse.json({ error: "Request body is too large." }, { status: 413 });
   let raw: unknown;
-  try { raw = await request.json(); } catch { return NextResponse.json({ error: "Invalid request body." }, { status: 400 }); }
+  try { raw = JSON.parse(rawText); } catch { return NextResponse.json({ error: "Invalid request body." }, { status: 400 }); }
   if (raw && typeof raw === "object" && "websiteField" in raw && (raw as {websiteField?: string}).websiteField) {
     return NextResponse.json({ received: true }, { status: 202 });
   }
