@@ -52,10 +52,18 @@ npm run check
 6. Create the first owner account from a secure terminal. Do not put credentials in source control or CI logs:
 
 ```bash
-ADMIN_EMAIL=owner@example.com ADMIN_PASSWORD='use-a-unique-password-of-at-least-16-characters' ADMIN_NAME='DOFACLE Owner' npm run admin:create
+set -a
+source .env.local
+set +a
+read -r -p "Admin email: " ADMIN_EMAIL
+read -r -s -p "Admin password (16+ characters): " ADMIN_PASSWORD
+echo
+export ADMIN_EMAIL ADMIN_PASSWORD ADMIN_NAME="DOFACLE Owner" ADMIN_ROLE="owner"
+npm run admin:create
+unset ADMIN_PASSWORD
 ```
 
-The bootstrap script inserts a new account; it does not reset an existing password. Store secrets in your hosting provider's secret manager.
+The bootstrap script inserts a new account; it does not reset an existing password. Avoid putting passwords in shell history or CI logs. Store production secrets in your hosting provider's secret manager.
 
 Admin access: `/admin/login` and `/admin`. Protected APIs re-check the session and role on every request. Session cookies are HttpOnly, SameSite=Strict, Secure in production, and backed by revocable database sessions. Publishing and deletion are owner-only.
 
