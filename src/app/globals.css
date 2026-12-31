@@ -440,3 +440,6 @@ h1 em, h2 em { color: var(--moss); font-style: normal; }
 .admin-form-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 .admin-actions a { display: inline-block; padding: 7px 10px; border: 1px solid var(--line); border-radius: 99px; font-size: .68rem; }
 .admin-table { min-width: 720px; }
+
+.lead-detail-cell { min-width: 320px; }
+.admin-table .lead-detail-cell p { max-width: 420px; margin: 10px 0; color: #51594c; font-size: .72rem; line-height: 1.65; white-space: normal; }
