@@ -103,3 +103,49 @@ CREATE INDEX IF NOT EXISTS audit_logs_created_idx ON audit_logs(created_at DESC)
 
 -- Suggested runtime grants should be assigned to a dedicated application role.
 -- Never use the database owner/superuser credentials in the deployed application.
+
+CREATE TABLE IF NOT EXISTS content_revisions (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  content_entry_id uuid NOT NULL REFERENCES content_entries(id) ON DELETE CASCADE,
+  snapshot jsonb NOT NULL,
+  changed_by uuid REFERENCES admin_users(id),
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS content_revisions_entry_created_idx ON content_revisions(content_entry_id, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS media_assets (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  storage_key text NOT NULL UNIQUE,
+  original_filename text NOT NULL,
+  mime_type text NOT NULL,
+  file_size bigint NOT NULL CHECK (file_size > 0),
+  width integer,
+  height integer,
+  alt_text text NOT NULL DEFAULT '',
+  caption text,
+  credit text,
+  source_url text,
+  licence text,
+  usage_permission_status text NOT NULL DEFAULT 'pending',
+  uploaded_by uuid REFERENCES admin_users(id),
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS navigation_items (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  label text NOT NULL,
+  destination_type text NOT NULL,
+  destination text NOT NULL,
+  parent_id uuid REFERENCES navigation_items(id) ON DELETE SET NULL,
+  sort_order integer NOT NULL DEFAULT 0,
+  is_visible boolean NOT NULL DEFAULT true,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS site_settings (
+  setting_key text PRIMARY KEY,
+  setting_value jsonb NOT NULL,
+  updated_by uuid REFERENCES admin_users(id),
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
