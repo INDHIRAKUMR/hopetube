@@ -20,15 +20,15 @@ try {
   await pool.query(roleStatement.rows[0].sql);
 
   const grants = [
-    "GRANT CONNECT ON DATABASE dofacle_test TO dofac le_app".replace("dofac le_app", roleName),
-    "GRANT USAGE ON SCHEMA public TO dofac le_app".replace("dofac le_app", roleName),
-    "GRANT SELECT, UPDATE ON TABLE admin_users TO dofac le_app".replace("dofac le_app", roleName),
-    "GRANT SELECT, INSERT, UPDATE ON TABLE admin_sessions TO dofac le_app".replace("dofac le_app", roleName),
-    "GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE content_entries TO dofac le_app".replace("dofac le_app", roleName),
-    "GRANT INSERT ON TABLE content_revisions TO dofac le_app".replace("dofac le_app", roleName),
-    "GRANT INSERT ON TABLE audit_logs TO dofac le_app".replace("dofac le_app", roleName),
-    "GRANT SELECT, INSERT, UPDATE ON TABLE leads TO dofac le_app".replace("dofac le_app", roleName),
-    "GRANT SELECT, INSERT, UPDATE ON TABLE request_rate_limits TO dofac le_app".replace("dofac le_app", roleName),
+    "GRANT CONNECT ON DATABASE dofacle_test TO dofacle_app",
+    "GRANT USAGE ON SCHEMA public TO dofacle_app",
+    "GRANT SELECT, UPDATE ON TABLE admin_users TO dofacle_app",
+    "GRANT SELECT, INSERT, UPDATE ON TABLE admin_sessions TO dofacle_app",
+    "GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE content_entries TO dofacle_app",
+    "GRANT INSERT ON TABLE content_revisions TO dofacle_app",
+    "GRANT INSERT ON TABLE audit_logs TO dofacle_app",
+    "GRANT SELECT, INSERT, UPDATE ON TABLE leads TO dofacle_app",
+    "GRANT SELECT, INSERT, UPDATE ON TABLE request_rate_limits TO dofacle_app",
   ];
   for (const statement of grants) await pool.query(statement);
   process.stdout.write("Test schema applied and least-privilege app role configured.\n");
