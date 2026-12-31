@@ -44,15 +44,27 @@ export async function POST(request: NextRequest) {
     if (!allowed) return NextResponse.json({ error: "Too many enquiries from this connection. Please try again later." }, { status: 429 });
     const lead = parsed.data;
     const consentVersion = "contact-v1";
-    const result = await db.query<{ id: string }>(
-      `INSERT INTO leads
-       (name,email,phone,organisation,website,service_interest,challenge_description,scope,timeline,budget_range,contact_consent,consent_text_version,consent_timestamp,source_page)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,CASE WHEN $11 THEN now() ELSE NULL END,$13)
-       RETURNING id`,
-      [lead.name,lead.email.toLowerCase(),lead.phone || null,lead.organisation || null,lead.website || null,lead.serviceInterest,lead.challengeDescription,lead.scope || null,lead.timeline || null,lead.budgetRange || null,lead.contactConsent,lead.contactConsent ? consentVersion : null,lead.sourcePage || null],
-    );
-    await db.query("INSERT INTO audit_logs (action,resource_type,resource_id,metadata) VALUES ('lead.create','lead',$1,$2::jsonb)", [result.rows[0].id,JSON.stringify({sourcePage:lead.sourcePage||null})]);
-    return NextResponse.json({ received: true, reference: result.rows[0].id }, { status: 201 });
+    const client = await db.connect();
+    let leadId: string;
+    try {
+      await client.query("BEGIN");
+      const result = await client.query<{ id: string }>(
+        `INSERT INTO leads
+         (name,email,phone,organisation,website,service_interest,challenge_description,scope,timeline,budget_range,contact_consent,consent_text_version,consent_timestamp,source_page)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,CASE WHEN $11 THEN now() ELSE NULL END,$13)
+         RETURNING id`,
+        [lead.name,lead.email.toLowerCase(),lead.phone || null,lead.organisation || null,lead.website || null,lead.serviceInterest,lead.challengeDescription,lead.scope || null,lead.timeline || null,lead.budgetRange || null,lead.contactConsent,lead.contactConsent ? consentVersion : null,lead.sourcePage || null],
+      );
+      leadId = result.rows[0].id;
+      await client.query("INSERT INTO audit_logs (action,resource_type,resource_id,metadata) VALUES ('lead.create','lead',$1,$2::jsonb)", [leadId,JSON.stringify({sourcePage:lead.sourcePage||null})]);
+      await client.query("COMMIT");
+    } catch (error) {
+      await client.query("ROLLBACK");
+      throw error;
+    } finally {
+      client.release();
+    }
+    return NextResponse.json({ received: true, reference: leadId }, { status: 201 });
   } catch {
     return NextResponse.json({ error: "We could not save your enquiry. Please try again later." }, { status: 503 });
   }
