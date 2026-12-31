@@ -9,7 +9,7 @@ Recommended initial topology:
 - Managed PostgreSQL service (preferred for production) or a separately operated PostgreSQL instance.
 - TLS termination at the hosting platform or reverse proxy.
 - CDN/static asset delivery through the hosting provider.
-- Secret manager for database credentials and session secret.
+- Secret manager for database credentials and the rate-limit HMAC secret.
 - Scheduled database backups with restore testing.
 - Centralised logs and uptime/error monitoring.
 
@@ -19,7 +19,7 @@ Do not add a load balancer or multiple application replicas until traffic and av
 
 - `DATABASE_URL`: application database connection string.
 - `DATABASE_SSL`: enable only when the provider requires TLS with a valid certificate.
-- `RATE_LIMIT_SECRET`: at least 32 cryptographically random characters.
+- `RATE_LIMIT_SECRET`: at least 32 cryptographically random characters; used to HMAC rate-limit identifiers, not to sign admin sessions. Rotating it resets existing rate-limit buckets.
 - `SITE_URL`: exact public origin (scheme + host, no trailing slash).
 - Trusted reverse proxy must overwrite `x-real-ip` or provide a trusted client IP header for rate limiting.
 
