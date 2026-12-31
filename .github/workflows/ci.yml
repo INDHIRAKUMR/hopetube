@@ -18,7 +18,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/dofacle_test
+      DATABASE_URL: postgresql://dofacle_app:ci-only-app-password@localhost:5432/dofacle_test
+      TEST_DB_ADMIN_URL: postgresql://postgres:postgres@localhost:5432/dofacle_test
+      TEST_APP_PASSWORD: ci-only-app-password
       DATABASE_SSL: "false"
       RATE_LIMIT_SECRET: ci-only-rate-limit-secret-with-at-least-32-characters
       SITE_URL: https://dofacle.test
