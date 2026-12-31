@@ -9,7 +9,7 @@ const schema = z.object({ email: z.string().email().max(254), password: z.string
 
 export async function POST(request: NextRequest) {
   if (!isSameOrigin(request)) return NextResponse.json({ error: "Request origin could not be verified." }, { status: 403 });
-  if (!process.env.DATABASE_URL || !process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 32) {
+  if (!process.env.DATABASE_URL || !process.env.RATE_LIMIT_SECRET || process.env.RATE_LIMIT_SECRET.length < 32) {
     return NextResponse.json({ error: "Admin authentication is not configured." }, { status: 503 });
   }
   const rawText = await request.text();
