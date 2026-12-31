@@ -10,7 +10,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE content_entries TO dofacle_app;
 GRANT INSERT ON TABLE content_revisions TO dofacle_app;
 GRANT INSERT ON TABLE audit_logs TO dofacle_app;
 GRANT SELECT, INSERT, UPDATE ON TABLE leads TO dofacle_app;
-GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE request_rate_limits TO dofacle_app;
+GRANT SELECT, INSERT, UPDATE ON TABLE request_rate_limits TO dofacle_app;
 
 -- No runtime grants are issued for media_assets, navigation_items, or site_settings:
 -- those management interfaces are not implemented yet.
