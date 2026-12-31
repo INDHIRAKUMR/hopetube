@@ -2,15 +2,15 @@ import pg from "pg";
 import bcrypt from "bcryptjs";
 
 const { Pool } = pg;
-const { DATABASE_URL, ADMIN_EMAIL, ADMIN_PASSWORD, ADMIN_NAME = "DOFACLE Owner", ADMIN_ROLE = "owner" } = process.env;
+const { ADMIN_DATABASE_URL, DATABASE_SSL, ADMIN_EMAIL, ADMIN_PASSWORD, ADMIN_NAME = "DOFACLE Owner", ADMIN_ROLE = "owner" } = process.env;
 
-if (!DATABASE_URL || !ADMIN_EMAIL || !ADMIN_PASSWORD) {
-  throw new Error("Set DATABASE_URL, ADMIN_EMAIL, and ADMIN_PASSWORD before running this script.");
+if (!ADMIN_DATABASE_URL || !ADMIN_EMAIL || !ADMIN_PASSWORD) {
+  throw new Error("Set ADMIN_DATABASE_URL, ADMIN_EMAIL, and ADMIN_PASSWORD before running this script.");
 }
 if (ADMIN_PASSWORD.length < 16) throw new Error("ADMIN_PASSWORD must be at least 16 characters.");
 if (!["owner", "editor", "lead_manager"].includes(ADMIN_ROLE)) throw new Error("ADMIN_ROLE must be owner, editor, or lead_manager.");
 
-const pool = new Pool({ connectionString: DATABASE_URL, ssl: process.env.DATABASE_SSL === "true" ? { rejectUnauthorized: true } : undefined });
+const pool = new Pool({ connectionString: ADMIN_DATABASE_URL, ssl: DATABASE_SSL === "true" ? { rejectUnauthorized: true } : undefined });
 try {
   const passwordHash = await bcrypt.hash(ADMIN_PASSWORD, 12);
   const result = await pool.query(
