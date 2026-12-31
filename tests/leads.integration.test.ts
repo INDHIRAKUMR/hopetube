@@ -1,4 +1,4 @@
-import test from "node:test";
+import test, { after } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import pg from "pg";
@@ -6,6 +6,8 @@ import { NextRequest } from "next/server";
 
 const enabled = Boolean(process.env.DATABASE_URL && process.env.TEST_DB_ADMIN_URL);
 const testSecret = "ci-only-rate-limit-secret-with-at-least-32-characters";
+let appPool: { end: () => Promise<void> } | undefined;
+after(async () => { await appPool?.end(); });
 
 function makeRequest(payload:Record<string,unknown>, ip:string, origin="https://dofacle.test") {
   return new NextRequest("https://dofacle.test/api/leads", {
@@ -40,6 +42,7 @@ test("lead API persists a validated enquiry and its audit event atomically", { s
     import("../src/app/api/leads/route"),
     import("../src/lib/db"),
   ]);
+  appPool = db;
   const admin = createAdminPool();
   const email = `ci-${randomUUID()}@example.test`;
   const ip = `198.51.100.${Math.floor(Math.random()*200)+1}`;
@@ -92,6 +95,7 @@ test("lead API enforces its database-backed request limit", { skip: !enabled }, 
     import("../src/app/api/leads/route"),
     import("../src/lib/db"),
   ]);
+  appPool = db;
   const admin = createAdminPool();
   const ip = `203.0.113.${Math.floor(Math.random()*200)+1}`;
   const emails = Array.from({length:6},()=>`ci-${randomUUID()}@example.test`);
@@ -117,6 +121,7 @@ test("lead API enforces its database-backed request limit", { skip: !enabled }, 
 
 test("runtime database role cannot create privileged admin accounts", { skip: !enabled }, async () => {
   const { db } = await import("../src/lib/db");
+  appPool = db;
   const result = await db.query<{can_insert_admin:boolean;can_read_admin:boolean}>(
     "SELECT has_table_privilege(current_user,'admin_users','INSERT') AS can_insert_admin, has_table_privilege(current_user,'admin_users','SELECT') AS can_read_admin",
   );
