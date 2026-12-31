@@ -1,0 +1,45 @@
+import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
+import { db } from "@/lib/db";
+import { getAdminSession, canManageContent } from "@/lib/admin-auth";
+
+const contentSchema = z.object({
+  contentType: z.enum(["page","service","work","faq","insight"]),
+  title: z.string().trim().min(2).max(180),
+  slug: z.string().trim().min(2).max(180).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+  summary: z.string().trim().max(500).default(""),
+  body: z.record(z.string(), z.unknown()).default({}),
+  seo: z.record(z.string(), z.unknown()).default({}),
+  status: z.enum(["draft","review","published","archived"]).default("draft"),
+});
+
+export async function GET() {
+  const admin = await getAdminSession();
+  if (!admin || !canManageContent(admin.role)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  const result = await db.query("SELECT id,content_type,title,slug,summary,status,updated_at,published_at FROM content_entries ORDER BY updated_at DESC LIMIT 200");
+  return NextResponse.json({ items: result.rows });
+}
+
+export async function POST(request: NextRequest) {
+  const admin = await getAdminSession();
+  if (!admin || !canManageContent(admin.role)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (request.headers.get("origin") !== process.env.SITE_URL) return NextResponse.json({ error: "Request origin could not be verified." }, { status: 403 });
+  let raw: unknown;
+  try { raw = await request.json(); } catch { return NextResponse.json({ error: "Invalid request." }, { status: 400 }); }
+  const parsed = contentSchema.safeParse(raw);
+  if (!parsed.success) return NextResponse.json({ error: "Please check the content fields.", issues: parsed.error.flatten().fieldErrors }, { status: 400 });
+  if (parsed.data.status === "published" && admin.role !== "owner") return NextResponse.json({ error: "Only an owner can publish content." }, { status: 403 });
+  try {
+    const item = parsed.data;
+    const result = await db.query(
+      `INSERT INTO content_entries (content_type,title,slug,summary,body,seo,status,created_by,updated_by,published_by,published_at)
+       VALUES ($1,$2,$3,$4,$5::jsonb,$6::jsonb,$7,$8,$8,CASE WHEN $7='published' THEN $8 ELSE NULL END,CASE WHEN $7='published' THEN now() ELSE NULL END)
+       RETURNING id,content_type,title,slug,status,updated_at`,
+      [item.contentType,item.title,item.slug,item.summary,JSON.stringify(item.body),JSON.stringify(item.seo),item.status,admin.id],
+    );
+    await db.query("INSERT INTO audit_logs (actor_user_id,action,resource_type,resource_id) VALUES ($1,'content.create','content_entry',$2)", [admin.id,result.rows[0].id]);
+    return NextResponse.json({ item: result.rows[0] }, { status: 201 });
+  } catch {
+    return NextResponse.json({ error: "Content could not be saved. Check for a duplicate slug." }, { status: 409 });
+  }
+}
