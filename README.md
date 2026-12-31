@@ -42,7 +42,7 @@ npm run build
 npm run check
 ```
 
-GitHub Actions runs these checks against an ephemeral PostgreSQL 16 database using a restricted application role, then validates Docker Compose and builds the production container image. The database-backed integration tests are skipped by a local `npm test` run unless `DATABASE_URL` and `TEST_DB_ADMIN_URL` are configured; CI provisions both. No lockfile is committed yet, so dependency installation currently uses `npm install` rather than the fully reproducible `npm ci`.
+GitHub Actions runs these checks against an ephemeral PostgreSQL 16 database using a restricted application role, audits dependencies (`npm audit --audit-level=high`), then validates Docker Compose and builds the production container image. A scheduled CodeQL workflow analyses JavaScript/TypeScript, and Dependabot proposes weekly npm and GitHub Actions updates. The database-backed integration tests are skipped by a local `npm test` run unless `DATABASE_URL` and `TEST_DB_ADMIN_URL` are configured; CI provisions both. No lockfile is committed yet, so dependency installation currently uses `npm install` rather than the fully reproducible `npm ci`.
 
 ## Database and backend setup
 
