@@ -66,7 +66,7 @@ Database, hosting, email, analytics, and monitoring providers remain unselected.
 
 ## Verification
 
-Latest full GitHub Actions run verified at commit `8025c7403d107e5c6e4c459a723442ab47081dd9`:
+Latest full GitHub Actions run verified at commit `8025c7403d107e5c6e4c459a723442ab47081dd9` (before the newly added dependency audit step):
 
 - Dependency installation — passed
 - ESLint — passed
@@ -79,7 +79,7 @@ Latest full GitHub Actions run verified at commit `8025c7403d107e5c6e4c459a72344
 
 CI integration coverage includes safe CMS rendering, service data/metadata, role helper boundaries, same-origin checks, HMAC rate-limit identity, lead validation/consent persistence/audit, database-backed rate limiting, and verification that the app role cannot insert admin users.
 
-The CI run built the container image but did not deploy it to a live host or perform a production container/database smoke test.
+The CI run built the container image but did not deploy it to a live host or perform a production container/database smoke test. A high-severity npm dependency audit and scheduled CodeQL security-analysis workflow have now been added; their first completed results are pending.
 
 ## Known gaps and launch blockers
 
