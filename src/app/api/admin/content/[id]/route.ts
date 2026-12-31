@@ -39,6 +39,7 @@ export async function PATCH(request: NextRequest, context: { params: Promise<{ i
       [id,patch.title ?? null,patch.slug ?? null,patch.summary ?? null,patch.body ? JSON.stringify(patch.body) : null,patch.seo ? JSON.stringify(patch.seo) : null,patch.status ?? null,admin.id],
     );
     if (!result.rowCount) return NextResponse.json({ error: "Content not found." }, { status: 404 });
+    await db.query("INSERT INTO content_revisions (content_entry_id,snapshot,changed_by) SELECT id,jsonb_build_object('contentType',content_type,'title',title,'slug',slug,'summary',summary,'body',body,'seo',seo,'status',status),$2 FROM content_entries WHERE id=$1", [id,admin.id]);
     await db.query("INSERT INTO audit_logs (actor_user_id,action,resource_type,resource_id) VALUES ($1,'content.update','content_entry',$2)", [admin.id,id]);
     return NextResponse.json({ item: result.rows[0] });
   } catch { return NextResponse.json({ error: "Content could not be updated." }, { status: 409 }); }
