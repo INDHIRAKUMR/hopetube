@@ -7,7 +7,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
     volumes:
-      - dofacIe-postgres:/var/lib/postgresql/data
+      - dofacle-postgres:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 10s
@@ -32,7 +32,7 @@ services:
     networks: [private]
 
 volumes:
-  dofacIe-postgres:
+  dofacle-postgres:
 
 networks:
   private:
