@@ -91,3 +91,18 @@ Do not log passwords, session tokens, full lead payloads, or internal notes. Res
 - No production database, backup schedule, monitoring provider, or error-reporting provider has been connected.
 - No transactional email/CRM provider is configured; leads are stored in the admin database only.
 - No production smoke test, load test, restore test, or external security review has been completed.
+
+## Database maintenance
+
+Schedule cleanup using the hosting provider's scheduler or a controlled maintenance job. Example starting point (confirm retention policy before enabling):
+
+```sql
+DELETE FROM request_rate_limits
+WHERE window_started_at < now() - interval '2 days';
+
+DELETE FROM admin_sessions
+WHERE expires_at < now() - interval '30 days'
+   OR revoked_at < now() - interval '30 days';
+```
+
+Do not apply an audit-log or lead-retention deletion schedule until the business has approved the applicable retention and legal requirements. Record maintenance jobs and monitor their outcomes.
