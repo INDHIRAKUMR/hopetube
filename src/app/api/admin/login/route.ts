@@ -21,6 +21,9 @@ export async function POST(request: NextRequest) {
     if (!(await consumeRateLimit("admin-login", requestAddressKey(request), 8, 900))) {
       return NextResponse.json({ error: "Too many attempts. Try again later." }, { status: 429 });
     }
+    if (!(await consumeRateLimit("admin-login-email", parsed.data.email.toLowerCase(), 6, 900))) {
+      return NextResponse.json({ error: "Too many attempts. Try again later." }, { status: 429 });
+    }
     const result = await db.query<{id:string;email:string;display_name:string;role:string;password_hash:string}>(
       "SELECT id,email,display_name,role,password_hash FROM admin_users WHERE lower(email)=lower($1) AND is_active=true LIMIT 1",
       [parsed.data.email],
