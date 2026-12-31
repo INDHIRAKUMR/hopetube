@@ -24,6 +24,11 @@ jobs:
       DATABASE_SSL: "false"
       RATE_LIMIT_SECRET: ci-only-rate-limit-secret-with-at-least-32-characters
       SITE_URL: https://dofacle.test
+      POSTGRES_DB: dofacle_test
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_APP_USER: dofacle_app
+      POSTGRES_APP_PASSWORD: ci-only-app-password
     services:
       postgres:
         image: postgres:16-alpine
@@ -57,3 +62,7 @@ jobs:
         run: npm test
       - name: Production build
         run: npm run build
+      - name: Validate Docker Compose configuration
+        run: docker compose config --quiet
+      - name: Build production container image
+        run: docker build --tag dofacle:ci .
