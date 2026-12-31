@@ -1,3 +1,4 @@
+import Link from "next/link";
 "use client";
 
 import { FormEvent, useState } from "react";
@@ -45,7 +46,7 @@ export function ContactForm() {
     </div>
     <div className="honeypot" aria-hidden="true"><label>Leave this field empty<input name="websiteField" tabIndex={-1} autoComplete="off" /></label></div>
     <label className="consent-row"><input type="checkbox" checked={values.contactConsent} onChange={(e)=>update("contactConsent",e.target.checked)} /><span>I agree that DOFACLE may contact me by phone or WhatsApp about this specific enquiry. This is optional and is not marketing consent.</span></label>
-    <p className="form-privacy">Please do not include passwords, payment details, or sensitive personal information. See our <a href="/privacy">privacy notice</a>.</p>
+    <p className="form-privacy">Please do not include passwords, payment details, or sensitive personal information. See our <Link href="/privacy">privacy notice</Link>.</p>
     <button className="button button-dark form-submit" type="submit" disabled={status==="sending"}>{status==="sending"?"Sending…":"Send project enquiry"} <span aria-hidden="true">↗</span></button>
     <p className={status==="error"?"form-status is-error":"form-status"} role="status" aria-live="polite">{message}</p>
   </form>;
