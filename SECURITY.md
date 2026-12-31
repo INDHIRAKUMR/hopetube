@@ -15,8 +15,10 @@ Do not publish credentials, customer data, or exploit details in public issues. 
 - Server-side role checks on protected admin endpoints.
 - Owner-only content publishing and deletion.
 - Same-origin checks for state-changing requests.
-- Database-backed rate limiting.
+- Database-backed rate limiting with HMACed client identifiers; only the configured reverse-proxy `x-real-ip` header is trusted.
 - Honeypot field for basic form spam mitigation.
+- Separate least-privilege PostgreSQL runtime role; owner-account bootstrap uses a separate privileged connection.
+- Transactional lead/content writes keep their audit events consistent.
 - Security response headers and no powered-by header.
 - No secrets committed; environment template only.
 
@@ -24,8 +26,11 @@ Do not publish credentials, customer data, or exploit details in public issues. 
 - Configure and verify trusted proxy IP headers.
 - Review database grants and connection TLS for the actual provider.
 - Add an operational retention/cleanup policy for rate-limit and audit records.
+- Commit a dependency lockfile and switch CI/container installs to `npm ci`.
 - Complete dependency vulnerability scanning and scheduled updates.
-- Test session revocation, role boundaries, CSRF/origin rejection, rate limiting, and unauthenticated access in a deployed test environment.
+- Evaluate a restrictive Content Security Policy after validating Next.js script/style requirements.
+- CI tests cover the public lead API against PostgreSQL, same-origin rejection, consent validation/versioning, rate limiting, CMS safe rendering, and role capability helpers. CI also verifies that the runtime database role cannot insert privileged admin accounts.
+- Still test session revocation, login/logout cookie behaviour, unauthenticated admin API denial, and full role boundaries in a deployed test environment.
 - Review privacy, retention, and breach-response procedures.
 - Obtain an independent security review before handling production customer data.
 
