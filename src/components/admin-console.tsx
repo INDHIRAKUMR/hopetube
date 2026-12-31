@@ -30,7 +30,6 @@ export function AdminConsole({ content, leads, role }: { content:ContentItem[]; 
   const [editingId,setEditingId]=useState("");
   const [title,setTitle]=useState("");
   const [slug,setSlug]=useState("");
-  const [contentType,setContentType]=useState("page");
   const [summary,setSummary]=useState("");
   const [blocks,setBlocks]=useState<EditorBlock[]>([]);
   const [newBlockType,setNewBlockType]=useState<BlockType>("paragraph");
@@ -39,7 +38,7 @@ export function AdminConsole({ content, leads, role }: { content:ContentItem[]; 
   const [leadStatuses,setLeadStatuses]=useState<Record<string,string>>({});
 
   function beginEdit(item:ContentItem) {
-    setEditingId(item.id);setTitle(item.title);setSlug(item.slug);setContentType(item.content_type);setSummary(item.summary||"");
+    setEditingId(item.id);setTitle(item.title);setSlug(item.slug);setSummary(item.summary||"");
     setBlocks(readBlocks(item.body||{}));
     setSeoTitle(typeof item.seo?.title==="string"?item.seo.title:"");
     setSeoDescription(typeof item.seo?.description==="string"?item.seo.description:"");
@@ -47,7 +46,7 @@ export function AdminConsole({ content, leads, role }: { content:ContentItem[]; 
   }
 
   function resetEditor() {
-    setEditingId("");setTitle("");setSlug("");setSummary("");setContentType("page");setBlocks([]);setSeoTitle("");setSeoDescription("");
+    setEditingId("");setTitle("");setSlug("");setSummary("");setBlocks([]);setSeoTitle("");setSeoDescription("");
   }
 
   function addBlock() {
@@ -77,7 +76,7 @@ export function AdminConsole({ content, leads, role }: { content:ContentItem[]; 
   async function saveContent(event:FormEvent<HTMLFormElement>) {
     event.preventDefault();setBusy(true);setMessage("");
     try {
-      const payload={contentType,title,slug,summary,body:{sections:blocks},seo:{title:seoTitle,description:seoDescription},status:"draft"};
+      const payload={contentType:"page",title,slug,summary,body:{sections:blocks},seo:{title:seoTitle,description:seoDescription},status:"draft"};
       const response=await fetch(editingId?"/api/admin/content/"+editingId:"/api/admin/content",{method:editingId?"PATCH":"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(editingId?{title,slug,summary,body:{sections:blocks},seo:{title:seoTitle,description:seoDescription}}:payload)});
       const data=await response.json();if(!response.ok)throw new Error(data.error||"Could not save content.");
       setMessage(editingId?"Content updated.":"Draft created.");resetEditor();router.refresh();
@@ -123,7 +122,7 @@ export function AdminConsole({ content, leads, role }: { content:ContentItem[]; 
     {role==="owner"||role==="editor"?<section className="admin-section">
       <div className="admin-section-heading"><div><p className="eyebrow">Content management</p><h2>{editingId?"Edit content":"Create a draft"}</h2></div><span>Only owner accounts can publish.</span></div>
       <form id="admin-content-editor" className="admin-content-form" onSubmit={saveContent}>
-        <label>Content type<select disabled={Boolean(editingId)} value={contentType} onChange={(e)=>setContentType(e.target.value)}><option value="page">Page</option><option value="service">Service</option><option value="work">Work</option><option value="faq">FAQ</option><option value="insight">Insight</option></select></label>
+        <p className="admin-content-type-note">Content type: Website page · Published pages appear at /pages/[slug].</p>
         <label>Title<input required minLength={2} maxLength={180} value={title} onChange={(e)=>setTitle(e.target.value)} /></label>
         <label>Slug<input required maxLength={180} pattern="[a-z0-9]+(?:-[a-z0-9]+)*" value={slug} onChange={(e)=>setSlug(e.target.value)} /></label>
         <label>Summary<input maxLength={500} value={summary} onChange={(e)=>setSummary(e.target.value)} /></label>
