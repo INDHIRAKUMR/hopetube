@@ -24,3 +24,11 @@ test("service lookup returns a matching record and rejects unknown slugs", () =>
   assert.equal(getService("web-engineering")?.title, "Custom web engineering");
   assert.equal(getService("not-a-real-service"), undefined);
 });
+
+import { createPageMetadata } from "../src/lib/seo";
+
+test("page metadata includes canonical and route-specific social URL", () => {
+  const metadata = createPageMetadata("Solutions", "Capability overview", "/solutions");
+  assert.equal(metadata.alternates?.canonical, "/solutions");
+  assert.equal(String(metadata.openGraph?.url), "https://dofacle.com/solutions");
+});
