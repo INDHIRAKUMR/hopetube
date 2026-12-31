@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PageIntro } from "@/components/page-intro";
 import { services } from "@/data/services";
 
-export const metadata: Metadata = { title: "Solutions", description: "Explore DOFACLE capabilities across custom web engineering, AI and automation, SEO, business systems, and technology strategy." };
+export const metadata = createPageMetadata("Solutions", "Explore DOFACLE capabilities across custom web engineering, AI and automation, SEO, business systems, and technology strategy.", "/solutions");
 
 export default function SolutionsPage() {
   return <main id="main-content">
