@@ -15,5 +15,5 @@ export default async function ContentPreview({params}:{params:Promise<{id:string
     "SELECT title,slug,summary,body,status FROM content_entries WHERE id=$1 LIMIT 1",[id]
   );
   const item=result.rows[0];if(!item)notFound();
-  return <main id="main-content"><div className="preview-ribbon">ADMIN PREVIEW · {item.status.toUpperCase()}</div><PageIntro eyebrow="Preview / "+item.slug title={item.title} summary={item.summary}/><section className="section-wrap cms-page-content"><ContentBlocks body={item.body}/></section></main>;
+  return <main id="main-content"><div className="preview-ribbon">ADMIN PREVIEW · {item.status.toUpperCase()}</div><PageIntro eyebrow={"Preview / "+item.slug} title={item.title} summary={item.summary}/><section className="section-wrap cms-page-content"><ContentBlocks body={item.body}/></section></main>;
 }
