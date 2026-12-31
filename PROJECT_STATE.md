@@ -33,11 +33,11 @@ The website should feel like a distinctive premium engineering brand, not a gene
 ## Phases
 
 1. Repository audit and project foundation — scaffold committed; runtime verification pending.
-2. Product strategy, sitemap, user journeys, and content model — pending.
-3. Brand design system and responsive experience — initial visual direction only; refinement pending.
+2. Product strategy, sitemap, user journeys, and content model — planning baseline documented in `docs/product-strategy-and-content-model.md`; owner validation of open company facts remains pending.
+3. Brand design system and responsive experience — not started; initial homepage visual direction is only a hypothesis.
 4. Core public website and interactive demonstrations — initial homepage draft committed; expansion pending.
 5. Backend, secure CMS, and lead-management workflows — pending.
-6. SEO, accessibility, performance, and security hardening — metadata and basic accessibility foundations added; full audit pending.
+6. SEO, accessibility, performance, and security hardening — basic metadata/accessibility foundations only; full audit pending.
 7. Automated tests, deployment configuration, and operational readiness — pending.
 
 ## Completed work
@@ -46,6 +46,7 @@ The website should feel like a distinctive premium engineering brand, not a gene
 - Audited the initially empty repository.
 - Added a minimal Next.js App Router, TypeScript, Tailwind CSS, and ESLint scaffold.
 - Added an initial responsive homepage direction and basic metadata.
+- Documented the product positioning, audience hypotheses, service taxonomy, route plan, navigation, visitor journeys, enquiry strategy, future CMS content entities/relationships/roles, accessibility and SEO requirements, evidence policy, open owner decisions, and Phase 3 handoff.
 - Added project documentation and this state file.
 
 ## Files created
@@ -60,10 +61,12 @@ The website should feel like a distinctive premium engineering brand, not a gene
 - `src/app/globals.css`
 - `src/app/layout.tsx`
 - `src/app/page.tsx`
+- `docs/product-strategy-and-content-model.md`
 
 ## Verification
 
 - GitHub accepted the file commits on the `main` branch.
+- Phase 2 planning documentation is committed.
 - Dependency installation, lockfile generation, local build, lint, automated tests, and browser checks have not yet been run.
 - No production-readiness claim is made.
 
@@ -72,9 +75,10 @@ The website should feel like a distinctive premium engineering brand, not a gene
 - The scaffold has not yet been installed or executed in a local environment.
 - No backend, database, CMS, admin authentication, lead persistence, spam protection, notification integration, analytics, or deployment configuration exists yet.
 - Brand assets, final copy, verified portfolio evidence, and legal content still need to be supplied or developed.
-- The initial homepage uses a placeholder enquiry email (`hello@dofacle.com`); confirm that this mailbox is active before launch.
+- The initial homepage uses `hello@dofacle.com` as a placeholder enquiry address; confirm that this mailbox is active before launch.
+- Company facts still requiring owner confirmation are listed in the Phase 2 product strategy document, including service priorities, operating geography, public contact channels, case-study permissions, language, lead workflow, legal identity, and analytics.
 - Production secrets and external service credentials are intentionally not included.
 
 ## Next exact action
 
-Install dependencies in an execution environment, generate and commit a lockfile, then run lint and production build. Resolve any failures before expanding the public website.
+Begin Phase 3: define DOFACLE brand foundations and a complete responsive design system (design tokens, typography, grid, components, page compositions, interaction states, and accessibility rules) using the Phase 2 product strategy document as the source of truth. Do not begin backend/CMS work during Phase 3.
