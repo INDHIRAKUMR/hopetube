@@ -4,7 +4,7 @@ import Link from "next/link";
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 
-type ContentItem = { id:string; content_type:string; title:string; slug:string; summary:string; body:Record<string,unknown>; status:string; updated_at:string };
+type ContentItem = { id:string; content_type:string; title:string; slug:string; summary:string; body:Record<string,unknown>; seo:Record<string,unknown>; status:string; updated_at:string };
 type LeadItem = { id:string; name:string; email:string; phone:string|null; organisation:string|null; service_interest:string; status:string; created_at:string };
 
 export function AdminConsole({ content, leads, role }: { content:ContentItem[]; leads:LeadItem[]; role:string }) {
@@ -17,23 +17,25 @@ export function AdminConsole({ content, leads, role }: { content:ContentItem[]; 
   const [contentType,setContentType]=useState("page");
   const [summary,setSummary]=useState("");
   const [body,setBody]=useState(JSON.stringify({sections:[]},null,2));
+  const [seo,setSeo]=useState(JSON.stringify({},null,2));
   const [leadStatuses,setLeadStatuses]=useState<Record<string,string>>({});
 
   function beginEdit(item:ContentItem) {
-    setEditingId(item.id);setTitle(item.title);setSlug(item.slug);setContentType(item.content_type);setSummary(item.summary||"");setBody(JSON.stringify(item.body||{sections:[]},null,2));
+    setEditingId(item.id);setTitle(item.title);setSlug(item.slug);setContentType(item.content_type);setSummary(item.summary||"");setBody(JSON.stringify(item.body||{sections:[]},null,2));setSeo(JSON.stringify(item.seo||{},null,2));
     document.getElementById("admin-content-editor")?.scrollIntoView({behavior:"smooth",block:"center"});
   }
 
   function resetEditor() {
-    setEditingId("");setTitle("");setSlug("");setSummary("");setContentType("page");setBody(JSON.stringify({sections:[]},null,2));
+    setEditingId("");setTitle("");setSlug("");setSummary("");setContentType("page");setBody(JSON.stringify({sections:[]},null,2));setSeo(JSON.stringify({},null,2));
   }
 
   async function saveContent(event:FormEvent<HTMLFormElement>) {
     event.preventDefault();setBusy(true);setMessage("");
     try {
       const parsedBody=JSON.parse(body) as Record<string,unknown>;
-      const payload={contentType,title,slug,summary,body:parsedBody,status:"draft"};
-      const response=await fetch(editingId?"/api/admin/content/"+editingId:"/api/admin/content",{method:editingId?"PATCH":"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(editingId?{title,slug,summary,body:parsedBody}:payload)});
+      const parsedSeo=JSON.parse(seo) as Record<string,unknown>;
+      const payload={contentType,title,slug,summary,body:parsedBody,seo:parsedSeo,status:"draft"};
+      const response=await fetch(editingId?"/api/admin/content/"+editingId:"/api/admin/content",{method:editingId?"PATCH":"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(editingId?{title,slug,summary,body:parsedBody,seo:parsedSeo}:payload)});
       const data=await response.json();if(!response.ok)throw new Error(data.error||"Could not save content.");
       setMessage(editingId?"Content updated.":"Draft created.");resetEditor();router.refresh();
     } catch(error) { setMessage(error instanceof Error?error.message:"Could not save content."); }
@@ -79,7 +81,7 @@ export function AdminConsole({ content, leads, role }: { content:ContentItem[]; 
         <label>Title<input required minLength={2} value={title} onChange={(e)=>setTitle(e.target.value)} /></label>
         <label>Slug<input required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" value={slug} onChange={(e)=>setSlug(e.target.value)} /></label>
         <label>Summary<input value={summary} onChange={(e)=>setSummary(e.target.value)} /></label>
-        <label className="admin-body-field">Body JSON<textarea rows={7} value={body} onChange={(e)=>setBody(e.target.value)} /></label>
+        <label className="admin-body-field">Body JSON<textarea rows={7} value={body} onChange={(e)=>setBody(e.target.value)} /></label><label className="admin-body-field">SEO JSON<textarea rows={3} value={seo} onChange={(e)=>setSeo(e.target.value)} /></label>
         <div className="admin-form-actions"><button className="button button-dark" type="submit" disabled={busy}>{busy?"Saving…":editingId?"Save changes":"Save draft"} <span aria-hidden="true">↗</span></button>{editingId?<button className="button button-outline-admin" type="button" onClick={resetEditor}>Cancel edit</button>:null}</div>
       </form>
       <div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>Content</th><th>Type</th><th>Status</th><th>Actions</th></tr></thead><tbody>{content.map((item)=><tr key={item.id}><td><strong>{item.title}</strong><small>/{item.slug}</small></td><td>{item.content_type}</td><td>{item.status}</td><td className="admin-actions"><Link href={"/admin/preview/"+item.id}>Preview</Link>{(role==="owner"||item.status!=="published")?<button type="button" onClick={()=>beginEdit(item)}>Edit</button>:null}{item.status!=="published"&&role==="owner"?<button type="button" onClick={()=>updateContent(item,"published")}>Publish</button>:null}{item.status==="published"&&role==="owner"?<button type="button" onClick={()=>updateContent(item,"draft")}>Unpublish</button>:null}{role==="owner"?<button type="button" onClick={()=>deleteContent(item)}>Delete</button>:null}</td></tr>)}{content.length===0?<tr><td colSpan={4}>No content entries yet.</td></tr>:null}</tbody></table></div>
