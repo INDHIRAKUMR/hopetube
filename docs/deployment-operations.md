@@ -19,7 +19,7 @@ Do not add a load balancer or multiple application replicas until traffic and av
 
 - `DATABASE_URL`: application database connection string.
 - `DATABASE_SSL`: enable only when the provider requires TLS with a valid certificate.
-- `SESSION_SECRET`: at least 32 cryptographically random characters.
+- `RATE_LIMIT_SECRET`: at least 32 cryptographically random characters.
 - `SITE_URL`: exact public origin (scheme + host, no trailing slash).
 - Trusted reverse proxy must overwrite `x-real-ip` or provide a trusted client IP header for rate limiting.
 
@@ -48,7 +48,7 @@ Set these values in a private `.env` file (never commit it):
 - `POSTGRES_DB`
 - `POSTGRES_USER`
 - `POSTGRES_PASSWORD`
-- `SESSION_SECRET`
+- `RATE_LIMIT_SECRET`
 - `SITE_URL=http://localhost:3000`
 
 Run:
