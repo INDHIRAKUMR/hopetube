@@ -21,7 +21,7 @@ Do not add a load balancer or multiple application replicas until traffic and av
 - `DATABASE_SSL`: enable only when the provider requires TLS with a valid certificate.
 - `RATE_LIMIT_SECRET`: at least 32 cryptographically random characters; used to HMAC rate-limit identifiers, not to sign admin sessions. Rotating it resets existing rate-limit buckets.
 - `SITE_URL`: exact public origin (scheme + host, no trailing slash).
-- Trusted reverse proxy must overwrite `x-real-ip` or provide a trusted client IP header for rate limiting.
+- Trusted reverse proxy must overwrite `x-real-ip` for rate limiting. The application intentionally ignores `x-forwarded-for` and `cf-connecting-ip`; do not expose the origin directly to untrusted clients or allow them to supply this header.
 
 Never put production secrets in Git, Docker images, build args, screenshots, or CI output.
 
