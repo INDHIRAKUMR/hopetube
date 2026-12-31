@@ -42,6 +42,8 @@ npm run build
 npm run check
 ```
 
+GitHub Actions runs these checks against an ephemeral PostgreSQL 16 database using a restricted application role, then validates Docker Compose and builds the production container image. The database-backed integration tests are skipped by a local `npm test` run unless `DATABASE_URL` and `TEST_DB_ADMIN_URL` are configured; CI provisions both. No lockfile is committed yet, so dependency installation currently uses `npm install` rather than the fully reproducible `npm ci`.
+
 ## Database and backend setup
 
 1. Provision a managed PostgreSQL database.
@@ -91,6 +93,10 @@ The CMS provides a structured page editor (headings, paragraphs, lists, callouts
 - `docs/product-strategy-and-content-model.md` — positioning, sitemap, journeys, enquiry strategy, and future CMS model.
 - `docs/design-system.md` — visual system, responsive rules, components, and accessibility QA.
 - `database/schema.sql` — PostgreSQL schema.
+- `database/runtime-grants.example.sql` — least-privilege application database grants.
+- `docs/deployment-operations.md` — Docker Compose, bootstrap, deployment, backups, and operations runbook.
+- `docs/prelaunch-checklist.md` — owner and production acceptance checks.
+- `SECURITY.md` — implemented controls and outstanding security review items.
 
 ## Engineering principles
 
