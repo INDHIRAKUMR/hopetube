@@ -29,12 +29,13 @@ Never put production secrets in Git, Docker images, build args, screenshots, or 
 
 1. Provision PostgreSQL and a dedicated database/application role.
 2. Apply `database/schema.sql` using a migration role.
-3. Configure the application role with only required privileges.
-4. Set all environment variables in the host secret manager.
-5. Build the Docker image from the repository.
-6. Deploy one application instance behind HTTPS.
-7. Confirm `GET /api/health` reports database readiness.
-8. Create the first owner account from a trusted terminal using `npm run admin:create`.
+3. Apply `database/runtime-grants.example.sql` after replacing the database and runtime-role names. The application role must not own the schema or be able to create admin users.
+4. Set `DATABASE_URL` to the least-privilege application connection and `ADMIN_DATABASE_URL` only in the secure one-off bootstrap terminal; never inject the latter into the web service.
+5. Configure the remaining environment variables in the host secret manager.
+6. Build the Docker image from the repository.
+7. Deploy one application instance behind HTTPS.
+8. Confirm `GET /api/health` reports database readiness.
+9. Create the first owner account from a trusted terminal using `ADMIN_DATABASE_URL` and `npm run admin:create`.
 9. Sign in at `/admin/login`; verify owner-only publishing controls.
 10. Submit a test enquiry using non-personal test data; verify persistence, admin visibility, status updates, and audit entries.
 11. Verify rate limits, origin rejection, unauthenticated admin API denial, and role restrictions.
@@ -45,23 +46,17 @@ Never put production secrets in Git, Docker images, build args, screenshots, or 
 `compose.yaml` is a local/small-host starting point, not a complete high-availability production stack.
 
 Set these values in a private `.env` file (never commit it):
-- `POSTGRES_DB`
-- `POSTGRES_USER`
-- `POSTGRES_PASSWORD`
-- `RATE_LIMIT_SECRET`
-- `SITE_URL=http://localhost:3000`
+- `POSTGRES_DB`, `POSTGRES_USER`, and `POSTGRES_PASSWORD` for the database owner.
+- `POSTGRES_APP_USER` and `POSTGRES_APP_PASSWORD` for the least-privilege application account.
+- `RATE_LIMIT_SECRET` and `SITE_URL=http://localhost:3000`.
 
-Run:
+On a fresh volume, Compose initialisation creates the runtime role, applies the schema, and grants only the required permissions. Run:
 
 ```bash
 docker compose up --build -d
 ```
 
-Apply the schema inside the database container using a controlled administrative session:
-
-```bash
-docker compose exec -T database psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" < database/schema.sql
-```
+The database is not published on the host port. The web container receives only the runtime account. Existing volumes do not rerun initialisation scripts; apply migrations and grants using a controlled database-admin session.
 
 The Docker health check requires a configured, reachable database. The app port is bound to loopback; put a trusted HTTPS reverse proxy in front of it.
 
