@@ -17,6 +17,25 @@ jobs:
   quality:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/dofacle_test
+      DATABASE_SSL: "false"
+      RATE_LIMIT_SECRET: ci-only-rate-limit-secret-with-at-least-32-characters
+      SITE_URL: https://dofacle.test
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: dofacle_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d dofacle_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -30,7 +49,9 @@ jobs:
         run: npm run lint
       - name: Type check
         run: npm run typecheck
-      - name: Unit tests
+      - name: Prepare integration test database
+        run: node scripts/test-database.mjs
+      - name: Unit and integration tests
         run: npm test
       - name: Production build
         run: npm run build
