@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/seo";
 import { PageIntro } from "@/components/page-intro";
 import { ContactForm } from "@/components/contact-form";
 
-export const metadata: Metadata = { title: "Start a project", description: "Tell DOFACLE about the digital challenge, workflow, or product you are exploring." };
+export const metadata = createPageMetadata("Start a project", "Tell DOFACLE about the digital challenge, workflow, or product you are exploring.", "/contact");
 
 export default function ContactPage() {
   return <main id="main-content">
