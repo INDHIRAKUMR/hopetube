@@ -21,13 +21,17 @@ Do not publish credentials, customer data, or exploit details in public issues. 
 - Transactional lead/content writes keep their audit events consistent.
 - Security response headers and no powered-by header.
 - No secrets committed; environment template only.
+- CI runs `npm audit --audit-level=high`; the latest verified run reported zero vulnerabilities.
+- CodeQL JavaScript/TypeScript analysis runs on pushes, pull requests, and weekly schedule.
+- Dependabot proposes weekly npm and GitHub Actions dependency updates.
 
 ## Remaining security work
 - Configure and verify trusted proxy IP headers.
 - Review database grants and connection TLS for the actual provider.
 - Add an operational retention/cleanup policy for rate-limit and audit records.
 - Commit a dependency lockfile and switch CI/container installs to `npm ci`.
-- Review results from the newly added `npm audit --audit-level=high` CI step and scheduled CodeQL workflow; configure dependency update automation after repository ownership settings are confirmed.
+- Review GitHub Code Scanning findings after each CodeQL run and review Dependabot updates before merging.
+- Commit a dependency lockfile and switch CI/container installs to `npm ci`.
 - Evaluate a restrictive Content Security Policy after validating Next.js script/style requirements.
 - CI tests cover the public lead API against PostgreSQL, same-origin rejection, consent validation/versioning, rate limiting, CMS safe rendering, and role capability helpers. CI also verifies that the runtime database role cannot insert privileged admin accounts.
 - Still test session revocation, login/logout cookie behaviour, unauthenticated admin API denial, and full role boundaries in a deployed test environment.
