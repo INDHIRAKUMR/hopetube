@@ -426,3 +426,17 @@ h1 em, h2 em { color: var(--moss); font-style: normal; }
   .admin-content-form { grid-template-columns: 1fr; }
   .admin-content-form .admin-body-field { grid-column: auto; }
 }
+
+.cms-page-content { max-width: 980px; padding-bottom: 120px; }
+.cms-blocks > h2 { margin: 58px 0 18px; font-size: clamp(1.8rem,3.5vw,3rem); line-height: 1.05; letter-spacing: -.06em; }
+.cms-blocks > h3 { margin: 40px 0 14px; font-size: 1.5rem; letter-spacing: -.04em; }
+.cms-blocks > p, .cms-blocks > ul { color: var(--muted); font-size: 1rem; line-height: 1.9; }
+.cms-blocks > ul { padding-left: 24px; }
+.cms-blocks > p .button { margin-top: 16px; }
+.cms-callout { margin: 34px 0; padding: 26px 30px; border-left: 3px solid var(--moss); background: var(--paper-alt); }
+.cms-callout strong { display: block; margin-bottom: 8px; }
+.cms-callout p { margin: 0; color: var(--muted); line-height: 1.8; }
+.preview-ribbon { padding: 12px 20px; background: #f4e6d7; color: #7d3f20; font-size: .65rem; font-weight: 800; letter-spacing: .15em; text-align: center; }
+.admin-form-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.admin-actions a { display: inline-block; padding: 7px 10px; border: 1px solid var(--line); border-radius: 99px; font-size: .68rem; }
+.admin-table { min-width: 720px; }
