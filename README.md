@@ -4,17 +4,22 @@ DOFACLE is a technology and digital engineering company building intelligent dig
 
 > We engineer digital experiences that make businesses more intelligent, capable and competitive.
 
-## Project status
+## Repository status
 
-This repository was confirmed as the intended DOFACLE repository. It was empty at the start of implementation, so there was no existing application stack or source code to preserve.
+This repository contains the initial public website, service content model, design-system specification, PostgreSQL schema, enquiry API, and protected admin API/UI foundation.
 
-The initial foundation uses:
-- Next.js App Router
-- TypeScript
-- Tailwind CSS
-- ESLint
+**It is not yet production-ready.** A live database, deployment environment, verified contact channels, legal review, notification provider, and end-to-end production checks still need to be configured.
 
-The stack is a starting point, not a claim that production infrastructure, a CMS, authentication, a database, or lead delivery is configured.
+## Stack
+
+- Next.js 15 App Router
+- React 19
+- TypeScript (strict)
+- Tailwind CSS 4 (base integration; primary visual system is authored CSS)
+- PostgreSQL via `pg`
+- Zod request validation
+- bcryptjs password hashing
+- ESLint 9
 
 ## Local development
 
@@ -27,13 +32,61 @@ npm run dev
 
 Open http://localhost:3000.
 
-## Environment
+Quality commands:
 
-No secrets or production credentials belong in source control. Future integrations must document their required environment variables in `.env.example` and validate them server-side.
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm run check
+```
+
+## Database and backend setup
+
+1. Provision a managed PostgreSQL database.
+2. Apply `database/schema.sql` using a migration/admin database role.
+3. Create an application database role with only required permissions. Do not use the database owner account in the web application.
+4. Copy `.env.example` to `.env.local` and configure `DATABASE_URL`, `DATABASE_SSL` if required, `SESSION_SECRET` (at least 32 random characters), and `SITE_URL` (exact deployed origin, no trailing slash).
+5. Configure the deployment proxy to set a trusted `x-real-ip` header. Do not expose the app directly to untrusted forwarding headers.
+6. Create the first owner account from a secure terminal. Do not put credentials in source control or CI logs:
+
+```bash
+ADMIN_EMAIL=owner@example.com ADMIN_PASSWORD='use-a-unique-password-of-at-least-16-characters' ADMIN_NAME='DOFACLE Owner' npm run admin:create
+```
+
+The bootstrap script inserts a new account; it does not reset an existing password. Store secrets in your hosting provider's secret manager.
+
+Admin access: `/admin/login` and `/admin`. Protected APIs re-check the session and role on every request. Session cookies are HttpOnly, SameSite=Strict, Secure in production, and backed by revocable database sessions. Publishing and deletion are owner-only.
+
+## Lead handling
+
+The public enquiry endpoint is `POST /api/leads`. It validates input on the server, checks the request origin, applies a database-backed rate limit, and stores leads in PostgreSQL. Phone/WhatsApp consent is separate and optional.
+
+No email/CRM notification provider is configured. Leads are stored in the admin workspace; notification status remains `not_configured`. Configure and test a real provider before promising email alerts. Do not log or send lead contents to analytics.
+
+## Editorial workflow
+
+The initial CMS stores typed content entries with draft/review/published/archived status, JSON content, SEO metadata, editor attribution, and audit events. Draft content is not automatically rendered as public website pages yet; public service pages currently use the typed source model in `src/data/services.ts`. Treat CMS publishing as a controlled content store until a public rendering adapter and preview workflow are completed.
+
+## Legal and launch safeguards
+
+- `/privacy` and `/terms` are explicit draft placeholders and noindex. They must be reviewed and completed before public launch.
+- `hello@dofacle.com` must be confirmed as an active monitored mailbox before use. Do not publish unverified phone numbers, addresses, social accounts, customer names, metrics, or credentials.
+- Work page items are clearly labelled illustrative concepts, not client case studies.
+- Verify image/font licences before adding third-party assets.
+- Configure domain DNS, TLS, backups, monitoring, error reporting, and rollback before launch.
+
+## Project documentation
+
+- `PROJECT_STATE.md` — verified progress, known gaps, and next actions.
+- `docs/product-strategy-and-content-model.md` — positioning, sitemap, journeys, enquiry strategy, and future CMS model.
+- `docs/design-system.md` — visual system, responsive rules, components, and accessibility QA.
+- `database/schema.sql` — PostgreSQL schema.
 
 ## Engineering principles
 
-- Inspect before changing; preserve existing behavior as the project grows.
+- Inspect before changing; preserve existing behaviour.
 - Build incrementally and verify each phase.
 - Do not invent customers, case studies, credentials, metrics, or test results.
 - Treat admin authorization, lead data, uploads, and secrets as security-sensitive.
