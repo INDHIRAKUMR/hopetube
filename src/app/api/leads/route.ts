@@ -15,9 +15,12 @@ const leadSchema = z.object({
   timeline: z.string().trim().max(80).optional().or(z.literal("")),
   budgetRange: z.string().trim().max(80).optional().or(z.literal("")),
   contactConsent: z.boolean().default(false),
-  consentTextVersion: z.string().trim().max(40).optional(),
   sourcePage: z.string().trim().max(200).regex(/^\/[a-zA-Z0-9/_-]*$/).optional(),
   websiteField: z.string().max(0).optional(),
+}).superRefine((lead, context) => {
+  if (lead.contactConsent && !lead.phone?.trim()) {
+    context.addIssue({ code: "custom", path: ["phone"], message: "Enter a phone number to allow phone or WhatsApp follow-up." });
+  }
 });
 
 export async function POST(request: NextRequest) {
@@ -38,13 +41,15 @@ export async function POST(request: NextRequest) {
     const allowed = await consumeRateLimit("public-lead", requestAddressKey(request), 5, 900);
     if (!allowed) return NextResponse.json({ error: "Too many enquiries from this connection. Please try again later." }, { status: 429 });
     const lead = parsed.data;
+    const consentVersion = "contact-v1";
     const result = await db.query<{ id: string }>(
       `INSERT INTO leads
        (name,email,phone,organisation,website,service_interest,challenge_description,scope,timeline,budget_range,contact_consent,consent_text_version,consent_timestamp,source_page)
        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,CASE WHEN $11 THEN now() ELSE NULL END,$13)
        RETURNING id`,
-      [lead.name,lead.email.toLowerCase(),lead.phone || null,lead.organisation || null,lead.website || null,lead.serviceInterest,lead.challengeDescription,lead.scope || null,lead.timeline || null,lead.budgetRange || null,lead.contactConsent,lead.contactConsent ? (lead.consentTextVersion || "v1") : null,lead.sourcePage || null],
+      [lead.name,lead.email.toLowerCase(),lead.phone || null,lead.organisation || null,lead.website || null,lead.serviceInterest,lead.challengeDescription,lead.scope || null,lead.timeline || null,lead.budgetRange || null,lead.contactConsent,lead.contactConsent ? consentVersion : null,lead.sourcePage || null],
     );
+    await db.query("INSERT INTO audit_logs (action,resource_type,resource_id,metadata) VALUES ('lead.create','lead',$1,$2::jsonb)", [result.rows[0].id,JSON.stringify({sourcePage:lead.sourcePage||null})]);
     return NextResponse.json({ received: true, reference: result.rows[0].id }, { status: 201 });
   } catch {
     return NextResponse.json({ error: "We could not save your enquiry. Please try again later." }, { status: 503 });
