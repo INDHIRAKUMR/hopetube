@@ -1,6 +1,9 @@
+import { createPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { CapabilityDemo } from "@/components/capability-demo";
 import { services } from "@/data/services";
+
+export const metadata = createPageMetadata("Digital Engineering for What’s Next", "DOFACLE brings product thinking and engineering together across web experiences, AI-enabled workflows, digital growth, and connected business systems.", "/");
 
 const principles = [
   ["01", "Understand the real problem", "Start with people, process, and the outcome that matters."],
