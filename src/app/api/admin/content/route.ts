@@ -25,8 +25,10 @@ export async function POST(request: NextRequest) {
   const admin = await getAdminSession();
   if (!admin || !canManageContent(admin.role)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   if (!isSameOrigin(request)) return NextResponse.json({ error: "Request origin could not be verified." }, { status: 403 });
+  const rawText = await request.text();
+  if (new TextEncoder().encode(rawText).byteLength > 100000) return NextResponse.json({ error: "Request body is too large." }, { status: 413 });
   let raw: unknown;
-  try { raw = await request.json(); } catch { return NextResponse.json({ error: "Invalid request." }, { status: 400 }); }
+  try { raw = JSON.parse(rawText); } catch { return NextResponse.json({ error: "Invalid request." }, { status: 400 }); }
   const parsed = contentSchema.safeParse(raw);
   if (!parsed.success) return NextResponse.json({ error: "Please check the content fields.", issues: parsed.error.flatten().fieldErrors }, { status: 400 });
   if (parsed.data.status === "published" && admin.role !== "owner") return NextResponse.json({ error: "Only an owner can publish content." }, { status: 403 });
