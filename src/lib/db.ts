@@ -7,7 +7,6 @@ if (!connectionString && process.env.NODE_ENV === "production") {
 }
 
 declare global {
-  // eslint-disable-next-line no-var
   var dofacledb: Pool | undefined;
 }
 
