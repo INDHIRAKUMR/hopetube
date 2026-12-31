@@ -13,7 +13,7 @@ export default async function AdminPage() {
   const admin = await getAdminSession();
   if (!admin) redirect("/admin/login");
   const content = canManageContent(admin.role) ? await db.query("SELECT id,content_type,title,slug,summary,body,seo,status,updated_at FROM content_entries ORDER BY updated_at DESC LIMIT 100") : { rows: [] };
-  const leads = canManageLeads(admin.role) ? await db.query("SELECT id,name,email,phone,organisation,service_interest,status,created_at FROM leads ORDER BY created_at DESC LIMIT 100") : { rows: [] };
+  const leads = canManageLeads(admin.role) ? await db.query("SELECT id,name,email,phone,organisation,website,service_interest,challenge_description,scope,timeline,budget_range,status,created_at FROM leads ORDER BY created_at DESC LIMIT 100") : { rows: [] };
   const serialise = (value: unknown) => JSON.parse(JSON.stringify(value));
   return <main id="main-content" className="admin-page"><AdminConsole content={serialise(content.rows)} leads={serialise(leads.rows)} role={admin.role}/></main>;
 }
