@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PageIntro } from "@/components/page-intro";
 
-export const metadata: Metadata = { title: "Work & demonstrations", description: "Explore illustrative capability demonstrations from DOFACLE. Verified client work will be published separately when approved." };
+export const metadata = createPageMetadata("Work & demonstrations", "Explore illustrative capability demonstrations from DOFACLE. Verified client work will be published separately when approved.", "/work");
 
 const demos = [
   { n:"01", type:"Illustrative workflow", title:"From incoming request to a clearer next step", copy:"A concept showing how an enquiry could be captured, categorised, and routed with a human review point before action.", labels:["Workflow mapping","Human approval","Operational visibility"] },
