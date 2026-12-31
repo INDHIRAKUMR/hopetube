@@ -13,8 +13,8 @@ try {
   const roleExists = await pool.query("SELECT 1 FROM pg_roles WHERE rolname=$1", [roleName]);
   const roleStatement = await pool.query(
     roleExists.rowCount
-      ? "SELECT format('ALTER ROLE %I LOGIN PASSWORD %L', $1, $2) AS sql"
-      : "SELECT format('CREATE ROLE %I LOGIN PASSWORD %L', $1, $2) AS sql",
+      ? "SELECT format('ALTER ROLE %I LOGIN PASSWORD %L', $1::text, $2::text) AS sql"
+      : "SELECT format('CREATE ROLE %I LOGIN PASSWORD %L', $1::text, $2::text) AS sql",
     [roleName, appPassword],
   );
   await pool.query(roleStatement.rows[0].sql);
