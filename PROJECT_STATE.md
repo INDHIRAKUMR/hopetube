@@ -66,7 +66,7 @@ Database, hosting, email, analytics, and monitoring providers remain unselected.
 
 ## Verification
 
-Latest full GitHub Actions run verified at implementation commit `49b2bc52422584752a28d5cf9e20c2a445128f39`:
+Latest full GitHub Actions run verified at commit `8025c7403d107e5c6e4c459a723442ab47081dd9`:
 
 - Dependency installation — passed
 - ESLint — passed
