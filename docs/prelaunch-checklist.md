@@ -44,11 +44,14 @@ Do not announce a production launch until every applicable blocker below is reso
 - [ ] Configure encrypted automated backups and perform a restore test.
 - [ ] Configure uptime/error monitoring and restricted log access.
 - [ ] Define incident response contact, escalation, and rollback steps.
+- [ ] Commit and review a dependency lockfile; switch CI and container installs to `npm ci`.
 - [ ] Complete dependency audit, production build, API integration tests, browser E2E, accessibility audit, and security review.
+- [ ] Run the production container against the configured database and verify health, login, lead submission, and restart behaviour.
 - [ ] Record deployed commit SHA and confirm rollback to the previous known-good release.
 
 ## Explicit current limitations
 - No production deployment, database, notification provider, analytics provider, DNS/TLS setup, or monitoring account has been connected from this repository work.
+- No package lockfile is committed yet; CI currently uses npm install.
 - Media upload/storage UI and navigation/site-settings editor UI are not implemented.
 - Home and service pages remain source-managed; CMS-managed pages render at /pages/[slug].
 - Privacy and Terms are draft placeholders and must not be treated as final legal documents.
