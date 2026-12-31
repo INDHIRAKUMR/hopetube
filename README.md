@@ -46,10 +46,10 @@ npm run check
 
 1. Provision a managed PostgreSQL database.
 2. Apply `database/schema.sql` using a migration/admin database role.
-3. Create an application database role with only required permissions. Do not use the database owner account in the web application.
-4. Copy `.env.example` to `.env.local` and configure `DATABASE_URL`, `DATABASE_SSL` if required, `RATE_LIMIT_SECRET` (at least 32 random characters), and `SITE_URL` (exact deployed origin, no trailing slash).
+3. Apply `database/runtime-grants.example.sql` after replacing the database and runtime-role names. The app role must not own the schema and must not be able to create admin users.
+4. Copy `.env.example` to `.env.local`. Configure `DATABASE_URL` with the least-privilege runtime account, `ADMIN_DATABASE_URL` with a separate privileged bootstrap connection, `DATABASE_SSL` if required, `RATE_LIMIT_SECRET` (at least 32 random characters), and `SITE_URL` (exact deployed origin, no trailing slash).
 5. Configure the deployment proxy to overwrite a trusted `x-real-ip` header. The application ignores other forwarding headers; do not expose the origin directly to untrusted clients.
-6. Create the first owner account from a secure terminal. Do not put credentials in source control or CI logs:
+6. Create the first owner account from a secure terminal using the privileged bootstrap connection. Do not put credentials in source control or CI logs:
 
 ```bash
 set -a
@@ -63,7 +63,7 @@ npm run admin:create
 unset ADMIN_PASSWORD
 ```
 
-The bootstrap script inserts a new account; it does not reset an existing password. Avoid putting passwords in shell history or CI logs. Store production secrets in your hosting provider's secret manager.
+The bootstrap script requires `ADMIN_DATABASE_URL` and inserts a new account; it does not reset an existing password. The privileged connection is used only by this one-off script and must never be added to the web application environment. Avoid putting passwords in shell history or CI logs. Store production secrets in your hosting provider's secret manager.
 
 Admin access: `/admin/login` and `/admin`. Protected APIs re-check the session and role on every request. Session cookies are HttpOnly, SameSite=Strict, Secure in production, and backed by revocable database sessions. Publishing and deletion are owner-only.
 
