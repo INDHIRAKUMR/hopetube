@@ -1,9 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
+import pg from "pg";
 import { NextRequest } from "next/server";
 
-const enabled = Boolean(process.env.DATABASE_URL);
+const enabled = Boolean(process.env.DATABASE_URL && process.env.TEST_DB_ADMIN_URL);
 const testSecret = "ci-only-rate-limit-secret-with-at-least-32-characters";
 
 function makeRequest(payload:Record<string,unknown>, ip:string, origin="https://dofacle.test") {
@@ -28,6 +29,10 @@ function leadPayload(email:string, overrides:Record<string,unknown>={}) {
   };
 }
 
+function createAdminPool() {
+  return new pg.Pool({ connectionString: process.env.TEST_DB_ADMIN_URL });
+}
+
 test("lead API persists a validated enquiry and its audit event atomically", { skip: !enabled }, async () => {
   process.env.SITE_URL = "https://dofacle.test";
   process.env.RATE_LIMIT_SECRET = testSecret;
@@ -35,6 +40,7 @@ test("lead API persists a validated enquiry and its audit event atomically", { s
     import("../src/app/api/leads/route"),
     import("../src/lib/db"),
   ]);
+  const admin = createAdminPool();
   const email = `ci-${randomUUID()}@example.test`;
   const ip = `198.51.100.${Math.floor(Math.random()*200)+1}`;
   let leadId:string|undefined;
@@ -51,14 +57,15 @@ test("lead API persists a validated enquiry and its audit event atomically", { s
     assert.equal(stored.rows[0]?.contact_consent, true);
     assert.equal(stored.rows[0]?.consent_text_version, "contact-v1");
     assert.ok(stored.rows[0]?.consent_timestamp);
-    const audit = await db.query("SELECT id FROM audit_logs WHERE resource_type='lead' AND resource_id=$1 AND action='lead.create'", [leadId]);
+    const audit = await admin.query("SELECT id FROM audit_logs WHERE resource_type='lead' AND resource_id=$1 AND action='lead.create'", [leadId]);
     assert.equal(audit.rowCount, 1);
   } finally {
     if (leadId) {
-      await db.query("DELETE FROM audit_logs WHERE resource_id=$1", [leadId]);
-      await db.query("DELETE FROM leads WHERE id=$1", [leadId]);
+      await admin.query("DELETE FROM audit_logs WHERE resource_id=$1", [leadId]);
+      await admin.query("DELETE FROM leads WHERE id=$1", [leadId]);
     }
-    await db.query("DELETE FROM request_rate_limits WHERE bucket='public-lead'");
+    await admin.query("DELETE FROM request_rate_limits WHERE bucket='public-lead'");
+    await admin.end();
   }
 });
 
@@ -85,6 +92,7 @@ test("lead API enforces its database-backed request limit", { skip: !enabled }, 
     import("../src/app/api/leads/route"),
     import("../src/lib/db"),
   ]);
+  const admin = createAdminPool();
   const ip = `203.0.113.${Math.floor(Math.random()*200)+1}`;
   const emails = Array.from({length:6},()=>`ci-${randomUUID()}@example.test`);
   const createdIds:string[]=[];
@@ -99,9 +107,19 @@ test("lead API enforces its database-backed request limit", { skip: !enabled }, 
     assert.equal(limited.status,429);
   } finally {
     if (createdIds.length) {
-      await db.query("DELETE FROM audit_logs WHERE resource_id = ANY($1::text[])",[createdIds]);
-      await db.query("DELETE FROM leads WHERE id = ANY($1::uuid[])",[createdIds]);
+      await admin.query("DELETE FROM audit_logs WHERE resource_id = ANY($1::text[])",[createdIds]);
+      await admin.query("DELETE FROM leads WHERE id = ANY($1::uuid[])",[createdIds]);
     }
-    await db.query("DELETE FROM request_rate_limits WHERE bucket='public-lead'");
+    await admin.query("DELETE FROM request_rate_limits WHERE bucket='public-lead'");
+    await admin.end();
   }
+});
+
+test("runtime database role cannot create privileged admin accounts", { skip: !enabled }, async () => {
+  const { db } = await import("../src/lib/db");
+  const result = await db.query<{can_insert_admin:boolean;can_read_admin:boolean}>(
+    "SELECT has_table_privilege(current_user,'admin_users','INSERT') AS can_insert_admin, has_table_privilege(current_user,'admin_users','SELECT') AS can_read_admin",
+  );
+  assert.equal(result.rows[0]?.can_insert_admin, false);
+  assert.equal(result.rows[0]?.can_read_admin, true);
 });
