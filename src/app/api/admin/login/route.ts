@@ -35,9 +35,19 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Email or password is incorrect." }, { status: 401 });
     }
     const token = newSessionToken();
-    await db.query("INSERT INTO admin_sessions (admin_user_id,token_hash,expires_at) VALUES ($1,$2,now()+interval '12 hours')", [user.id,hashToken(token)]);
-    await db.query("UPDATE admin_users SET last_login_at=now(),updated_at=now() WHERE id=$1", [user.id]);
-    await db.query("INSERT INTO audit_logs (actor_user_id,action,resource_type,resource_id) VALUES ($1,'admin.login','admin_user',$1)", [user.id]);
+    const client = await db.connect();
+    try {
+      await client.query("BEGIN");
+      await client.query("INSERT INTO admin_sessions (admin_user_id,token_hash,expires_at) VALUES ($1,$2,now()+interval '12 hours')", [user.id,hashToken(token)]);
+      await client.query("UPDATE admin_users SET last_login_at=now(),updated_at=now() WHERE id=$1", [user.id]);
+      await client.query("INSERT INTO audit_logs (actor_user_id,action,resource_type,resource_id) VALUES ($1,'admin.login','admin_user',$1)", [user.id]);
+      await client.query("COMMIT");
+    } catch (error) {
+      await client.query("ROLLBACK");
+      throw error;
+    } finally {
+      client.release();
+    }
     const cookieStore = await cookies();
     cookieStore.set("dofacle_admin_session", token, {
       httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "strict",
