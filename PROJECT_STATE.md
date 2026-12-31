@@ -2,83 +2,110 @@
 
 Last updated: 2026-12-31
 
-## Repository audit
+## Executive status
+
+The implementation baseline for all seven engineering phases is committed to `main`. The public website, structured CMS page editor, enquiry workflow, PostgreSQL schema, admin authentication/roles, CI pipeline, and Docker deployment configuration are present.
+
+**Production launch is not complete.** No production hosting account, database, DNS/TLS, email/CRM, analytics, monitoring, or backup service has been connected. Company contact/legal facts and real portfolio evidence still require owner verification. Do not describe this repository as production-ready.
+
+## Repository and product
 
 - Repository: `INDHIRAKUMR/hopetube`
 - Confirmed by project owner as the intended DOFACLE repository.
 - Default branch: `main`
-- Initial state: empty; no source files, commits, branches, dependency manifests, or application stack were available to inspect.
-- No pre-existing functionality was available to preserve.
-- No deployment environment, database, authentication provider, domain configuration, analytics, or notification provider has been verified.
+- Product: DOFACLE, a technology and digital engineering company building intelligent digital products and business growth systems.
+- Core message: “We engineer digital experiences that make businesses more intelligent, capable and competitive.”
+- Public domain configured in metadata: `https://dofacle.com`
 
-## Product direction
+## Architecture
 
-DOFACLE is a technology and digital engineering company building intelligent digital products and business growth systems.
+- Next.js 15 App Router
+- React 19
+- TypeScript strict mode
+- Tailwind CSS 4 base integration with a custom authored CSS design system
+- PostgreSQL via `pg`
+- Zod validation
+- bcryptjs password hashing
+- ESLint 9
+- Docker multi-stage production image; Docker Compose for local/small-host setup
 
-Core message: “We engineer digital experiences that make businesses more intelligent, capable and competitive.”
+Database, hosting, email, analytics, and monitoring providers remain unselected. The running web application is designed to use a least-privilege PostgreSQL role. A separate privileged connection is required only for the one-off admin bootstrap script.
 
-Intended capabilities include custom web engineering, technical SEO and digital growth, AI-powered experiences, AI agents and workflow automation, AI integrations, analytics and dashboards, scalable applications, and technology consulting.
+## Phase status
 
-The website should feel like a distinctive premium engineering brand, not a generic agency or SaaS template. Priorities: clear information architecture, accessible UX, editorial visual hierarchy, purposeful motion, credible proof, and non-manipulative lead generation.
+| Phase | Status | Delivered scope / remaining acceptance |
+|---|---|---|
+| 1. Repository audit and project foundation | **Complete** | Empty repository audited; Next.js/TypeScript/CSS foundation committed; install, lint, type-check, test, and build verified in CI. |
+| 2. Product strategy, sitemap, user journeys, and content model | **Complete** | Positioning, audience hypotheses, service taxonomy, sitemap, page purpose, visitor journeys, enquiry flow, content entities, relationships, and owner decisions documented. |
+| 3. Brand design system and responsive experience | **Implemented** | Brand tokens, typography, spacing/grid, component rules, motion, responsive composition, and accessibility targets documented and applied in CSS. Manual visual/accessibility review remains. |
+| 4. Core public website and interactive demonstrations | **Implemented** | Home, solutions index, five service detail routes, work demonstrations, about, contact, legal draft pages, responsive navigation, capability demo, contact form, and 404 page. Browser/device acceptance remains. |
+| 5. Backend, secure CMS, and lead management | **Core implementation complete** | PostgreSQL schema; admin sessions and roles; structured page editor; draft preview; owner-only publish/delete; revisions/audit events; lead intake, consent, status workflow, rate limits, honeypot, and transactional writes. Media upload, navigation editor, and global settings editor are not implemented. |
+| 6. SEO, accessibility, performance, and security hardening | **Baseline implemented** | Route metadata/canonicals, robots, dynamic sitemap, safe CMS renderer, security headers, reduced-motion support, focus states, same-origin checks, body-size checks, trusted proxy IP handling, no-store admin responses, and database least privilege. Full manual/external audits remain. |
+| 7. Automated tests, deployment configuration, and operational readiness | **Implementation baseline complete** | GitHub Actions, PostgreSQL-backed integration tests, Docker Compose validation, production image build, non-root container, health endpoint, environment template, deployment/operations runbook, and pre-launch checklist. Actual production provisioning/deployment, restore test, and operational sign-off remain. |
 
-## Initial architecture decision
+## Implemented public experience
 
-- Framework: Next.js App Router (Next.js 15)
-- Language: TypeScript (strict mode)
-- Styling: Tailwind CSS v4
-- Linting: ESLint 9 with Next.js configurations
-- Rationale: a maintainable React framework with server-rendering and route-level metadata support.
-- This is an initial foundation decision. Database, CMS, authentication, email, analytics, hosting, and deployment choices remain open until their requirements and operational constraints are evaluated.
+- Home page with positioning, capability overview, illustrative interactive challenge demo, approach, and conversion CTAs.
+- Solutions index and five detailed service routes: custom web engineering; AI and workflow automation; SEO and digital growth; data and business systems; technology strategy.
+- Work page contains clearly labelled illustrative concepts, not claimed client case studies.
+- About page explains principles without inventing team biographies or credentials.
+- Contact page has a validated enquiry form; phone/WhatsApp follow-up consent is optional and separate from marketing consent.
+- Privacy and Terms are draft placeholders, marked not for production and noindex.
 
-## Phases
+## Backend and CMS scope
 
-1. Repository audit and project foundation — scaffold committed; runtime verification pending.
-2. Product strategy, sitemap, user journeys, and content model — planning baseline documented in `docs/product-strategy-and-content-model.md`; owner validation of open company facts remains pending.
-3. Brand design system and responsive experience — not started; initial homepage visual direction is only a hypothesis.
-4. Core public website and interactive demonstrations — initial homepage draft committed; expansion pending.
-5. Backend, secure CMS, and lead-management workflows — pending.
-6. SEO, accessibility, performance, and security hardening — basic metadata/accessibility foundations only; full audit pending.
-7. Automated tests, deployment configuration, and operational readiness — pending.
-
-## Completed work
-
-- Confirmed the repository is the intended project repository.
-- Audited the initially empty repository.
-- Added a minimal Next.js App Router, TypeScript, Tailwind CSS, and ESLint scaffold.
-- Added an initial responsive homepage direction and basic metadata.
-- Documented the product positioning, audience hypotheses, service taxonomy, route plan, navigation, visitor journeys, enquiry strategy, future CMS content entities/relationships/roles, accessibility and SEO requirements, evidence policy, open owner decisions, and Phase 3 handoff.
-- Added project documentation and this state file.
-
-## Files created
-
-- `README.md`
-- `PROJECT_STATE.md`
-- `package.json`
-- `tsconfig.json`
-- `next.config.ts`
-- `postcss.config.mjs`
-- `eslint.config.mjs`
-- `src/app/globals.css`
-- `src/app/layout.tsx`
-- `src/app/page.tsx`
-- `docs/product-strategy-and-content-model.md`
+- PostgreSQL schema for admin users/sessions, content entries/revisions, leads, rate limits, audit logs, media metadata, navigation, and site settings.
+- Owner, editor, and lead-manager role boundaries are enforced server-side.
+- Admin session tokens are random and only their hashes are stored; cookies are HttpOnly and SameSite=Strict, Secure in production.
+- The CMS currently edits website pages through structured blocks: headings, paragraphs, lists, callouts, and approved CTA links.
+- Published CMS pages render at `/pages/[slug]`; home and service pages remain source-managed.
+- Content publishing and deletion are owner-only.
+- Lead creation and audit events are transactional. Lead status updates are role-protected and audited.
+- The web runtime role cannot create admin accounts. Bootstrap requires `ADMIN_DATABASE_URL`, which must never be injected into the web service.
+- No transactional email/CRM provider is configured. Leads persist in PostgreSQL and are visible in the admin workspace.
 
 ## Verification
 
-- GitHub accepted the file commits on the `main` branch.
-- Phase 2 planning documentation is committed.
-- Dependency installation, lockfile generation, local build, lint, automated tests, and browser checks have not yet been run.
-- No production-readiness claim is made.
+Latest full GitHub Actions run verified at implementation commit `49b2bc52422584752a28d5cf9e20c2a445128f39`:
 
-## Known gaps / risks
+- Dependency installation — passed
+- ESLint — passed
+- TypeScript type-check — passed
+- PostgreSQL schema and restricted application-role setup — passed
+- Unit/integration tests — **18 passed, 0 failed, 0 skipped**
+- Next.js production build — passed
+- Docker Compose configuration validation — passed
+- Production Docker image build — passed
 
-- The scaffold has not yet been installed or executed in a local environment.
-- No backend, database, CMS, admin authentication, lead persistence, spam protection, notification integration, analytics, or deployment configuration exists yet.
-- Brand assets, final copy, verified portfolio evidence, and legal content still need to be supplied or developed.
-- The initial homepage uses `hello@dofacle.com` as a placeholder enquiry address; confirm that this mailbox is active before launch.
-- Company facts still requiring owner confirmation are listed in the Phase 2 product strategy document, including service priorities, operating geography, public contact channels, case-study permissions, language, lead workflow, legal identity, and analytics.
-- Production secrets and external service credentials are intentionally not included.
+CI integration coverage includes safe CMS rendering, service data/metadata, role helper boundaries, same-origin checks, HMAC rate-limit identity, lead validation/consent persistence/audit, database-backed rate limiting, and verification that the app role cannot insert admin users.
+
+The CI run built the container image but did not deploy it to a live host or perform a production container/database smoke test.
+
+## Known gaps and launch blockers
+
+1. **No production deployment:** hosting provider/account, production PostgreSQL, DNS, TLS, reverse proxy, and production environment secrets are not configured.
+2. **No verified contact channel:** `hello@dofacle.com` is a placeholder and must be confirmed active/monitored before publication or use.
+3. **Company facts need owner confirmation:** legal entity, public contact details, service priorities, operating geography, official profiles, and engagement terms.
+4. **No approved client proof:** no customer names, logos, testimonials, case studies, or outcome metrics are invented. Work concepts are explicitly illustrative.
+5. **Legal review required:** Privacy and Terms are placeholders, not final policies or legal advice.
+6. **Integrations not configured:** no transactional email/CRM, analytics, error reporting, uptime monitoring, or backup provider.
+7. **CMS limitations:** media upload/storage UI, navigation editor, global site-settings editor, and public renderers for non-page content types are not implemented.
+8. **Content management scope:** homepage and service pages remain source-managed; CMS pages are available at `/pages/[slug]`.
+9. **Reproducibility:** no package lockfile is committed yet; CI and Docker currently use `npm install`, not `npm ci`.
+10. **Acceptance testing:** browser E2E, manual screen-reader/keyboard/contrast checks, mobile device review, performance/load testing, backup restore testing, and independent security review remain outstanding.
+11. **Operational policies:** production retention periods, scheduled cleanup, incident response, notification retries, and data-subject request handling require owner/provider decisions.
+
+## Important project files
+
+- `docs/product-strategy-and-content-model.md` — product positioning, architecture, journeys, and CMS model.
+- `docs/design-system.md` — visual tokens, responsive rules, components, and accessibility requirements.
+- `docs/deployment-operations.md` — deployment topology, privileged bootstrap, Compose, backup, monitoring, and recovery.
+- `docs/prelaunch-checklist.md` — production acceptance checklist.
+- `database/schema.sql` — PostgreSQL schema.
+- `database/runtime-grants.example.sql` — least-privilege grants for a production runtime role.
+- `SECURITY.md` — implemented controls and remaining security work.
+- `.github/workflows/ci.yml` — automated quality, integration, build, and container checks.
 
 ## Next exact action
 
-Begin Phase 3: define DOFACLE brand foundations and a complete responsive design system (design tokens, typography, grid, components, page compositions, interaction states, and accessibility rules) using the Phase 2 product strategy document as the source of truth. Do not begin backend/CMS work during Phase 3.
+Select the production hosting and managed PostgreSQL providers, verify the public contact/legal details, then provision the production runtime database role and secrets. Only after those owner-controlled inputs exist can the container be deployed behind verified HTTPS/proxy configuration and the production smoke, backup-restore, accessibility, and security acceptance checks be completed.
