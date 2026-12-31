@@ -15,7 +15,7 @@ export function hashRateLimitKey(value: string) {
 export function requestAddressKey(request: NextRequest) {
   // Configure the deployment proxy to overwrite x-real-ip; do not trust arbitrary
   // client-supplied forwarding headers on an untrusted direct-to-origin deployment.
-  return request.headers.get("x-real-ip") ?? request.headers.get("cf-connecting-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown-client";
+  return request.headers.get("x-real-ip") ?? request.headers.get("cf-connecting-ip") ?? "unknown-client";
 }
 
 export function isSameOrigin(request: NextRequest) {
