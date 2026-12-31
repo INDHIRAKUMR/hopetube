@@ -7,8 +7,8 @@ export function hashToken(value: string) {
 }
 
 export function hashRateLimitKey(value: string) {
-  const secret = process.env.SESSION_SECRET;
-  if (!secret || secret.length < 32) throw new Error("SESSION_SECRET must contain at least 32 characters.");
+  const secret = process.env.RATE_LIMIT_SECRET;
+  if (!secret || secret.length < 32) throw new Error("RATE_LIMIT_SECRET must contain at least 32 characters.");
   return createHmac("sha256", secret).update(value).digest("hex");
 }
 
