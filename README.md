@@ -6,7 +6,7 @@ DOFACLE is a technology and digital engineering company building intelligent dig
 
 ## Repository status
 
-This repository contains the initial public website, service content model, design-system specification, PostgreSQL schema, enquiry API, and protected admin API/UI foundation.
+This repository contains the DOFACLE public website, responsive design system, interactive capability demonstration, PostgreSQL-backed enquiry workflow, protected admin workspace, and structured CMS page editor.
 
 **It is not yet production-ready.** A live database, deployment environment, verified contact channels, legal review, notification provider, and end-to-end production checks still need to be configured.
 
