@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { getAdminSession, canManageContent } from "@/lib/admin-auth";
+import { isSameOrigin } from "@/lib/security";
 
 const contentSchema = z.object({
   contentType: z.enum(["page","service","work","faq","insight"]),
@@ -23,7 +24,7 @@ export async function GET() {
 export async function POST(request: NextRequest) {
   const admin = await getAdminSession();
   if (!admin || !canManageContent(admin.role)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-  if (request.headers.get("origin") !== process.env.SITE_URL) return NextResponse.json({ error: "Request origin could not be verified." }, { status: 403 });
+  if (!isSameOrigin(request)) return NextResponse.json({ error: "Request origin could not be verified." }, { status: 403 });
   let raw: unknown;
   try { raw = await request.json(); } catch { return NextResponse.json({ error: "Invalid request." }, { status: 400 }); }
   const parsed = contentSchema.safeParse(raw);
