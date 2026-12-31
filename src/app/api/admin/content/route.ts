@@ -5,7 +5,7 @@ import { getAdminSession, canManageContent } from "@/lib/admin-auth";
 import { isSameOrigin } from "@/lib/security";
 
 const contentSchema = z.object({
-  contentType: z.enum(["page","service","work","faq","insight"]),
+  contentType: z.literal("page"),
   title: z.string().trim().min(2).max(180),
   slug: z.string().trim().min(2).max(180).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   summary: z.string().trim().max(500).default(""),
