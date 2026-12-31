@@ -2,13 +2,14 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { getAdminSession, canManageLeads } from "@/lib/admin-auth";
+import { isSameOrigin } from "@/lib/security";
 
 const schema = z.object({ status: z.enum(["new","reviewing","qualified","in_progress","closed","spam"]), internalNotes: z.string().max(5000).optional() });
 
 export async function PATCH(request: NextRequest, context: { params: Promise<{ id: string }> }) {
   const admin = await getAdminSession();
   if (!admin || !canManageLeads(admin.role)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-  if (request.headers.get("origin") !== process.env.SITE_URL) return NextResponse.json({ error: "Request origin could not be verified." }, { status: 403 });
+  if (!isSameOrigin(request)) return NextResponse.json({ error: "Request origin could not be verified." }, { status: 403 });
   let raw: unknown;
   try { raw = await request.json(); } catch { return NextResponse.json({ error: "Invalid request." }, { status: 400 }); }
   const parsed = schema.safeParse(raw);
