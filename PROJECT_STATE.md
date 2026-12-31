@@ -4,7 +4,7 @@ Last updated: 2026-12-31
 
 ## Executive status
 
-The implementation baseline for all seven engineering phases is committed to `main`. The public website, structured CMS page editor, enquiry workflow, PostgreSQL schema, admin authentication/roles, CI pipeline, and Docker deployment configuration are present.
+The implementation baseline for all seven engineering phases is committed to `main`. The public website, structured CMS page editor, enquiry workflow, PostgreSQL schema, admin authentication/roles, CI pipeline, CodeQL analysis, dependency update automation, and Docker deployment configuration are present.
 
 **Production launch is not complete.** No production hosting account, database, DNS/TLS, email/CRM, analytics, monitoring, or backup service has been connected. Company contact/legal facts and real portfolio evidence still require owner verification. Do not describe this repository as production-ready.
 
@@ -66,9 +66,10 @@ Database, hosting, email, analytics, and monitoring providers remain unselected.
 
 ## Verification
 
-Latest full GitHub Actions run verified at commit `8025c7403d107e5c6e4c459a723442ab47081dd9` (before the newly added dependency audit step):
+Latest full GitHub Actions run verified at commit `0eda9a9df391ec08f01a47f3ab31813ea8da55c4`:
 
 - Dependency installation — passed
+- `npm audit --audit-level=high` — passed; **0 vulnerabilities reported**
 - ESLint — passed
 - TypeScript type-check — passed
 - PostgreSQL schema and restricted application-role setup — passed
@@ -76,10 +77,12 @@ Latest full GitHub Actions run verified at commit `8025c7403d107e5c6e4c459a72344
 - Next.js production build — passed
 - Docker Compose configuration validation — passed
 - Production Docker image build — passed
+- CodeQL JavaScript/TypeScript analysis workflow — completed successfully
+- Dependabot weekly npm and GitHub Actions update proposals — configured
 
 CI integration coverage includes safe CMS rendering, service data/metadata, role helper boundaries, same-origin checks, HMAC rate-limit identity, lead validation/consent persistence/audit, database-backed rate limiting, and verification that the app role cannot insert admin users.
 
-The CI run built the container image but did not deploy it to a live host or perform a production container/database smoke test. A high-severity npm dependency audit and scheduled CodeQL security-analysis workflow have now been added; their first completed results are pending.
+The CI run built the container image but did not deploy it to a live host or perform a production container/database smoke test. The npm audit gate passed with zero reported vulnerabilities after a patched PostCSS override was added. The CodeQL workflow completed successfully; review any findings in GitHub Security before release.
 
 ## Known gaps and launch blockers
 
