@@ -1,8 +1,25 @@
 import type { MetadataRoute } from "next";
 import { services } from "@/data/services";
+import { db } from "@/lib/db";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = "https://dofacle.com";
   const routes = ["", "/solutions", "/work", "/about", "/contact", ...services.map((service) => `/solutions/${service.slug}`)];
-  return routes.map((route) => ({ url: `${base}${route}`, changeFrequency: route === "" ? "weekly" : "monthly", priority: route === "" ? 1 : route.startsWith("/solutions/") ? 0.8 : 0.6 }));
+  const entries: MetadataRoute.Sitemap = routes.map((route) => ({
+    url: `${base}${route}`,
+    changeFrequency: route === "" ? "weekly" : "monthly",
+    priority: route === "" ? 1 : route.startsWith("/solutions/") ? 0.8 : 0.6,
+  }));
+  if (process.env.DATABASE_URL) {
+    const pages = await db.query<{slug:string;updated_at:Date}>(
+      "SELECT slug,updated_at FROM content_entries WHERE content_type='page' AND status='published'",
+    );
+    for (const page of pages.rows) entries.push({
+      url: `${base}/pages/${page.slug}`,
+      lastModified: page.updated_at,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    });
+  }
+  return entries;
 }
