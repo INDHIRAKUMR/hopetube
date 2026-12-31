@@ -44,7 +44,7 @@ export async function PATCH(request: NextRequest, context: { params: Promise<{ i
 export async function DELETE(request: NextRequest, context: { params: Promise<{ id: string }> }) {
   const admin = await getAdminSession();
   if (!admin || admin.role !== "owner") return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-  if (request.headers.get("origin") !== process.env.SITE_URL) return NextResponse.json({ error: "Request origin could not be verified." }, { status: 403 });
+  if (!isSameOrigin(request)) return NextResponse.json({ error: "Request origin could not be verified." }, { status: 403 });
   const { id } = await context.params;
   const result = await db.query("DELETE FROM content_entries WHERE id=$1 RETURNING id", [id]);
   if (!result.rowCount) return NextResponse.json({ error: "Content not found." }, { status: 404 });
