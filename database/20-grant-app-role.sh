@@ -13,5 +13,5 @@ SELECT format('GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE content_entries TO 
 SELECT format('GRANT INSERT ON TABLE content_revisions TO %I', :'app_user') \gexec
 SELECT format('GRANT INSERT ON TABLE audit_logs TO %I', :'app_user') \gexec
 SELECT format('GRANT SELECT, INSERT, UPDATE ON TABLE leads TO %I', :'app_user') \gexec
-SELECT format('GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE request_rate_limits TO %I', :'app_user') \gexec
+SELECT format('GRANT SELECT, INSERT, UPDATE ON TABLE request_rate_limits TO %I', :'app_user') \gexec
 SQL
