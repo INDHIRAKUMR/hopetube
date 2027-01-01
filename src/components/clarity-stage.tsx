@@ -70,7 +70,7 @@ export function ClarityStage() {
   },[]);
 
   return (
-    <figure ref={stageRef as React.Ref<HTMLElement>} className="clarity-stage liquid-stage automation-stage" style={{"--progress":0} as CSSProperties}>
+    <figure ref={element=>{stageRef.current=element;}} className="clarity-stage liquid-stage automation-stage" style={{"--progress":0} as CSSProperties}>
       <div className="clarity-stage-topline">
         <span><i /> AUTOMATION, WORKING AS ONE</span>
         <span className="clarity-stage-hint">SIX WORKFLOWS · ONE SHARED SYSTEM</span>
