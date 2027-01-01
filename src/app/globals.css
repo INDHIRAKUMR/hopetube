@@ -1097,3 +1097,22 @@ h1,h2,h3,h4{font-family:var(--type-display)}
   .clarity-stage-field{height:292px}
   .clarity-node{width:32%;max-width:32%}
 }
+
+
+/* Workflow sequence: each input arrives in turn, then visibly joins the shared hub */
+.clarity-hub-link-track{fill:none;stroke:rgba(42,132,79,.13);stroke-width:.48;stroke-dasharray:.8 2.2}
+.clarity-hub-active{fill:none;stroke:rgba(36,145,83,.82);stroke-width:.78;stroke-linecap:round;filter:drop-shadow(0 0 2px rgba(49,158,91,.28))}
+.clarity-flow-active{fill:none;stroke:url(#clarity-flow-gradient);stroke-linecap:round;stroke-dasharray:100;transition:stroke-dashoffset .08s linear}
+.clarity-node{transform:translate(-50%,-50%);transition:box-shadow .25s ease,border-color .25s ease}
+.clarity-node:hover{z-index:3;border-color:#8acba0;box-shadow:0 18px 38px rgba(36,107,65,.17),inset 0 1px 0 #fff}
+.clarity-hub-link{transition:opacity .12s linear}
+.clarity-hub-status{color:#278451}
+.clarity-stage-field:after{content:"";position:absolute;left:50%;top:50%;width:31%;aspect-ratio:1;border:1px solid rgba(66,156,98,.12);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+@media(max-width:700px){
+ .clarity-stage-field:after{width:34%}
+ .clarity-hub-link-track{stroke-width:.65}
+ .clarity-hub-active{stroke-width:.95}
+}
+@media(prefers-reduced-motion:reduce){
+ .clarity-flow-active,.clarity-hub-link{transition:none}
+}
