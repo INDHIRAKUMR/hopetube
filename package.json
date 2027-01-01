@@ -6,6 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "lint": "eslint .",
     "test": "tsx --test tests/*.test.ts",
     "typecheck": "tsc --noEmit",
@@ -13,6 +17,7 @@
     "admin:create": "node scripts/create-admin.mjs"
   },
   "dependencies": {
+    "@opennextjs/cloudflare": "^1.21.2",
     "next": "^15.5.9",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
@@ -30,7 +35,8 @@
     "tailwindcss": "^4.1.13",
     "typescript": "^5.9.2",
     "@types/pg": "^8.15.5",
-    "tsx": "^4.20.6"
+    "tsx": "^4.20.6",
+    "wrangler": "^4.177.0"
   },
   "overrides": {
     "postcss": "^8.5.23"
