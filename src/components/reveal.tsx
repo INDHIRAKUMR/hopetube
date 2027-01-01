@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 type RevealProps = {
   as?: "section" | "div";
@@ -8,29 +8,25 @@ type RevealProps = {
 };
 
 export function Reveal({ as = "div", className = "", children }: RevealProps) {
+  const element = useRef<HTMLElement>(null);
   useEffect(() => {
-    const root = document.documentElement;
-    root.classList.add("motion-ready");
-    const nodes = document.querySelectorAll<HTMLElement>("[data-reveal]");
+    const node = element.current;
+    if (!node) return;
+    document.documentElement.classList.add("motion-ready");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce || !("IntersectionObserver" in window)) {
-      nodes.forEach((node) => node.classList.add("is-visible"));
-      return () => root.classList.remove("motion-ready");
+      node.classList.add("is-visible");
+      return;
     }
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        node.classList.add("is-visible");
+        observer.disconnect();
+      }
     }, { threshold: 0.14, rootMargin: "0px 0px -7% 0px" });
-    nodes.forEach((node) => observer.observe(node));
-    return () => {
-      observer.disconnect();
-      root.classList.remove("motion-ready");
-    };
+    observer.observe(node);
+    return () => observer.disconnect();
   }, []);
   const Tag = as;
-  return <Tag className={`reveal-section ${className}`} data-reveal>{children}</Tag>;
+  return <Tag ref={element} className={`reveal-section ${className}`} data-reveal>{children}</Tag>;
 }
