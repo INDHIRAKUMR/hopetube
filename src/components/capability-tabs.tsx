@@ -1,29 +1,22 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
 import { services } from "@/data/services";
 
 export function CapabilityTabs() {
-  const [active, setActive] = useState(0);
-  const service = services[active];
   return (
-    <div className="capability-tabs">
-      <div className="capability-tab-list" role="group" aria-label="Choose a capability">
-        {services.map((item, index) => (
-          <button key={item.slug} type="button" aria-pressed={index === active}
-            onClick={() => setActive(index)}>
-            <span>{item.number}</span>{item.title}
-          </button>
+    <div className="capability-tabs capability-swipe">
+      <div className="capability-swipe-track" aria-label="Five connected capabilities">
+        {services.map((service,index)=>(
+          <article className="capability-tab-panel capability-glass-card" key={service.slug}>
+            <div className="capability-card-top"><span>{service.number}</span><span>{service.eyebrow}</span></div>
+            <h3>{service.title}</h3>
+            <p>{service.summary}</p>
+            <ul>{service.capabilities.slice(0,3).map(item=><li key={item}>{item}</li>)}</ul>
+            <Link className="text-link" href={`/solutions/${service.slug}`}>Explore capability <span aria-hidden="true">↗</span></Link>
+          </article>
         ))}
       </div>
-      <div className="capability-tab-panel glass" key={service.slug} aria-live="polite">
-        <p className="eyebrow">{service.eyebrow}</p>
-        <h3>{service.summary}</h3>
-        <ul>{service.capabilities.map((item) => <li key={item}>{item}</li>)}</ul>
-        <Link className="button button-dark" href={`/solutions/${service.slug}`}>
-          Explore {service.title} <span aria-hidden="true">↗</span>
-        </Link>
-      </div>
+      <p className="capability-swipe-hint"><span>←</span> Swipe or scroll to explore all five <span>→</span></p>
     </div>
   );
 }
