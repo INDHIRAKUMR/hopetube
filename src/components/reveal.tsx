@@ -4,10 +4,11 @@ import { useEffect, useRef, type ReactNode } from "react";
 type RevealProps = {
   as?: "section" | "div";
   className?: string;
+  id?: string;
   children: ReactNode;
 };
 
-export function Reveal({ as = "div", className = "", children }: RevealProps) {
+export function Reveal({ as = "div", className = "", id, children }: RevealProps) {
   const element = useRef<HTMLElement | null>(null);
   const setElement = (node: HTMLElement | null) => {
     element.current = node;
@@ -33,5 +34,5 @@ export function Reveal({ as = "div", className = "", children }: RevealProps) {
   }, []);
 
   const Tag = as;
-  return <Tag ref={setElement} className={`reveal-section ${className}`} data-reveal>{children}</Tag>;
+  return <Tag ref={setElement} id={id} className={`reveal-section ${className}`} data-reveal>{children}</Tag>;
 }
