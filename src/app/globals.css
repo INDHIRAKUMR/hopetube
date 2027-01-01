@@ -775,7 +775,6 @@ h1 em,h2 em{color:#27835d}
 .clarity-hub-link{fill:none;stroke:rgba(52,158,99,.45);stroke-width:.52;stroke-linecap:round;stroke-dasharray:1.2 1.8;filter:drop-shadow(0 0 2px rgba(67,170,112,.24))}
 
 /* Final responsive refinement — DOFACLE */
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap");
 :root{--type-display:"Manrope",system-ui,sans-serif;--type-body:"DM Sans",system-ui,sans-serif;--type-brand:"Space Grotesk",system-ui,sans-serif}
 body{font-family:var(--type-body);font-optical-sizing:auto}
 h1,h2,h3,h4{font-family:var(--type-display)}
