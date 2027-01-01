@@ -17,16 +17,27 @@ test("rate-limit identifiers are HMACed and stable for the same input", () => {
   }
 });
 
-test("rate limiting trusts only the configured reverse-proxy address header", () => {
-  const forwardedOnly = new NextRequest("https://dofacle.com/api/leads", {
-    headers: { "x-forwarded-for": "198.51.100.10", "cf-connecting-ip": "198.51.100.11" },
+test("rate limiting prefers Cloudflare's edge-provided client IP", () => {
+  const request = new NextRequest("https://dofacle.com/api/leads", {
+    headers: {
+      "cf-connecting-ip": "198.51.100.11",
+      "x-real-ip": "203.0.113.20",
+      "x-forwarded-for": "198.51.100.10",
+    },
   });
-  assert.equal(requestAddressKey(forwardedOnly), "unknown-client");
+  assert.equal(requestAddressKey(request), "198.51.100.11");
+});
 
+test("rate limiting supports a configured trusted reverse proxy but ignores forwarded chains", () => {
   const trusted = new NextRequest("https://dofacle.com/api/leads", {
     headers: { "x-real-ip": "203.0.113.20", "x-forwarded-for": "198.51.100.10" },
   });
   assert.equal(requestAddressKey(trusted), "203.0.113.20");
+
+  const untrusted = new NextRequest("https://dofacle.com/api/leads", {
+    headers: { "x-forwarded-for": "198.51.100.10" },
+  });
+  assert.equal(requestAddressKey(untrusted), "unknown-client");
 });
 
 test("state-changing requests require the configured same origin", () => {
