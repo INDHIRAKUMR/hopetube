@@ -1031,3 +1031,5 @@ h1,h2,h3,h4{font-family:var(--type-display)}
   .clarity-stage-cursor-hint{animation:none}
   .button:before{display:none}
 }
+
+@media(max-width:700px){body.navigation-open{overflow:hidden}}
