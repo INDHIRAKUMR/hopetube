@@ -2,6 +2,7 @@ import { createPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { CapabilityDemo } from "@/components/capability-demo";
 import { services } from "@/data/services";
+import { HeroExperience } from "@/components/hero-experience";
 
 export const metadata = createPageMetadata("Digital Engineering for What’s Next", "DOFACLE brings product thinking and engineering together across web experiences, AI-enabled workflows, digital growth, and connected business systems.", "/");
 
@@ -24,18 +25,8 @@ export default function HomePage() {
           <div className="hero-actions"><Link className="button button-dark" href="/contact">Start a conversation <span aria-hidden="true">↗</span></Link><Link className="text-link" href="/solutions">Explore capabilities <span aria-hidden="true">↗</span></Link></div>
           <div className="hero-v2-proof"><span className="proof-line"/> <span>Clarity first. Technology with purpose.</span></div>
         </div>
-        <div className="hero-v2-art" aria-label="Abstract dimensional composition representing connected ideas and systems" role="img">
-          <div className="art-stage">
-            <div className="art-ring ring-a"/><div className="art-ring ring-b"/><div className="art-ring ring-c"/>
-            <div className="art-plane plane-back"/><div className="art-plane plane-front"/>
-            <div className="art-glass-orb"><span>D</span></div>
-            <div className="art-caption caption-a"><i/> DIGITAL SYSTEMS <b>01</b></div>
-            <div className="art-caption caption-b">THOUGHT → FORM <b>↗</b></div>
-            <div className="art-coordinate">13° 04′ N<br/>80° 16′ E</div>
-          </div>
-          <div className="art-index">01 <span>/</span> 05</div>
-        </div>
-      </div>
+        <HeroExperience />
+   </div>
       <div className="hero-v2-bottom"><span>BUILT AROUND THE PROBLEM, NOT THE HYPE.</span><span>SCROLL TO EXPLORE ↓</span></div>
     </section>
     <section className="manifesto-strip"><p>Good technology doesn’t add noise. <strong>It creates room for better work.</strong></p><span>THOUGHTFUL BY DESIGN</span></section>
