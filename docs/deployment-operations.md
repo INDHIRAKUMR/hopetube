@@ -17,8 +17,9 @@ Do not add a load balancer or multiple application replicas until traffic and av
 
 ## Required environment
 
-- `DATABASE_URL`: application database connection string.
-- `DATABASE_SSL`: enable only when the provider requires TLS with a valid certificate.
+- `HYPERDRIVE`: Cloudflare binding configured in `wrangler.jsonc`; its connection string is supplied by the Hyperdrive service. This is the production Worker database connection.
+- `DATABASE_URL`: optional local Node.js / Docker connection string. Do not configure it as a Worker secret when using Hyperdrive.
+- `DATABASE_SSL`: local direct-connection option; Hyperdrive manages its upstream connection.
 - `RATE_LIMIT_SECRET`: at least 32 cryptographically random characters; used to HMAC rate-limit identifiers, not to sign admin sessions. Rotating it resets existing rate-limit buckets.
 - `SITE_URL`: exact public origin (scheme + host, no trailing slash).
 - Trusted reverse proxy must overwrite `x-real-ip` for rate limiting. The application intentionally ignores `x-forwarded-for` and `cf-connecting-ip`; do not expose the origin directly to untrusted clients or allow them to supply this header.
@@ -27,19 +28,17 @@ Never put production secrets in Git, Docker images, build args, screenshots, or 
 
 ## First deployment checklist
 
-1. Provision PostgreSQL and a dedicated database/application role.
-2. Apply `database/schema.sql` using a migration role.
-3. Apply `database/runtime-grants.example.sql` after replacing the database and runtime-role names. The application role must not own the schema or be able to create admin users.
-4. Set `DATABASE_URL` to the least-privilege application connection and `ADMIN_DATABASE_URL` only in the secure one-off bootstrap terminal; never inject the latter into the web service.
-5. Configure the remaining environment variables in the host secret manager.
-6. Build the Docker image from the repository.
-7. Deploy one application instance behind HTTPS.
-8. Confirm `GET /api/health` reports database readiness.
-9. Create the first owner account from a trusted terminal using `ADMIN_DATABASE_URL` and `npm run admin:create`.
-10. Sign in at `/admin/login`; verify owner-only publishing controls.
-11. Submit a test enquiry using non-personal test data; verify persistence, admin visibility, status updates, and audit entries.
-12. Verify rate limits, origin rejection, unauthenticated admin API denial, and role restrictions.
-13. Complete legal content, contact-channel verification, notification integration, accessibility review, and browser testing before launch.
+1. Confirm the Supabase project, least-privilege `dofacle_app` role, and schema are provisioned.
+2. Confirm the Cloudflare Hyperdrive configuration points to the Supabase Session Pooler using the restricted application role.
+3. Keep the `HYPERDRIVE` binding in `wrangler.jsonc` linked to the existing Hyperdrive configuration ID.
+4. Add `RATE_LIMIT_SECRET` as a Cloudflare Worker secret (at least 32 random characters) and `SITE_URL=https://dofacle.com` as a Worker variable. Never commit either secret or the database connection string.
+5. Build the Worker with `npx opennextjs-cloudflare build` and deploy it with `npx wrangler deploy` (or use the equivalent `npm run deploy` script from a trusted terminal).
+6. Confirm `GET /api/health` reports database readiness.
+7. Create the first owner account from a trusted one-off terminal using `ADMIN_DATABASE_URL` and `npm run admin:create`; never configure this privileged URL on the Worker.
+8. Sign in at `/admin/login`; verify owner-only publishing controls.
+9. Submit a test enquiry using non-personal test data; verify persistence, admin visibility, status updates, and audit entries.
+10. Verify rate limits, origin rejection, unauthenticated admin API denial, and role restrictions.
+11. Complete legal content, contact-channel verification, notification integration, accessibility review, and browser testing before launch.
 
 ## Local Docker Compose
 
