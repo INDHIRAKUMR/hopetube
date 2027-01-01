@@ -57,7 +57,10 @@ export function ClarityStage() {
     const initial = resumeFrom.current;
     const tick = (time: number) => {
       if (!start) start = time;
-      const totalElapsed = time - start;\n      const cycleIndex = Math.floor(totalElapsed / 7800);\n      const elapsed = totalElapsed % 7800;\n      const cycleStart = cycleIndex === 0 ? initial : 0;
+      const totalElapsed = time - start;
+      const cycleIndex = Math.floor(totalElapsed / 7800);
+      const elapsed = totalElapsed % 7800;
+      const cycleStart = cycleIndex === 0 ? initial : 0;
       let next = 0;
       if (elapsed < 2200) {
         next = cycleStart + (1 - cycleStart) * ease(elapsed / 2200);
