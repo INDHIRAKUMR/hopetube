@@ -771,3 +771,5 @@ h1 em,h2 em{color:#27835d}
  .hero-film-video{display:none}.clarity-stage-glow,.clarity-hub-aura,.work-art-orbit,.work-art-bubble,.work-art-core,.work-art-flow:before,.work-art-flow:after{animation:none!important}
  .clarity-flow-active{transition:none}
 }
+
+.clarity-hub-link{fill:none;stroke:rgba(52,158,99,.45);stroke-width:.52;stroke-linecap:round;stroke-dasharray:1.2 1.8;filter:drop-shadow(0 0 2px rgba(67,170,112,.24))}
