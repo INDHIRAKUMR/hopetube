@@ -47,23 +47,23 @@ export function SiteHeader() {
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           onClick={() => setOpen((value) => !value)}
         >
-          <span /><span />
+          <span className="premium-menu-label">{open ? "CLOSE" : "MENU"}</span>
+          <span className="premium-menu-mark" aria-hidden="true"><i /><i /></span>
         </button>
       </div>
       <nav
         id="mobile-navigation"
         className={open ? "mobile-nav premium-mobile-nav is-open" : "mobile-nav premium-mobile-nav"}
-        aria-label="Mobile navigation"
+        aria-label="Compact navigation"
         hidden={!open}
       >
-        {links.map((link) => (
+        {links.map((link, index) => (
           <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>
-            {link.label}<span aria-hidden="true">↗</span>
+            <span className="premium-mobile-index">0{index + 1}</span>
+            <span>{link.label}</span>
+            <span className="premium-mobile-arrow" aria-hidden="true">↗</span>
           </Link>
         ))}
-        <Link className="mobile-nav-cta" href="/contact" onClick={() => setOpen(false)}>
-          Book a Demo <span aria-hidden="true">↗</span>
-        </Link>
       </nav>
     </header>
   );
