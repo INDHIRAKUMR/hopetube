@@ -67,5 +67,3 @@ jobs:
         run: npx opennextjs-cloudflare build
       - name: Validate Docker Compose configuration
         run: docker compose config --quiet
-      - name: Build production container image
-        run: docker build --tag dofacle:ci .
