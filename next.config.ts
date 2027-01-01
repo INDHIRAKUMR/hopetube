@@ -3,7 +3,6 @@ import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  output: "standalone",
   async headers() {
     return [{
       source: "/:path*",
