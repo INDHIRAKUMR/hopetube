@@ -8,8 +8,8 @@ export function HeroExperience(){
   if(reduce){node.classList.add("is-ready");return}
   const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){node.classList.add("is-ready");reveal.disconnect()}}),{threshold:.12});
   reveal.observe(node);
-  const move=(event:PointerEvent)=>{const rect=node.getBoundingClientRect();const x=(event.clientX-rect.left)/rect.width-.5;const y=(event.clientY-rect.top)/rect.height-.5;node.style.setProperty("--pointer-x",String(x));node.style.setProperty("--pointer-y",String(y))};
-  const leave=()=>{node.style.setProperty("--pointer-x","0");node.style.setProperty("--pointer-y","0")};
+  const move=(event:PointerEvent)=>{const rect=node.getBoundingClientRect();const x=(event.clientX-rect.left)/rect.width-.5;const y=(event.clientY-rect.top)/rect.height-.5;node.style.setProperty("--pointer-x",(x*10)+"deg");node.style.setProperty("--pointer-y",(y*-8)+"deg")};
+  const leave=()=>{node.style.setProperty("--pointer-x","0deg");node.style.setProperty("--pointer-y","0deg")};
   node.addEventListener("pointermove",move);node.addEventListener("pointerleave",leave);
   return()=>{reveal.disconnect();node.removeEventListener("pointermove",move);node.removeEventListener("pointerleave",leave)};
  },[]);

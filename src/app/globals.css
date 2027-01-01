@@ -204,7 +204,7 @@ h1,h2,h3,p,a,button{font-family:inherit}
 .hero-v2-copy .button{min-height:56px;padding:0 25px;border-radius:3px}
 .hero-v2-proof{margin-top:52px}
 .hero-experience{min-height:620px;perspective:1300px;overflow:visible;--pointer-x:0;--pointer-y:0}
-.hero-scene{position:relative;width:min(100%,660px);aspect-ratio:1;transform-style:preserve-3d;transform:rotateX(calc(var(--pointer-y)*-8deg)) rotateY(calc(var(--pointer-x)*10deg));transition:transform .22s ease-out;isolation:isolate}
+.hero-scene{position:relative;width:min(100%,660px);aspect-ratio:1;transform-style:preserve-3d;transform:rotateX(var(--pointer-y)) rotateY(var(--pointer-x));transition:transform .22s ease-out;isolation:isolate}
 .scene-grid{position:absolute;inset:13%;opacity:.22;background-image:linear-gradient(rgba(96,137,151,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(96,137,151,.16) 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(ellipse,#000 20%,transparent 73%);transform:rotateX(66deg) rotateZ(-24deg) translateZ(-65px)}
 .scene-orbit{position:absolute;inset:15%;border:1px solid rgba(87,135,153,.32);border-radius:50%;transform-style:preserve-3d}
 .orbit-one{transform:rotateX(70deg) rotateZ(-28deg) translateZ(36px);animation:scene-orbit-a 28s linear infinite}
