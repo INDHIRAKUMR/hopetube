@@ -8,7 +8,11 @@ type RevealProps = {
 };
 
 export function Reveal({ as = "div", className = "", children }: RevealProps) {
-  const element = useRef<HTMLElement>(null);
+  const element = useRef<HTMLElement | null>(null);
+  const setElement = (node: HTMLElement | null) => {
+    element.current = node;
+  };
+
   useEffect(() => {
     const node = element.current;
     if (!node) return;
@@ -27,6 +31,7 @@ export function Reveal({ as = "div", className = "", children }: RevealProps) {
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
+
   const Tag = as;
-  return <Tag ref={element} className={`reveal-section ${className}`} data-reveal>{children}</Tag>;
+  return <Tag ref={setElement} className={`reveal-section ${className}`} data-reveal>{children}</Tag>;
 }
