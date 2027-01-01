@@ -4,12 +4,12 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 type FlowNode = { label: string; detail: string; start: [number,number]; controlA: [number,number]; controlB: [number,number]; end: [number,number] };
 const nodes: FlowNode[] = [
- {label:"New enquiry",detail:"CUSTOMER",start:[2,8],controlA:[5,2],controlB:[18,8],end:[13,15]},
- {label:"Customer data",detail:"INFORMATION",start:[75,7],controlA:[91,3],controlB:[83,17],end:[64,15]},
- {label:"Team updates",detail:"OPERATIONS",start:[1,73],controlA:[4,89],controlB:[18,84],end:[13,69]},
- {label:"Approvals",detail:"DECISIONS",start:[76,73],controlA:[94,88],controlB:[82,80],end:[64,69]},
- {label:"Payments",detail:"TRANSACTIONS",start:[38,-2],controlA:[22,-1],controlB:[24,8],end:[38,2]},
- {label:"Reporting",detail:"INSIGHT",start:[38,88],controlA:[22,96],controlB:[26,83],end:[38,84]}
+ {label:"New enquiry",detail:"CUSTOMER",start:[12,15],controlA:[4,2],controlB:[8,12],end:[12,15]},
+ {label:"Customer data",detail:"INFORMATION",start:[88,15],controlA:[96,2],controlB:[92,12],end:[88,15]},
+ {label:"Team updates",detail:"OPERATIONS",start:[12,85],controlA:[2,98],controlB:[8,88],end:[12,85]},
+ {label:"Approvals",detail:"DECISIONS",start:[88,85],controlA:[98,98],controlB:[92,88],end:[88,85]},
+ {label:"Payments",detail:"TRANSACTIONS",start:[50,7],controlA:[31,-4],controlB:[38,1],end:[50,7]},
+ {label:"Reporting",detail:"INSIGHT",start:[50,93],controlA:[31,104],controlB:[38,99],end:[50,93]}
 ];
 function pointAt(n:FlowNode,t:number):[number,number]{
  const [x0,y0]=n.start,[x1,y1]=n.controlA,[x2,y2]=n.controlB,[x3,y3]=n.end,u=1-t;
@@ -27,8 +27,8 @@ export function ClarityStage(){
   const tick=(time:number)=>{
    if(manual.current)return;
    if(!start)start=time;
-   const cycle=((time-start)%5600)/5600;
-   const t=cycle<.72?cycle/.72:1;
+   const cycle=((time-start)%7600)/7600;
+   const t=cycle<.48?cycle/.48:cycle<.62?1:1-(cycle-.62)/.38;
    const eased=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
    setProgress(eased);
    frame.current=requestAnimationFrame(tick);
