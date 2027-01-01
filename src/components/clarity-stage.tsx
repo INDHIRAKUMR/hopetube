@@ -4,12 +4,12 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 type FlowNode = { label: string; detail: string; start: [number,number]; controlA: [number,number]; controlB: [number,number]; end: [number,number] };
 const nodes: FlowNode[] = [
- {label:"New enquiry",detail:"CUSTOMER",start:[12,15],controlA:[4,2],controlB:[8,12],end:[12,15]},
- {label:"Customer data",detail:"INFORMATION",start:[88,15],controlA:[96,2],controlB:[92,12],end:[88,15]},
- {label:"Team updates",detail:"OPERATIONS",start:[12,85],controlA:[2,98],controlB:[8,88],end:[12,85]},
- {label:"Approvals",detail:"DECISIONS",start:[88,85],controlA:[98,98],controlB:[92,88],end:[88,85]},
- {label:"Payments",detail:"TRANSACTIONS",start:[50,7],controlA:[31,-4],controlB:[38,1],end:[50,7]},
- {label:"Reporting",detail:"INSIGHT",start:[50,93],controlA:[31,104],controlB:[38,99],end:[50,93]}
+ {label:"New enquiry",detail:"CUSTOMER",start:[18,43],controlA:[2,12],controlB:[8,10],end:[12,15]},
+ {label:"Customer data",detail:"INFORMATION",start:[82,43],controlA:[98,12],controlB:[92,10],end:[88,15]},
+ {label:"Team updates",detail:"OPERATIONS",start:[18,57],controlA:[2,88],controlB:[8,90],end:[12,85]},
+ {label:"Approvals",detail:"DECISIONS",start:[82,57],controlA:[98,88],controlB:[92,90],end:[88,85]},
+ {label:"Payments",detail:"TRANSACTIONS",start:[42,18],controlA:[25,0],controlB:[40,0],end:[50,7]},
+ {label:"Reporting",detail:"INSIGHT",start:[58,82],controlA:[75,100],controlB:[60,100],end:[50,93]}
 ];
 function pointAt(n:FlowNode,t:number):[number,number]{
  const [x0,y0]=n.start,[x1,y1]=n.controlA,[x2,y2]=n.controlB,[x3,y3]=n.end,u=1-t;
