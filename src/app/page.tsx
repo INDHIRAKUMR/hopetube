@@ -39,6 +39,27 @@ export default function HomePage() {
       </div>
       <ClarityStage />
     </Reveal>
+    <Reveal as="section" className="section-wrap method-section">
+      <div className="method-heading">
+        <div><p className="eyebrow">A considered way forward / 01—04</p><h2>Progress is built<br/><em>in layers.</em></h2></div>
+        <p>Every strong digital product starts with a clear reason to exist. We connect the decisions, experience and engineering that turn that reason into something useful.</p>
+      </div>
+      <div className="method-stack">
+        <article className="method-layer method-layer-one">
+          <span className="method-layer-index">01</span><div className="method-layer-name"><small>THE FOUNDATION</small><h3>Direction</h3></div><p>Understand the people, the friction and the outcome worth pursuing.</p><span className="method-layer-mark">↗</span>
+        </article>
+        <article className="method-layer method-layer-two">
+          <span className="method-layer-index">02</span><div className="method-layer-name"><small>THE EXPERIENCE</small><h3>Design</h3></div><p>Shape a clear journey that makes complex things feel simple.</p><span className="method-layer-mark">↗</span>
+        </article>
+        <article className="method-layer method-layer-three">
+          <span className="method-layer-index">03</span><div className="method-layer-name"><small>THE SYSTEM</small><h3>Engineering</h3></div><p>Build dependable products, integrations and intelligent workflows.</p><span className="method-layer-mark">↗</span>
+        </article>
+        <article className="method-layer method-layer-four">
+          <span className="method-layer-index">04</span><div className="method-layer-name"><small>THE CONTINUOUS LOOP</small><h3>Evolution</h3></div><p>Learn from real use, improve what matters and keep moving forward.</p><span className="method-layer-mark">↗</span>
+        </article>
+      </div>
+      <div className="method-foot"><span>ONE CONNECTED PROCESS</span><span>FROM FIRST QUESTION TO WHAT’S NEXT <b>↗</b></span></div>
+    </Reveal>
     <Reveal as="section" className="section-wrap services-section">
       <div className="section-heading split-heading"><div><p className="eyebrow">Capabilities / 01—05</p><h2>One connected<br/><em>way forward.</em></h2></div><p className="section-aside">From a sharper digital presence to connected operations, we shape the right combination of design and technology around the challenge.</p></div>
       <CapabilityTabs />
