@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 
 type FlowNode = {
   label: string; detail: string;
@@ -27,23 +27,50 @@ const clamp=(v:number)=>Math.max(0,Math.min(1,v));
 const ease=(t:number)=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 
 export function ClarityStage() {
-  const [progress,setProgress]=useState(0);
+  const stageRef=useRef<HTMLElement|null>(null);
+  const nodeRefs=useRef<Array<HTMLDivElement|null>>([]);
+  const flowRefs=useRef<Array<SVGPathElement|null>>([]);
+  const hubLinkRefs=useRef<Array<SVGPathElement|null>>([]);
+  const endpointRefs=useRef<Array<SVGCircleElement|null>>([]);
+  const hubRef=useRef<HTMLDivElement|null>(null);
   const frame=useRef<number|null>(null);
+
   useEffect(()=>{
-    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){setProgress(1);return;}
+    const applyProgress=(progress:number)=>{
+      stageRef.current?.style.setProperty("--progress",String(progress));
+      nodes.forEach((node,index)=>{
+        const p=clamp((progress-index*.045)/(1-index*.045));
+        const [x,y]=pointAt(node,p);
+        const element=nodeRefs.current[index];
+        if(element){element.style.left=`${x}%`;element.style.top=`${y}%`;}
+        if(flowRefs.current[index])flowRefs.current[index]!.style.strokeDashoffset=String(100-p*100);
+        if(hubLinkRefs.current[index]){
+          hubLinkRefs.current[index]!.style.strokeDashoffset=String(100-p*100);
+          hubLinkRefs.current[index]!.style.opacity=String(p);
+        }
+        if(endpointRefs.current[index])endpointRefs.current[index]!.style.opacity=String(.22+p*.78);
+      });
+      if(hubRef.current)hubRef.current.style.opacity=String(.76+progress*.24);
+    };
+
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      applyProgress(1);
+      return;
+    }
     let start=0;
     const tick=(time:number)=>{
       if(!start)start=time;
       const elapsed=(time-start)%7600;
       const next=elapsed<2600?ease(elapsed/2600):elapsed<4300?1:elapsed<6900?1-ease((elapsed-4300)/2600):0;
-      setProgress(next);
+      applyProgress(next);
       frame.current=requestAnimationFrame(tick);
     };
     frame.current=requestAnimationFrame(tick);
     return()=>{if(frame.current!==null)cancelAnimationFrame(frame.current);};
   },[]);
+
   return (
-    <figure className="clarity-stage liquid-stage automation-stage" style={{"--progress":progress} as CSSProperties}>
+    <figure ref={stageRef as React.Ref<HTMLElement>} className="clarity-stage liquid-stage automation-stage" style={{"--progress":0} as CSSProperties}>
       <div className="clarity-stage-topline">
         <span><i /> AUTOMATION, WORKING AS ONE</span>
         <span className="clarity-stage-hint">SIX WORKFLOWS · ONE SHARED SYSTEM</span>
@@ -53,26 +80,20 @@ export function ClarityStage() {
         <div className="clarity-stage-glow" />
         <svg className="clarity-connections" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <defs><linearGradient id="clarity-flow-gradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#a6d9bd"/><stop offset="52%" stopColor="#42a879"/><stop offset="100%" stopColor="#a8d9cf"/></linearGradient></defs>
-          {nodes.map((node,index)=>{
-            const p=clamp((progress-index*.045)/(1-index*.045));
-            return <g key={node.label}>
-              <path className="clarity-flow-track" d={pathFor(node)}/>
-              <path className="clarity-flow-active" d={pathFor(node)} pathLength="100" style={{strokeDashoffset:100-p*100}}/>
-              <path className="clarity-hub-link-track" d={hubPathFor(node)}/>
-              <path className="clarity-hub-link clarity-hub-active" d={hubPathFor(node)} pathLength="100" style={{strokeDashoffset:100-p*100,opacity:p}}/>
-              <circle className="clarity-flow-end" cx={node.end[0]} cy={node.end[1]} r="1.05" style={{opacity:.22+p*.78}}/>
-            </g>;
-          })}
+          {nodes.map((node,index)=><g key={node.label}>
+            <path className="clarity-flow-track" d={pathFor(node)}/>
+            <path ref={element=>{flowRefs.current[index]=element;}} className="clarity-flow-active" d={pathFor(node)} pathLength="100" style={{strokeDashoffset:100}}/>
+            <path className="clarity-hub-link-track" d={hubPathFor(node)}/>
+            <path ref={element=>{hubLinkRefs.current[index]=element;}} className="clarity-hub-link clarity-hub-active" d={hubPathFor(node)} pathLength="100" style={{strokeDashoffset:100,opacity:0}}/>
+            <circle ref={element=>{endpointRefs.current[index]=element;}} className="clarity-flow-end" cx={node.end[0]} cy={node.end[1]} r="1.05" style={{opacity:.22}}/>
+          </g>)}
         </svg>
-        {nodes.map((node,index)=>{
-          const p=clamp((progress-index*.045)/(1-index*.045)),[x,y]=pointAt(node,p);
-          return <div className="clarity-node liquid-node" key={node.label} style={{left:`${x}%`,top:`${y}%`,"--node-index":index} as CSSProperties}>
-            <span className="clarity-node-icon"><i/></span>
-            <span className="clarity-node-copy"><strong>{node.label}</strong><small>{node.detail}</small></span>
-            <span className="clarity-node-check" aria-hidden="true">↗</span>
-          </div>;
-        })}
-        <div className="clarity-hub liquid-hub" style={{opacity:.76+progress*.24}}>
+        {nodes.map((node,index)=><div ref={element=>{nodeRefs.current[index]=element;}} className="clarity-node liquid-node" key={node.label} style={{left:`${node.start[0]}%`,top:`${node.start[1]}%`,"--node-index":index} as CSSProperties}>
+          <span className="clarity-node-icon"><i/></span>
+          <span className="clarity-node-copy"><strong>{node.label}</strong><small>{node.detail}</small></span>
+          <span className="clarity-node-check" aria-hidden="true">↗</span>
+        </div>)}
+        <div ref={hubRef} className="clarity-hub liquid-hub" style={{opacity:.76}}>
           <span className="clarity-hub-aura"/>
           <span className="clarity-hub-symbol"><i/><i/><i/></span>
           <small>DOFACLE AUTOMATION</small>
