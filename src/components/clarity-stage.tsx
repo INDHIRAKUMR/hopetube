@@ -43,6 +43,7 @@ export function ClarityStage() {
   const [progress, setProgress] = useState(0);
   const [playing, setPlaying] = useState(true);
   const frame = useRef<number | null>(null);
+  const resumeFrom = useRef(progress);
 
   useEffect(() => {
     if (!playing) return;
@@ -53,7 +54,7 @@ export function ClarityStage() {
     }
 
     let start = 0;
-    const initial = progress;
+    const initial = resumeFrom.current;
     const tick = (time: number) => {
       if (!start) start = time;
       const elapsed = (time - start) % 7800;
@@ -79,6 +80,7 @@ export function ClarityStage() {
   }, [playing]);
 
   const changeProgress = (value: number) => {
+    resumeFrom.current = value;
     setPlaying(false);
     setProgress(value);
   };
@@ -145,7 +147,7 @@ export function ClarityStage() {
         <button
           className="clarity-play-toggle"
           type="button"
-          onClick={() => setPlaying((value) => !value)}
+          onClick={() => { resumeFrom.current = progress; setPlaying((value) => !value); }}
           aria-label={playing ? "Pause workflow animation" : "Play workflow animation"}
         >
           {playing ? "Ⅱ Pause" : "▶ Play"}
