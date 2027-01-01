@@ -38,7 +38,7 @@ export default function HomePage() {
       <Reveal as="section" className="section-wrap clarity-section">
         <div className="section-heading split-heading">
           <div><p className="eyebrow">From complexity to clarity</p><h2>Bring the moving<br /><em>parts together.</em></h2></div>
-          <p className="section-aside">Watch separate parts find their place in one connected flow.</p>
+          <p className="section-aside">Lead generation, follow-ups, enquiries, support and reporting—connected through intelligent automation, with people in control.</p>
         </div>
         <ClarityStage />
       </Reveal>
@@ -46,7 +46,7 @@ export default function HomePage() {
       <Reveal as="section" className="section-wrap services-section home-capabilities">
         <div className="section-heading split-heading">
           <div><p className="eyebrow">What we bring together</p><h2>One connected<br /><em>way forward.</em></h2></div>
-          <p className="section-aside">The right mix of experience, engineering and intelligence—shaped around the problem.</p>
+          <p className="section-aside">Five complementary capabilities. Swipe through the glass cards to see how strategy, engineering and automation work together.</p>
         </div>
         <CapabilityTabs />
         <div className="section-end-link"><Link className="text-link" href="/solutions">Explore all capabilities <span aria-hidden="true">↗</span></Link></div>
