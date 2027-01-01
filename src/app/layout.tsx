@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: { default: "DOFACLE — Digital Engineering for What's Next", template: "%s | DOFACLE" },
   description: "DOFACLE brings product thinking and engineering together across web experiences, AI-enabled workflows, digital growth, and connected business systems.",
   applicationName: "DOFACLE",
+  icons: { icon: "/VV.png", shortcut: "/VV.png", apple: "/VV.png" },
   openGraph: {
     type: "website", siteName: "DOFACLE",
     title: "DOFACLE — Digital Engineering for What's Next",
