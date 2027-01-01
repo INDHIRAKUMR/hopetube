@@ -15,12 +15,12 @@ type FlowNode = {
 // Every endpoint is a deliberate layout anchor. Nodes finish on a clear
 // perimeter around the hub, so their cards never collide with the glass core.
 const nodes: FlowNode[] = [
-  { label: "New enquiry", detail: "CUSTOMER", start: [17, 18], controlA: [2, 18], controlB: [5, 28], end: [22, 30], hub: [38, 42] },
-  { label: "Customer data", detail: "INFORMATION", start: [83, 18], controlA: [98, 18], controlB: [95, 28], end: [78, 30], hub: [62, 42] },
-  { label: "Team updates", detail: "OPERATIONS", start: [17, 82], controlA: [2, 82], controlB: [5, 72], end: [22, 70], hub: [38, 58] },
-  { label: "Approvals", detail: "DECISIONS", start: [83, 82], controlA: [98, 82], controlB: [95, 72], end: [78, 70], hub: [62, 58] },
-  { label: "Payments", detail: "TRANSACTIONS", start: [50, 7], controlA: [38, 0], controlB: [50, 5], end: [50, 18], hub: [50, 37] },
-  { label: "Reporting", detail: "INSIGHT", start: [50, 93], controlA: [62, 100], controlB: [50, 95], end: [50, 82], hub: [50, 63] }
+  { label: "New enquiry", detail: "CUSTOMER", start: [17, 18], controlA: [2, 18], controlB: [5, 28], end: [22, 31], hub: [38, 42] },
+  { label: "Customer data", detail: "INFORMATION", start: [83, 18], controlA: [98, 18], controlB: [95, 28], end: [78, 31], hub: [62, 42] },
+  { label: "Team updates", detail: "OPERATIONS", start: [17, 82], controlA: [2, 82], controlB: [5, 72], end: [22, 69], hub: [38, 58] },
+  { label: "Approvals", detail: "DECISIONS", start: [83, 82], controlA: [98, 82], controlB: [95, 72], end: [78, 69], hub: [62, 58] },
+  { label: "Payments", detail: "TRANSACTIONS", start: [50, 7], controlA: [38, 0], controlB: [50, 5], end: [50, 16], hub: [50, 37] },
+  { label: "Reporting", detail: "INSIGHT", start: [50, 93], controlA: [62, 100], controlB: [50, 95], end: [50, 84], hub: [50, 63] }
 ];
 
 function pointAt(n: FlowNode, t: number): [number, number] {
@@ -57,10 +57,10 @@ export function ClarityStage() {
     const initial = resumeFrom.current;
     const tick = (time: number) => {
       if (!start) start = time;
-      const elapsed = (time - start) % 7800;
+      const totalElapsed = time - start;\n      const cycleIndex = Math.floor(totalElapsed / 7800);\n      const elapsed = totalElapsed % 7800;\n      const cycleStart = cycleIndex === 0 ? initial : 0;
       let next = 0;
       if (elapsed < 2200) {
-        next = initial + (1 - initial) * ease(elapsed / 2200);
+        next = cycleStart + (1 - cycleStart) * ease(elapsed / 2200);
       } else if (elapsed < 3300) {
         next = 1;
       } else if (elapsed < 5900) {
