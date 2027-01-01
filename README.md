@@ -105,3 +105,4 @@ The CMS provides a structured page editor (headings, paragraphs, lists, callouts
 - Do not invent customers, case studies, credentials, metrics, or test results.
 - Treat admin authorization, lead data, uploads, and secrets as security-sensitive.
 - Keep `PROJECT_STATE.md` current with verified progress and known gaps.
+- <!-- Cloudflare production deployment trigger -->
