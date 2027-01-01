@@ -9,3 +9,9 @@ coverage/
 !.env.example
 .DS_Store
 npm-debug.log*
+
+# Cloudflare Workers / OpenNext
+.open-next/
+.wrangler/
+.dev.vars
+cloudflare-env.d.ts
