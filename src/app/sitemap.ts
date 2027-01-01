@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { services } from "@/data/services";
-import { db } from "@/lib/db";
+import { db, isDatabaseConfigured } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: route === "" ? "weekly" : "monthly",
     priority: route === "" ? 1 : route.startsWith("/solutions/") ? 0.8 : 0.6,
   }));
-  if (process.env.DATABASE_URL) {
+  if (await isDatabaseConfigured()) {
     try {
       const pages = await db.query<{slug:string;updated_at:Date}>(
         "SELECT slug,updated_at FROM content_entries WHERE content_type='page' AND status='published'",
