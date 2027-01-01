@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { db } from "@/lib/db";
+import { db, isDatabaseConfigured } from "@/lib/db";
 import { consumeRateLimit, isSameOrigin, requestAddressKey } from "@/lib/security";
 
 const leadSchema = z.object({
@@ -15,7 +15,7 @@ const leadSchema = z.object({
   timeline: z.string().trim().max(80).optional().or(z.literal("")),
   budgetRange: z.string().trim().max(80).optional().or(z.literal("")),
   contactConsent: z.boolean().default(false),
-  sourcePage: z.string().trim().max(200).regex(/^\/[a-zA-Z0-9/_-]*$/).optional(),
+  sourcePage: z.string().trim().max(200).regex(/^\\/[a-zA-Z0-9/_-]*$/).optional(),
   websiteField: z.string().max(0).optional(),
 }).superRefine((lead, context) => {
   if (lead.contactConsent && !lead.phone?.trim()) {
@@ -25,7 +25,7 @@ const leadSchema = z.object({
 
 export async function POST(request: NextRequest) {
   if (!isSameOrigin(request)) return NextResponse.json({ error: "Request origin could not be verified." }, { status: 403 });
-  if (!process.env.DATABASE_URL || !process.env.RATE_LIMIT_SECRET || process.env.RATE_LIMIT_SECRET.length < 32) {
+  if (!(await isDatabaseConfigured()) || !process.env.RATE_LIMIT_SECRET || process.env.RATE_LIMIT_SECRET.length < 32) {
     return NextResponse.json({ error: "Enquiry service is not configured yet." }, { status: 503 });
   }
 
