@@ -1,11 +1,11 @@
 import { cookies } from "next/headers";
-import { db } from "@/lib/db";
+import { db, isDatabaseConfigured } from "@/lib/db";
 import { hashToken } from "@/lib/security";
 
 export type AdminIdentity = { id: string; email: string; displayName: string; role: "owner" | "editor" | "lead_manager" };
 
 export async function getAdminSession(): Promise<AdminIdentity | null> {
-  if (!process.env.DATABASE_URL) return null;
+  if (!(await isDatabaseConfigured())) return null;
   const cookieStore = await cookies();
   const token = cookieStore.get("dofacle_admin_session")?.value;
   if (!token) return null;
