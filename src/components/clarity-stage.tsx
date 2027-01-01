@@ -37,6 +37,12 @@ function pathFor(n: FlowNode) {
   return `M ${x0} ${y0} C ${x1} ${y1}, ${x2} ${y2}, ${x3} ${y3}`;
 }
 
+function hubPathFor(n: FlowNode) {
+  return `M ${n.end[0]} ${n.end[1]} Q 50 50 ${n.hub[0]} ${n.hub[1]}`;
+}
+
+const clamp01 = (value: number) => Math.max(0, Math.min(1, value));
+
 const ease = (t: number) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
 export function ClarityStage() {
@@ -92,7 +98,7 @@ export function ClarityStage() {
     <figure className="clarity-stage liquid-stage" style={{ "--progress": progress } as CSSProperties}>
       <div className="clarity-stage-topline">
         <span><i /> A CONNECTED WORKFLOW</span>
-        <span className="clarity-stage-hint">DRAG THE CONTROL TO EXPLORE <b>↘</b></span>
+        <span className="clarity-stage-hint">SIX INPUTS · ONE CONNECTED FLOW <b>↘</b></span>
         <span className="clarity-stage-live">LIVE SYSTEM VIEW <b>●</b></span>
       </div>
       <div className="clarity-stage-field">
@@ -105,17 +111,22 @@ export function ClarityStage() {
               <stop offset="100%" stopColor="#a8d9cf" />
             </linearGradient>
           </defs>
-          {nodes.map((node) => (
-            <g key={node.label}>
-              <path className="clarity-flow-track" d={pathFor(node)} />
-              <path className="clarity-flow-active" d={pathFor(node)} pathLength="100" style={{ strokeDashoffset: 100 - progress * 100 }} />
-              <path className="clarity-hub-link" d={`M ${node.end[0]} ${node.end[1]} Q 50 50 ${node.hub[0]} ${node.hub[1]}`} style={{ opacity: progress }} />
-              <circle className="clarity-flow-end" cx={node.end[0]} cy={node.end[1]} r="1.05" style={{ opacity: 0.22 + progress * 0.78 }} />
-            </g>
-          ))}
+          {nodes.map((node, index) => {
+            const nodeProgress = clamp01((progress - index * 0.055) / (1 - index * 0.055));
+            return (
+              <g key={node.label}>
+                <path className="clarity-flow-track" d={pathFor(node)} />
+                <path className="clarity-flow-active" d={pathFor(node)} pathLength="100" style={{ strokeDashoffset: 100 - nodeProgress * 100 }} />
+                <path className="clarity-hub-link-track" d={hubPathFor(node)} />
+                <path className="clarity-hub-link clarity-hub-active" d={hubPathFor(node)} pathLength="100" style={{ strokeDashoffset: 100 - nodeProgress * 100, opacity: nodeProgress }} />
+                <circle className="clarity-flow-end" cx={node.end[0]} cy={node.end[1]} r="1.05" style={{ opacity: 0.22 + nodeProgress * 0.78 }} />
+              </g>
+            );
+          })}
         </svg>
         {nodes.map((node, index) => {
-          const [x, y] = pointAt(node, progress);
+          const nodeProgress = clamp01((progress - index * 0.055) / (1 - index * 0.055));
+          const [x, y] = pointAt(node, nodeProgress);
           return (
             <div className="clarity-node liquid-node" key={node.label} style={{ left: `${x}%`, top: `${y}%`, "--node-index": index } as CSSProperties}>
               <span className="clarity-node-icon"><i /></span>
