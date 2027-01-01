@@ -23,7 +23,6 @@ export function HeroExperience(){
    <div className="scene-node node-one"><span/> STRATEGY <b>01</b></div>
    <div className="scene-node node-two"><span/> EXPERIENCE <b>02</b></div>
    <div className="scene-node node-three"><span/> ENGINEERING <b>03</b></div>
-   <div className="scene-coordinate">13° 04′ N<br/>80° 16′ E</div>
    <div className="scene-crosshair crosshair-one">+</div><div className="scene-crosshair crosshair-two">+</div>
   </div>
   <div className="art-index">01 <span>/</span> 05</div>
