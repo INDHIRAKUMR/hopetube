@@ -1,8 +1,9 @@
 import { createPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { CapabilityDemo } from "@/components/capability-demo";
-import { services } from "@/data/services";
 import { HeroExperience } from "@/components/hero-experience";
+import { ClarityStage } from "@/components/clarity-stage";
+import { CapabilityTabs } from "@/components/capability-tabs";
 import { Reveal } from "@/components/reveal";
 
 export const metadata = createPageMetadata("Digital Engineering for What’s Next", "DOFACLE brings product thinking and engineering together across web experiences, AI-enabled workflows, digital growth, and connected business systems.", "/");
@@ -31,9 +32,16 @@ export default function HomePage() {
       <div className="hero-v2-bottom"><span>BUILT AROUND THE PROBLEM, NOT THE HYPE.</span><span>SCROLL TO EXPLORE ↓</span></div>
     </Reveal>
     <Reveal as="section" className="manifesto-strip"><p>Good technology doesn’t add noise. <strong>It creates room for better work.</strong></p><span>THOUGHTFUL BY DESIGN</span></Reveal>
+    <Reveal as="section" className="section-wrap clarity-section">
+      <div className="section-heading split-heading">
+        <div><p className="eyebrow">From complexity to clarity</p><h2>Bring the moving<br/><em>parts together.</em></h2></div>
+        <p className="section-aside">Move the control to see how disconnected tasks become one connected workflow. A simple illustration of how we approach digital engineering.</p>
+      </div>
+      <ClarityStage />
+    </Reveal>
     <Reveal as="section" className="section-wrap services-section">
       <div className="section-heading split-heading"><div><p className="eyebrow">Capabilities / 01—05</p><h2>One connected<br/><em>way forward.</em></h2></div><p className="section-aside">From a sharper digital presence to connected operations, we shape the right combination of design and technology around the challenge.</p></div>
-      <div className="service-list">{services.map((service) => <Link className="service-row" href={"/solutions/" + service.slug} key={service.slug}><span className="service-number">{service.number}</span><span className="service-main"><span className="service-eyebrow">{service.eyebrow}</span><strong>{service.title}</strong></span><span className="service-summary">{service.summary}</span><span className="service-arrow" aria-hidden="true">↗</span></Link>)}</div>
+      <CapabilityTabs />
       <div className="section-end-link"><Link className="text-link" href="/solutions">Explore all capabilities <span aria-hidden="true">↗</span></Link></div>
     </Reveal>
     <Reveal as="section" className="demo-section"><div className="section-wrap"><div className="section-heading split-heading demo-heading"><div><p className="eyebrow eyebrow-light">Start with the challenge</p><h2>Where could things<br/><em>work better?</em></h2></div><p className="section-aside">Choose a familiar business challenge. See how we frame the opportunity and shape a practical first step.</p></div><CapabilityDemo /></div></Reveal>
