@@ -52,7 +52,7 @@ export default function HomePage() {
         <div className="section-end-link"><Link className="text-link" href="/solutions">Explore all capabilities <span aria-hidden="true">↗</span></Link></div>
       </Reveal>
 
-      <Reveal as="section" className="demo-section">
+      <Reveal as="section" id="demo" className="demo-section">
         <div className="section-wrap">
           <div className="section-heading split-heading demo-heading">
             <div><p className="eyebrow eyebrow-light">See the approach</p><h2>Make the next step<br /><em>clear.</em></h2></div>
