@@ -15,7 +15,7 @@ const leadSchema = z.object({
   timeline: z.string().trim().max(80).optional().or(z.literal("")),
   budgetRange: z.string().trim().max(80).optional().or(z.literal("")),
   contactConsent: z.boolean().default(false),
-  sourcePage: z.string().trim().max(200).regex(/^\\/[a-zA-Z0-9/_-]*$/).optional(),
+  sourcePage: z.string().trim().max(200).regex(/^\/[a-zA-Z0-9/_-]*$/).optional(),
   websiteField: z.string().max(0).optional(),
 }).superRefine((lead, context) => {
   if (lead.contactConsent && !lead.phone?.trim()) {
