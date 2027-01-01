@@ -18,17 +18,17 @@ const principles = [
 export default function HomePage() {
   return <main id="main-content">
     <Reveal as="section" className="home-hero-v2">
-      <div className="hero-v2-topline"><span>INDEPENDENT DIGITAL ENGINEERING</span><span>STRATEGY · EXPERIENCE · ENGINEERING</span></div>
+      <HeroExperience />
+      <div className="hero-v2-topline"><span>DOFACLE® — DIGITAL ENGINEERING</span><span>STRATEGY · EXPERIENCE · ENGINEERING</span></div>
       <div className="hero-v2-grid">
         <div className="hero-v2-copy">
           <p className="eyebrow"><span className="eyebrow-line" /> Technology, with intent.</p>
-          <h1>Make the<br/>complex feel<br/><em>possible.</em></h1>
-          <p className="hero-v2-summary">We bring strategy, design and engineering together to build digital experiences and intelligent systems that move businesses forward.</p>
+          <h1>Ideas into<br/><em>impact.</em></h1>
+          <p className="hero-v2-summary">We turn ambitious ideas into thoughtful digital products, intelligent systems and experiences that help businesses move forward.</p>
           <div className="hero-actions"><Link className="button button-dark" href="/contact">Start a conversation <span aria-hidden="true">↗</span></Link><Link className="text-link" href="/solutions">Explore capabilities <span aria-hidden="true">↗</span></Link></div>
           <div className="hero-v2-proof"><span className="proof-line"/> <span>Clarity first. Technology with purpose.</span></div>
         </div>
-        <HeroExperience />
-   </div>
+      </div>
       <div className="hero-v2-bottom"><span>BUILT AROUND THE PROBLEM, NOT THE HYPE.</span><span>SCROLL TO EXPLORE ↓</span></div>
     </Reveal>
     <Reveal as="section" className="manifesto-strip"><p>Good technology doesn’t add noise. <strong>It creates room for better work.</strong></p><span>THOUGHTFUL BY DESIGN</span></Reveal>
