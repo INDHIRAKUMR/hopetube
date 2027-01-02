@@ -563,3 +563,13 @@ body:before,body:after{display:none!important;animation:none!important}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+
+
+/* Four-capability composition */
+.brand-card-grid.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.brand-visual-node.node-4{left:12%;bottom:10%}
+@media(max-width:700px){
+  .brand-card-grid.four{grid-template-columns:1fr}
+  .brand-visual-node.node-3{right:3%;bottom:7%}
+  .brand-visual-node.node-4{left:3%;bottom:7%}
+}
