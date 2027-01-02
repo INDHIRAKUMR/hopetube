@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 
 type PageKey = "home" | "about" | "vision" | "technology" | "ai" | "products" | "solutions" | "services" | "innovation" | "projects" | "contact" | "demo";
 
@@ -131,7 +131,6 @@ export function BrandHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [progress, setProgress] = useState(0);
-  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const update = () => {
@@ -178,7 +177,7 @@ export function BrandHeader() {
         </div>
       </div>
       {open && <div className="brand-mobile-backdrop" onClick={() => setOpen(false)}>
-        <div className="brand-mobile-panel" ref={panelRef} onClick={event => event.stopPropagation()}>
+        <div className="brand-mobile-panel" onClick={event => event.stopPropagation()}>
           <p className="brand-mobile-kicker">EXPLORE DOFACLE</p>
           {nav.map((item, index) => <Link key={item.key} href={item.href} style={{ animationDelay: (index * 35) + "ms" }} className={active(item.href) ? "is-current" : ""} aria-current={active(item.href) ? "page" : undefined}><span>{String(index + 1).padStart(2, "0")}</span>{item.label}<Arrow /></Link>)}
         </div>
@@ -207,12 +206,11 @@ export function BrandFooter() {
 function LeadForm({ kind }: { kind: "contact" | "demo" }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [sent, setSent] = useState(false);
-  const firstInvalid = useRef<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(null);
   const fields = kind === "contact"
     ? [{ name: "name", label: "Your name", type: "text" }, { name: "email", label: "Email address", type: "email" }, { name: "subject", label: "Subject", type: "text" }, { name: "message", label: "Tell us about it", type: "textarea" }]
     : [{ name: "name", label: "Your name", type: "text" }, { name: "email", label: "Work email", type: "email" }, { name: "company", label: "Company", type: "text" }, { name: "interest", label: "Area of interest", type: "select" }, { name: "message", label: "What would you like to explore?", type: "textarea" }];
 
-  function submit(event: React.FormEvent<HTMLFormElement>) {
+  function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
@@ -273,7 +271,9 @@ function HomePage() {
     <section className="brand-why"><div className="brand-why-inner"><div><span className="brand-eyebrow light">02 / WHY DOFACLE</span><h2>Three capabilities.<br /><em>One connected approach.</em></h2><p>Focused services designed to work beautifully together.</p></div><div className="brand-stat-grid"><article><strong>3</strong><span>Core services</span><small>EDITABLE STATISTIC</small></article><article><strong>24/7</strong><span>Always-on agents</span><small>EDITABLE STATISTIC</small></article><article><strong>1</strong><span>Connected approach</span><small>EDITABLE STATISTIC</small></article></div></div></section>
     <section className="brand-section"><div className="brand-section-heading"><div><span className="brand-eyebrow">03 / SERVICES</span><h2>Built around <em>what matters.</em></h2></div><p>Three focused services. A better connected digital presence.</p></div><div className="brand-service-list">{[{n:"01",title:"AI Agents",body:"Always-on assistance for conversations, enquiries and defined workflows.",href:"/services#ai-agents"},{n:"02",title:"SEO",body:"Help the right people discover your business when they are searching.",href:"/services#seo"},{n:"03",title:"AI-Powered Websites",body:"Modern digital experiences designed to communicate clearly and convert.",href:"/services#ai-websites"}].map(row=><Link className="brand-service-row" href={row.href} key={row.n}><span>{row.n}</span><h3>{row.title}</h3><p>{row.body}</p><Arrow /></Link>)}</div></section>
     <section className="brand-section brand-vision"><div className="brand-vision-panel glass-panel"><div><span className="brand-eyebrow">04 / THE VISION</span><h2>Make the complex<br /><em>feel effortless.</em></h2></div><p>We imagine a world where useful intelligence is part of the everyday — helping people focus on the work only they can do.</p><Link className="brand-secondary-button" href="/vision">Explore our vision <Arrow /></Link></div></section>
-    <section className="brand-section"><div className="brand-section-heading"><div><span className="brand-eyebrow">05 / PRODUCTS & PROJECTS</span><h2>Work in <em>progress.</em></h2></div><p>Our portfolio is taking shape. Confirmed launches and approved project stories will appear here.</p></div><div className="brand-card-grid three">{[1,2,3].map(n=><article className="brand-glass-card placeholder-card" key={n}><span>PRODUCT 0{n} / EDITABLE PLACEHOLDER</span><div className="brand-placeholder-art">D<span>{n}</span></div><h3>Product title to be announced</h3><p>Product description and capabilities will be added when confirmed.</p></article>)}</div><div className="brand-inline-link"><Link href="/projects">Explore projects <Arrow /></Link><Link href="/products">Explore products <Arrow /></Link></div></section>
+    <section className="brand-section"><div className="brand-section-heading"><div><span className="brand-eyebrow">05 / PRODUCTS</span><h2>Ideas taking <em>shape.</em></h2></div><p>Our product portfolio is evolving. Details will be published when each offering is confirmed.</p></div><div className="brand-card-grid three">{[1,2,3].map(n=><article className="brand-glass-card placeholder-card" key={n}><span>PRODUCT 0{n} / EDITABLE PLACEHOLDER</span><div className="brand-placeholder-art">D<span>{n}</span></div><h3>Product title to be announced</h3><p>Product description and capabilities will be added when confirmed.</p></article>)}</div><div className="brand-inline-link"><Link href="/products">Explore products <Arrow /></Link></div></section>
+    <section className="brand-section brand-case-study"><div className="brand-section-heading"><div><span className="brand-eyebrow">06 / FEATURED SUCCESS STORY</span><h2>Impact, told <em>with evidence.</em></h2></div><p>Approved customer stories will appear here. No client names or performance claims are published until verified.</p></div><article className="brand-case-panel glass-panel"><div><span>CASE STUDY / EDITABLE PLACEHOLDER</span><h3>Featured story title to be announced</h3><p>Add the confirmed challenge, approach and verified outcome when a case study is approved for publication.</p><Link href="/projects">View project placeholders <Arrow /></Link></div><div className="brand-client-placeholders">{Array.from({length:6},(_,i)=><span key={i}>CLIENT LOGO 0{i+1}</span>)}</div></article></section>
+    <section className="brand-section"><div className="brand-section-heading"><div><span className="brand-eyebrow">07 / FEATURED PROJECTS</span><h2>Selected <em>work.</em></h2></div><p>Six project spaces ready for approved project details, visuals and outcomes.</p></div><div className="brand-card-grid three">{[1,2,3,4,5,6].map(n=><article className="brand-glass-card" key={n}><span>PROJECT 0{n} / EDITABLE PLACEHOLDER</span><div className="brand-placeholder-art">P<span>{n}</span></div><h3>Project title to be announced</h3><p>Project overview and verified results to be added.</p></article>)}</div><div className="brand-inline-link"><Link href="/projects">Explore all projects <Arrow /></Link></div></section>
     <section className="brand-section brand-insights"><div className="brand-section-heading"><div><span className="brand-eyebrow">06 / INSIGHTS</span><h2>Ideas worth <em>exploring.</em></h2></div><p>Editorial stories and perspectives will be published here as they are ready.</p></div><div className="brand-card-grid three">{[1,2,3].map(n=><article className="brand-glass-card" key={n}><span>ARTICLE 0{n} / PLACEHOLDER</span><h3>Insight title to be announced</h3><p>Short article summary to be added after editorial approval.</p><Link href="/innovation">Explore innovation <Arrow /></Link></article>)}</div></section>
     <section className="brand-final-cta"><span className="brand-eyebrow light">THE NEXT STEP STARTS HERE</span><h2>Have an idea?<br /><em>Let’s make it real.</em></h2><p>Tell us what you want to improve. We’ll help you explore the right way forward.</p><div><Link href="/book-a-demo" className="brand-demo-button">Book a Demo <Arrow /></Link><Link href="/contact" className="brand-secondary-button light-button">Discuss a Project <Arrow /></Link><Link href="/solutions" className="brand-text-link light-link">Explore Solutions <Arrow /></Link></div></section>
   </>;
@@ -293,13 +293,33 @@ function DetailPage({ page }: { page: Exclude<PageKey, "home" | "contact" | "dem
 }
 
 export function BrandPage({ page }: { page: PageKey }) {
+  useEffect(() => {
+    const elements = Array.from(document.querySelectorAll<HTMLElement>(".brand-section, .brand-page-hero, .brand-why, .brand-final-cta, .brand-form"));
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    elements.forEach(element => element.classList.add("brand-reveal"));
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+    elements.forEach(element => observer.observe(element));
+    return () => observer.disconnect();
+  }, [page]);
   if (page === "home") return <main id="main-content" className="brand-main"><HomePage /></main>;
   if (page === "contact" || page === "demo") return <main id="main-content" className="brand-main"><section className="brand-page-hero"><span className="brand-eyebrow">{page === "demo" ? "BOOK A DEMO / LET’S TALK" : "CONTACT / CONNECT WITH DOFACLE"}</span><h1>{page === "demo" ? "See what intelligent technology can make possible." : "Let’s talk about what comes next."}</h1><p>{page === "demo" ? "Tell us a little about your business and what you would like to explore. We’ll take it from there." : "Have a question, a challenge or an idea? We’d love to hear what you’re working towards."}</p><div className="brand-contact-email"><span>EMAIL</span><a href="mailto:dofacle@gmail.com">dofacle@gmail.com <Arrow /></a></div></section><section className="brand-section brand-form-section"><LeadForm kind={page} /><aside className="brand-contact-aside"><span className="brand-eyebrow">WHAT TO EXPECT</span><h2>A thoughtful<br /><em>first conversation.</em></h2><ol><li><span>01</span> We read your enquiry and understand the context.</li><li><span>02</span> We clarify the problem and what success could look like.</li><li><span>03</span> We discuss a practical next step — no pressure, no assumptions.</li></ol><p>Prefer email? <a href="mailto:dofacle@gmail.com">dofacle@gmail.com</a></p><div className="brand-placeholder-note">Phone, office address and social profiles — editable placeholders pending confirmation.</div></aside></section></main>;
   return <DetailPage page={page} />;
 }
 
 export function GlassDoorIntro() {
+  const pathname = usePathname();
   const [visible, setVisible] = useState(true);
-  useEffect(() => { const timer = window.setTimeout(() => setVisible(false), 1150); return () => window.clearTimeout(timer); }, []);
+  useEffect(() => {
+    setVisible(true);
+    const timer = window.setTimeout(() => setVisible(false), 1150);
+    return () => window.clearTimeout(timer);
+  }, [pathname]);
   return visible ? <div className="brand-glass-doors" aria-hidden="true"><span /><span /></div> : null;
 }
