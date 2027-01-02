@@ -315,7 +315,7 @@ export function BrandPage({ page }: { page: PageKey }) {
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
+          entry.target.classList.add("is-visible", "is-lit");
           observer.unobserve(entry.target);
         }
       });
