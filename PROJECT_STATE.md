@@ -115,7 +115,9 @@ The CI run completed successfully: dependency audit, ESLint, TypeScript, Postgre
 - Refined public homepage composition and removed placeholder product, client-story, project, and editorial tiles from the homepage.
 - Added a static, non-ambient hero visual and a mobile bottom navigation dock; kept the Book a Demo action in the mobile header.
 - Expanded the sitemap to include the primary public routes and marked the draft privacy-policy route noindex.
-- This branch still requires its own CI run and browser/device visual acceptance before merge or deployment.
+- Latest branch commit: `4aac1a6b835cabd1314819c5df272dc929034431`.
+- GitHub Actions run `53301175829` passed: dependency audit, lint, type-check, PostgreSQL-backed tests, OpenNext production build, Docker Compose validation, and production Docker image build.
+- Manual browser/device visual acceptance and live deployment verification remain outstanding; do not merge or deploy until those are completed.
 
 ## Next exact action
 
