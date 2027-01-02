@@ -255,7 +255,7 @@ function LeadForm({ kind }: { kind: "contact" | "demo" }) {
       {fields.map(field => <label className={field.type === "textarea" ? "brand-field field-wide" : "brand-field"} key={field.name}>
         <span>{field.label}</span>
         {field.type === "textarea" ? <textarea name={field.name} rows={4} placeholder="A few details will help us understand..." aria-invalid={!!errors[field.name]} /> :
-          field.type === "select" ? <select name={field.name} defaultValue="" aria-invalid={!!errors[field.name]}><option value="" disabled>Select an area</option><option>AI Agents</option><option>SEO</option><option>AI-Powered Websites</option><option>Other / Not sure yet</option></select> :
+          field.type === "select" ? <select name={field.name} defaultValue="" aria-invalid={!!errors[field.name]}><option value="" disabled>Select an area</option><option>AI Agents</option><option>SEO</option><option>AI-Powered Websites</option><option>Business Process Automation</option><option>Other / Not sure yet</option></select> :
           <input name={field.name} type={field.type} placeholder={field.name === "email" ? "you@company.com" : field.name === "company" ? "Company name" : "Enter here"} aria-invalid={!!errors[field.name]} />}
         {errors[field.name] && <small className="brand-field-error">{errors[field.name]}</small>}
       </label>)}
