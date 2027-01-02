@@ -265,7 +265,7 @@ function HomePage() {
   return <>
     <section className="brand-hero">
       <div className="brand-hero-orbit orbit-a" /><div className="brand-hero-orbit orbit-b" /><div className="brand-hero-orbit orbit-c" />
-      <div className="brand-hero-content"><p className="brand-eyebrow"><span /> INTELLIGENCE / ENGINEERED</p><h1>Intelligence,<br /><em>engineered</em> for<br />what comes next.</h1><p className="brand-hero-description">We build AI agents, search-ready strategies and intelligent websites that help businesses move forward with clarity.</p><div className="brand-hero-actions"><Link href="/services" className="brand-demo-button">Explore DOFACLE <Arrow /></Link><Link href="/book-a-demo" className="brand-secondary-button">Book a Demo <Arrow /></Link></div></div>
+      <div className="brand-hero-content"><p className="brand-eyebrow"><span /> INTELLIGENCE / ENGINEERED</p><h1><span className="brand-word-mask"><span className="brand-word" style={{animationDelay:"0ms"}}>Intelligence,</span></span><br /><em><span className="brand-word-mask"><span className="brand-word" style={{animationDelay:"110ms"}}>engineered</span></span></em> <span className="brand-word-mask"><span className="brand-word" style={{animationDelay:"190ms"}}>for</span></span><br /><span className="brand-word-mask"><span className="brand-word" style={{animationDelay:"270ms"}}>what comes next.</span></span></h1><p className="brand-hero-description">We build AI agents, search-ready strategies and intelligent websites that help businesses move forward with clarity.</p><div className="brand-hero-actions"><Link href="/services" className="brand-demo-button">Explore DOFACLE <Arrow /></Link><Link href="/book-a-demo" className="brand-secondary-button">Book a Demo <Arrow /></Link></div></div>
       <HeroCards />
       <div className="brand-hero-bottom"><span>AI AGENTS · SEO · AI-POWERED WEBSITES</span><span>SCROLL TO EXPLORE ↓</span></div>
     </section>
@@ -309,7 +309,7 @@ function DetailPage({ page }: { page: Exclude<PageKey, "home" | "contact" | "dem
 
 export function BrandPage({ page }: { page: PageKey }) {
   useEffect(() => {
-    const elements = Array.from(document.querySelectorAll<HTMLElement>(".brand-section, .brand-page-hero, .brand-why, .brand-final-cta, .brand-form"));
+    const elements = Array.from(document.querySelectorAll<HTMLElement>(".brand-section, .brand-page-hero, .brand-why, .brand-final-cta, .brand-form, .brand-glass-card"));
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     elements.forEach(element => element.classList.add("brand-reveal"));
     const observer = new IntersectionObserver(entries => {
