@@ -260,7 +260,16 @@ function LeadForm({ kind }: { kind: "contact" | "demo" }) {
       </label>)}
     </div>
     <div className="brand-form-submit"><button className="brand-demo-button" type="submit">{kind === "demo" ? "Request a Demo" : "Send Enquiry"} <Arrow /></button><p>Submitting opens your email app with your message addressed to <a href="mailto:dofacle@gmail.com">dofacle@gmail.com</a>.</p></div>
-    {sent && <p className="brand-form-success" role="status">Your email draft has been prepared. If it did not open, <a href="mailfunction HomePage() {
+    {sent && <p className="brand-form-success" role="status">Your email draft has been prepared. If it did not open, <a href="mailto:dofacle@gmail.com">email DOFACLE directly</a>.</p>}
+  </form>;
+}
+
+function HeroCards() {
+  const items = [{ n: "01", title: "AI Agents", status: "Always on", icon: "✳" }, { n: "02", title: "SEO", status: "Found first", icon: "⌕" }, { n: "03", title: "AI Websites", status: "Converting", icon: "↗" }];
+  return <div className="brand-hero-cards">{items.map((item, i) => <article className={"brand-hero-card hero-card-" + (i + 1)} key={item.title}><div className="brand-card-top"><span>{item.n} / CAPABILITY</span><i /></div><div className="brand-card-icon">{item.icon}</div><h3>{item.title}</h3><p>{item.status}</p></article>)}</div>;
+}
+
+function HomePage() {
   const statementWords = "DOFACLE turns intelligence into practical advantage. We connect AI, search and digital experiences to help businesses work smarter and grow with clarity.".split(" ");
   const capabilities = [
     { number: "01", title: "AI agents", body: "Make customer conversations and repeatable workflows easier to manage, with clear human hand-off when it matters.", href: "/services#ai-agents", label: "Explore AI agents" },
