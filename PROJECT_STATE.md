@@ -1,6 +1,6 @@
 # DOFACLE — Project State
 
-Last updated: 2026-12-31
+Last updated: 2027-01-02
 
 ## Executive status
 
@@ -10,7 +10,7 @@ The implementation baseline for all seven engineering phases is committed to `ma
 
 ## Repository and product
 
-- Repository: `INDHIRAKUMR/hopetube`
+- Repository: `dofacle/hopetube`
 - Confirmed by project owner as the intended DOFACLE repository.
 - Default branch: `main`
 - Product: DOFACLE, a technology and digital engineering company building intelligent digital products and business growth systems.
@@ -66,7 +66,7 @@ Database, hosting, email, analytics, and monitoring providers remain unselected.
 
 ## Verification
 
-Latest full GitHub Actions run verified at commit `0eda9a9df391ec08f01a47f3ab31813ea8da55c4`:
+Latest full GitHub Actions run verified at commit `286bd07b8330000babb101895fd9e8ce0b9b7e94` (2 January 2027; run `53293910984`):
 
 - Dependency installation — passed
 - `npm audit --audit-level=high` — passed; **0 vulnerabilities reported**
@@ -82,7 +82,7 @@ Latest full GitHub Actions run verified at commit `0eda9a9df391ec08f01a47f3ab318
 
 CI integration coverage includes safe CMS rendering, service data/metadata, role helper boundaries, same-origin checks, HMAC rate-limit identity, lead validation/consent persistence/audit, database-backed rate limiting, and verification that the app role cannot insert admin users.
 
-The CI run built the container image but did not deploy it to a live host or perform a production container/database smoke test. The npm audit gate passed with zero reported vulnerabilities after a patched PostCSS override was added. The CodeQL workflow completed successfully; review any findings in GitHub Security before release.
+The CI run completed successfully: dependency audit, ESLint, TypeScript, PostgreSQL setup, unit/integration tests, OpenNext production build, Docker Compose validation, and production Docker image build all passed. It did not deploy to a live host or perform a production container/database smoke test. The npm audit gate passed with zero reported vulnerabilities after a patched PostCSS override was added. The CodeQL workflow completed successfully; review any findings in GitHub Security before release.
 
 ## Known gaps and launch blockers
 
@@ -108,6 +108,16 @@ The CI run built the container image but did not deploy it to a live host or per
 - `database/runtime-grants.example.sql` — least-privilege grants for a production runtime role.
 - `SECURITY.md` — implemented controls and remaining security work.
 - `.github/workflows/ci.yml` — automated quality, integration, build, and container checks.
+
+## Current website refinement branch
+
+- Working branch: `website/brand-experience-refinement` (branched from `cloudflare-workers-deploy`).
+- Refined public homepage composition and removed placeholder product, client-story, project, and editorial tiles from the homepage.
+- Added a static, non-ambient hero visual and a mobile bottom navigation dock; kept the Book a Demo action in the mobile header.
+- Expanded the sitemap to include the primary public routes and marked the draft privacy-policy route noindex.
+- Latest branch commit: `0ccc394e7713ca6346398feb1ec0f608d0dd8a38` (includes the latest `cloudflare-workers-deploy` updates and four connected service capabilities).
+- GitHub Actions run `53302269000` passed: dependency audit, lint, type-check, PostgreSQL-backed tests, OpenNext production build, Docker Compose validation, and production Docker image build.
+- Manual browser/device visual acceptance and live deployment verification remain outstanding; do not merge or deploy until those are completed.
 
 ## Next exact action
 

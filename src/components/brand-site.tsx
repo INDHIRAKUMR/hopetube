@@ -74,14 +74,14 @@ const pageData: Record<Exclude<PageKey, "home" | "contact" | "demo">, { eyebrow:
     ],
   },
   products: {
-    eyebrow: "Products / A growing portfolio",
-    title: "Purpose-built products. Clear outcomes.",
-    description: "A place for DOFACLE products and digital tools designed to make intelligent work more accessible.",
-    lead: "Our product portfolio is evolving. The concepts below are editable placeholders until product names, features and availability are confirmed.",
+    eyebrow: "Products / Built around useful outcomes",
+    title: "Purpose-built ideas. Thoughtful engineering.",
+    description: "DOFACLE explores digital products that make intelligent work more accessible and everyday tasks easier to complete.",
+    lead: "A useful product begins with a clear problem, a considered experience and dependable engineering. Product announcements will be made when an offering is ready to be explained accurately.",
     cards: [
-      { tag: "PRODUCT 01 / EDITABLE PLACEHOLDER", title: "Product name to be announced", body: "Add the confirmed product value proposition and audience here.", points: ["Capability one — placeholder", "Capability two — placeholder", "Capability three — placeholder"] },
-      { tag: "PRODUCT 02 / EDITABLE PLACEHOLDER", title: "Product name to be announced", body: "Add a concise description of the problem this product solves.", points: ["Capability one — placeholder", "Capability two — placeholder", "Capability three — placeholder"] },
-      { tag: "PRODUCT 03 / EDITABLE PLACEHOLDER", title: "Product name to be announced", body: "Add product positioning, intended users and expected value.", points: ["Capability one — placeholder", "Capability two — placeholder", "Capability three — placeholder"] },
+      { tag: "PRODUCT PRINCIPLE 01", title: "Useful by design", body: "Start with a real user need and make the value understandable from the first interaction.", points: ["Clear purpose", "Simple user journeys", "Accessible experiences"] },
+      { tag: "PRODUCT PRINCIPLE 02", title: "Connected by default", body: "Bring information, tools and workflows together where that connection creates practical value.", points: ["Thoughtful integrations", "Consistent information", "Useful automation"] },
+      { tag: "PRODUCT PRINCIPLE 03", title: "Trustworthy in practice", body: "Build with reliability, privacy, security and human oversight as part of the product experience.", points: ["Clear system boundaries", "Responsible data handling", "Dependable operation"] },
     ],
   },
   solutions: {
@@ -93,7 +93,7 @@ const pageData: Record<Exclude<PageKey, "home" | "contact" | "demo">, { eyebrow:
       { tag: "SOLUTION 01", title: "Customer engagement", body: "Help customers get timely answers and a more consistent experience through AI-powered conversations." },
       { tag: "SOLUTION 02", title: "Search visibility", body: "Make your business easier to discover with thoughtful SEO and search-focused content structure." },
       { tag: "SOLUTION 03", title: "Digital presence", body: "Create a modern, high-performing website that communicates value and supports conversion." },
-      { tag: "SOLUTION 04 / PLACEHOLDER", title: "A solution shaped around you", body: "Describe a custom solution here once its scope and capabilities are confirmed." },
+      { tag: "SOLUTION 04", title: "Connected operations", body: "Bring business information and repeatable processes into clearer, more manageable workflows." },
     ],
   },
   services: {
@@ -104,27 +104,31 @@ const pageData: Record<Exclude<PageKey, "home" | "contact" | "demo">, { eyebrow:
     cards: [
       { tag: "01 / AI AGENTS", title: "Always-on assistance.", body: "AI agents can support conversations, answer common questions and assist defined workflows, with clear boundaries and human hand-off.", points: ["Customer enquiry assistance", "Knowledge-based responses", "Workflow support and escalation"] },
       { tag: "02 / SEO", title: "Be found when it matters.", body: "Search engine optimisation helps the right audience discover your business through useful content and a technically sound website.", points: ["Technical SEO foundations", "On-page structure and content", "Search visibility improvements"] },
-      { tag: "03 / AI-POWERED WEBSITES", title: "A smarter digital presence.", body: "Modern websites that combine thoughtful design, clear messaging and AI-powered experiences where they add genuine value.", points: ["Responsive website experiences", "Conversion-focused structure", "AI-enabled features where appropriate"] },\n      { tag: "04 / BUSINESS PROCESS AUTOMATION", title: "Less repetitive work. More momentum.", body: "Connect the tools and steps behind everyday operations to reduce manual hand-offs and make repeatable processes more consistent.", points: ["Workflow mapping and automation", "App and data integrations", "Approvals, notifications and reporting"] },
+      { tag: "03 / AI-POWERED WEBSITES", title: "A smarter digital presence.", body: "Modern websites that combine thoughtful design, clear messaging and AI-powered experiences where they add genuine value.", points: ["Responsive website experiences", "Conversion-focused structure", "AI-enabled features where appropriate"] },
+      { tag: "04 / BUSINESS PROCESS AUTOMATION", title: "Less repetitive work. More momentum.", body: "Connect the tools and steps behind everyday operations to reduce manual hand-offs and make repeatable processes more consistent.", points: ["Workflow mapping and automation", "App and data integrations", "Approvals, notifications and reporting"] },
     ],
   },
   innovation: {
-    eyebrow: "Innovation & Research / Explore what is next",
+    eyebrow: "Innovation & Research / Practical exploration",
     title: "Curiosity, translated into useful progress.",
     description: "We explore emerging ideas with a practical question: how can this make an experience or workflow meaningfully better?",
-    lead: "Innovation is not novelty for its own sake. It is a disciplined process of learning, testing and turning promising ideas into useful experiences.",
+    lead: "Innovation is not novelty for its own sake. It is a disciplined way to evaluate ideas, understand limitations and turn promising approaches into useful experiences.",
     cards: [
-      { tag: "RESEARCH THEME 01 / PLACEHOLDER", title: "Agentic experiences", body: "Add confirmed research focus, experiments and learnings here." },
-      { tag: "RESEARCH THEME 02 / PLACEHOLDER", title: "Search and discovery", body: "Add confirmed research focus, experiments and learnings here." },
-      { tag: "RESEARCH THEME 03 / PLACEHOLDER", title: "Human-centred AI", body: "Add confirmed research focus, experiments and learnings here." },
-      { tag: "PUBLICATIONS / PLACEHOLDER", title: "Ideas worth sharing", body: "Publication titles, authors and dates will be added when confirmed." },
+      { tag: "EXPLORATION AREA 01", title: "Agentic experiences", body: "Explore how task-focused agents can support people and workflows while keeping permissions and human decisions clear." },
+      { tag: "EXPLORATION AREA 02", title: "Search and discovery", body: "Study how people find information and how useful content, structure and technology can make discovery easier." },
+      { tag: "EXPLORATION AREA 03", title: "Human-centred AI", body: "Keep usability, transparency, privacy and appropriate human oversight central to intelligent experiences." },
     ],
   },
   projects: {
-    eyebrow: "Projects / Selected work",
+    eyebrow: "Projects / Demonstrations",
     title: "Ideas made tangible.",
-    description: "A showcase for thoughtful digital work, intelligent experiences and measurable progress.",
-    lead: "Project stories will be published here as work is approved for public sharing. The cards below are placeholders, not client claims or completed case studies.",
-    cards: Array.from({ length: 6 }, (_, i) => ({ tag: `PROJECT 0${i + 1} / EDITABLE PLACEHOLDER`, title: "Project title to be added", body: "Add an approved project summary, the challenge, the approach and verified outcomes here." })),
+    description: "Explore illustrative concepts that show how thoughtful design and connected technology can improve everyday work.",
+    lead: "These demonstrations are concept work created to explain our approach. They are not presented as client engagements, production deployments or measured customer outcomes.",
+    cards: [
+      { tag: "CONCEPT 01 / CONNECTED WORKFLOW", title: "A clearer enquiry journey", body: "An illustrative flow for capturing requests, assigning ownership and making follow-up steps easier to understand." },
+      { tag: "CONCEPT 02 / DIGITAL EXPERIENCE", title: "A more useful website", body: "A concept for bringing clear messaging, accessible navigation and focused actions into one coherent experience." },
+      { tag: "CONCEPT 03 / OPERATIONAL SYSTEM", title: "Information into insight", body: "An illustrative view of how connected information can help a team understand status and decide what needs attention." },
+    ],
   },
 };
 
@@ -175,13 +179,19 @@ export function BrandHeader() {
         </nav>
         <Link className="brand-demo-button desktop-demo" href="/book-a-demo">Book a Demo <Arrow /></Link>
         <div className="brand-mobile-actions">
-          <Link className="brand-demo-button" href="/book-a-demo">Book a Demo</Link>
-          <button className={open ? "brand-menu-toggle is-open" : "brand-menu-toggle"} type="button" aria-label={open ? "Close navigation menu" : "Open navigation menu"} aria-expanded={open} onClick={() => setOpen(v => !v)}><span /><span /><span /></button>
+          <Link className="brand-demo-button" href="/book-a-demo">Book a Demo <Arrow /></Link>
         </div>
       </div>
     </header>
+    <nav className="brand-mobile-dock" aria-label="Mobile navigation">
+      <Link href="/" aria-current={active("/") ? "page" : undefined}><span aria-hidden="true">⌂</span><small>Home</small></Link>
+      <Link href="/services" aria-current={active("/services") ? "page" : undefined}><span aria-hidden="true">◇</span><small>Services</small></Link>
+      <Link href="/solutions" aria-current={active("/solutions") ? "page" : undefined}><span aria-hidden="true">◎</span><small>Solutions</small></Link>
+      <Link href="/projects" aria-current={active("/projects") ? "page" : undefined}><span aria-hidden="true">▤</span><small>Projects</small></Link>
+      <button type="button" aria-expanded={open} aria-controls="brand-mobile-more-panel" aria-label={open ? "Hide more navigation links" : "Show more navigation links"} onClick={() => setOpen(v => !v)}><span aria-hidden="true">•••</span><small>More</small></button>
+    </nav>
     {open && <div className="brand-mobile-backdrop" onClick={() => setOpen(false)}>
-      <div className="brand-mobile-panel" onClick={event => event.stopPropagation()}>
+      <div id="brand-mobile-more-panel" className="brand-mobile-panel" onClick={event => event.stopPropagation()}>
         <p className="brand-mobile-kicker">EXPLORE DOFACLE</p>
         {nav.map((item, index) => <Link key={item.key} href={item.href} style={{ animationDelay: (index * 35) + "ms" }} className={active(item.href) ? "is-current" : ""} aria-current={active(item.href) ? "page" : undefined}><span>{String(index + 1).padStart(2, "0")}</span>{item.label}<Arrow /></Link>)}
       </div>
@@ -255,31 +265,58 @@ function LeadForm({ kind }: { kind: "contact" | "demo" }) {
   </form>;
 }
 
-function HeroCards() {
-  const items = [{ n: "01", title: "AI Agents", status: "Always on", icon: "✳" }, { n: "02", title: "SEO", status: "Found first", icon: "⌕" }, { n: "03", title: "AI Websites", status: "Converting", icon: "↗" }];
-  return <div className="brand-hero-cards">{items.map((item, i) => <article className={"brand-hero-card hero-card-" + (i + 1)} key={item.title}><div className="brand-card-top"><span>{item.n} / CAPABILITY</span><i /></div><div className="brand-card-icon">{item.icon}</div><h3>{item.title}</h3><p>{item.status}</p></article>)}</div>;
-}
-
 function HomePage() {
-  const statementWords = "DOFACLE exists to turn intelligence into everyday advantage. We design technology that feels effortless, works around the clock and scales with ambition, built for a world that moves at the speed of ideas.".split(" ");
+  const statementWords = "DOFACLE turns intelligence into practical advantage. We connect AI, search, digital experiences and business workflows to help businesses work smarter and grow with clarity.".split(" ");
+  const capabilities = [
+    { number: "01", title: "AI agents", body: "Make customer conversations and repeatable workflows easier to manage, with clear human hand-off when it matters.", href: "/services#ai-agents", label: "Explore AI agents" },
+    { number: "02", title: "Search visibility", body: "Build a stronger foundation for discovery through useful content, technical SEO and measurable improvements.", href: "/services#seo", label: "Explore SEO" },
+    { number: "03", title: "Intelligent websites", body: "Create fast, responsive digital experiences that explain your value and guide visitors towards the next step.", href: "/services#ai-websites", label: "Explore websites" },
+    { number: "04", title: "Process automation", body: "Connect tools, approvals and repeatable tasks to reduce manual hand-offs and make operations more consistent.", href: "/services#business-process-automation", label: "Explore automation" },
+  ];
   return <>
     <section className="brand-hero">
-      <div className="brand-hero-orbit orbit-a" /><div className="brand-hero-orbit orbit-b" /><div className="brand-hero-orbit orbit-c" />
-      <div className="brand-hero-content"><p className="brand-eyebrow"><span /> INTELLIGENCE / ENGINEERED</p><h1><span className="brand-word-mask"><span className="brand-word" style={{animationDelay:"0ms"}}>Intelligence,</span></span><br /><em><span className="brand-word-mask"><span className="brand-word" style={{animationDelay:"110ms"}}>engineered</span></span></em> <span className="brand-word-mask"><span className="brand-word" style={{animationDelay:"190ms"}}>for</span></span><br /><span className="brand-word-mask"><span className="brand-word" style={{animationDelay:"270ms"}}>what comes next.</span></span></h1><p className="brand-hero-description">We build AI agents, search-ready strategies, intelligent websites and business process automation that help businesses move forward with clarity.</p><div className="brand-hero-actions"><Link href="/services" className="brand-demo-button">Explore DOFACLE <Arrow /></Link><Link href="/book-a-demo" className="brand-secondary-button">Book a Demo <Arrow /></Link></div></div>
-      <HeroCards />
-      <div className="brand-hero-bottom"><span>AI AGENTS · SEO · AI-POWERED WEBSITES · BUSINESS PROCESS AUTOMATION</span><span>SCROLL TO EXPLORE ↓</span></div>
+      <div className="brand-hero-content">
+        <p className="brand-eyebrow"><span /> DOFACLE / INTELLIGENCE, ENGINEERED</p>
+        <h1>Make technology work <em>smarter.</em></h1>
+        <p className="brand-hero-description">AI agents, search visibility, intelligent websites and business process automation — engineered around the way your business needs to move forward.</p>
+        <div className="brand-hero-actions">
+          <Link href="/book-a-demo" className="brand-demo-button">Book a Demo <Arrow /></Link>
+          <Link href="/services" className="brand-secondary-button">Explore Services <Arrow /></Link>
+        </div>
+        <div className="brand-hero-trust"><span>BUILT AROUND REAL BUSINESS NEEDS</span><span>AI · DIGITAL · ENGINEERING</span></div>
+      </div>
+      <div className="brand-hero-visual" role="img" aria-label="Four connected DOFACLE capabilities">
+        <div className="brand-visual-orbit orbit-one" />
+        <div className="brand-visual-orbit orbit-two" />
+        <div className="brand-visual-core"><span>D</span><small>INTELLIGENCE<br />IN MOTION</small></div>
+        {capabilities.map((item, index) => <article className={"brand-visual-node node-" + (index + 1)} key={item.number}><span>{item.number}</span><strong>{item.title}</strong><small>{index === 0 ? "Understand & assist" : index === 1 ? "Discover & connect" : "Experience & convert"}</small></article>)}
+      </div>
     </section>
-    <div className="brand-marquee" aria-label="DOFACLE services"><div>{Array.from({ length: 2 }, (_, i) => <span key={i}>AI AGENTS <b>✳</b> SEO <b>✳</b> AI-POWERED WEBSITES <b>✳</b> BUSINESS PROCESS AUTOMATION <b>✳</b> INTELLIGENT EXPERIENCES <b>✳</b></span>)}</div></div>
-    <section className="brand-section brand-statement"><div className="brand-section-kicker">A DIFFERENT WAY FORWARD</div><p>{statementWords.map((word,index)=><span className="brand-statement-word" style={{transitionDelay:(index*18)+"ms"}} key={index}>{word} </span>)}</p></section>
-    <section className="brand-section"><div className="brand-section-heading"><div><span className="brand-eyebrow">01 / THE APPROACH</span><h2>Technology, <em>with intent.</em></h2></div><p>Thoughtful systems. Clear experiences. Technology that earns its place.</p></div><div className="brand-card-grid three">{[{ tag:"01 / DESIGN",title:"Intelligent by design",body:"Start with people and the outcome. Make the intelligent path feel natural and easy to use."},{tag:"02 / ENGINEERING",title:"Layered and precise",body:"Bring the right models, workflows and interfaces together with care and clarity."},{tag:"03 / FOUNDATION",title:"Built for scale",body:"Create dependable digital foundations that can grow with changing needs and ambition."}].map(card=><article className="brand-glass-card" key={card.title}><span>{card.tag}</span><div className="brand-card-glyph">◇</div><h3>{card.title}</h3><p>{card.body}</p></article>)}</div></section>
-    <section className="brand-why"><div className="brand-why-inner"><div><span className="brand-eyebrow light">02 / WHY DOFACLE</span><h2>Four capabilities.<br /><em>One connected approach.</em></h2><p>Focused services designed to work beautifully together.</p></div><div className="brand-stat-grid"><article><strong>4</strong><span>Core services</span><small>EDITABLE STATISTIC</small></article><article><strong>24/7</strong><span>Always-on agents</span><small>EDITABLE STATISTIC</small></article><article><strong>1</strong><span>Connected approach</span><small>EDITABLE STATISTIC</small></article></div></div></section>
-    <section className="brand-section"><div className="brand-section-heading"><div><span className="brand-eyebrow">03 / SERVICES</span><h2>Built around <em>what matters.</em></h2></div><p>Four connected services. A more capable digital foundation.</p></div><div className="brand-service-list">{[{n:"01",title:"AI Agents",body:"Always-on assistance for conversations, enquiries and defined workflows.",href:"/services#ai-agents"},{n:"02",title:"SEO",body:"Help the right people discover your business when they are searching.",href:"/services#seo"},{n:"03",title:"AI-Powered Websites",body:"Modern digital experiences designed to communicate clearly and convert.",href:"/services#ai-websites"},{n:"04",title:"Business Process Automation",body:"Connect everyday tools and workflows to reduce repetitive manual work.",href:"/services#business-process-automation"}].map(row=><Link className="brand-service-row" href={row.href} key={row.n}><span>{row.n}</span><h3>{row.title}</h3><p>{row.body}</p><Arrow /></Link>)}</div></section>
-    <section className="brand-section brand-vision"><div className="brand-vision-panel glass-panel"><div><span className="brand-eyebrow">04 / THE VISION</span><h2>Make the complex<br /><em>feel effortless.</em></h2></div><p>We imagine a world where useful intelligence is part of the everyday — helping people focus on the work only they can do.</p><Link className="brand-secondary-button" href="/vision">Explore our vision <Arrow /></Link></div></section>
-    <section className="brand-section"><div className="brand-section-heading"><div><span className="brand-eyebrow">05 / PRODUCTS</span><h2>Ideas taking <em>shape.</em></h2></div><p>Our product portfolio is evolving. Details will be published when each offering is confirmed.</p></div><div className="brand-card-grid three">{[1,2,3].map(n=><article className="brand-glass-card placeholder-card" key={n}><span>PRODUCT 0{n} / EDITABLE PLACEHOLDER</span><div className="brand-placeholder-art">D<span>{n}</span></div><h3>Product title to be announced</h3><p>Product description and capabilities will be added when confirmed.</p></article>)}</div><div className="brand-inline-link"><Link href="/products">Explore products <Arrow /></Link></div></section>
-    <section className="brand-section brand-case-study"><div className="brand-section-heading"><div><span className="brand-eyebrow">06 / FEATURED SUCCESS STORY</span><h2>Impact, told <em>with evidence.</em></h2></div><p>Approved customer stories will appear here. No client names or performance claims are published until verified.</p></div><article className="brand-case-panel glass-panel"><div><span>CASE STUDY / EDITABLE PLACEHOLDER</span><h3>Featured story title to be announced</h3><p>Add the confirmed challenge, approach and verified outcome when a case study is approved for publication.</p><Link href="/projects">View project placeholders <Arrow /></Link></div><div className="brand-client-placeholders">{Array.from({length:6},(_,i)=><span key={i}>CLIENT LOGO 0{i+1}</span>)}</div></article></section>
-    <section className="brand-section"><div className="brand-section-heading"><div><span className="brand-eyebrow">07 / FEATURED PROJECTS</span><h2>Selected <em>work.</em></h2></div><p>Six project spaces ready for approved project details, visuals and outcomes.</p></div><div className="brand-card-grid three">{[1,2,3,4,5,6].map(n=><article className="brand-glass-card" key={n}><span>PROJECT 0{n} / EDITABLE PLACEHOLDER</span><div className="brand-placeholder-art">P<span>{n}</span></div><h3>Project title to be announced</h3><p>Project overview and verified results to be added.</p></article>)}</div><div className="brand-inline-link"><Link href="/projects">Explore all projects <Arrow /></Link></div></section>
-    <section className="brand-section brand-insights"><div className="brand-section-heading"><div><span className="brand-eyebrow">06 / INSIGHTS</span><h2>Ideas worth <em>exploring.</em></h2></div><p>Editorial stories and perspectives will be published here as they are ready.</p></div><div className="brand-card-grid three">{[1,2,3].map(n=><article className="brand-glass-card" key={n}><span>ARTICLE 0{n} / PLACEHOLDER</span><h3>Insight title to be announced</h3><p>Short article summary to be added after editorial approval.</p><Link href="/innovation">Explore innovation <Arrow /></Link></article>)}</div></section>
-    <section className="brand-final-cta"><span className="brand-eyebrow light">THE NEXT STEP STARTS HERE</span><h2>Have an idea?<br /><em>Let’s make it real.</em></h2><p>Tell us what you want to improve. We’ll help you explore the right way forward.</p><div><Link href="/book-a-demo" className="brand-demo-button">Book a Demo <Arrow /></Link><Link href="/contact" className="brand-secondary-button light-button">Discuss a Project <Arrow /></Link><Link href="/solutions" className="brand-text-link light-link">Explore Solutions <Arrow /></Link></div></section>
+    <section className="brand-section brand-statement">
+      <div className="brand-section-kicker">A CLEARER WAY FORWARD</div>
+      <p>{statementWords.map((word,index)=><span className="brand-statement-word" key={index}>{word} </span>)}</p>
+    </section>
+    <section className="brand-section brand-capabilities">
+      <div className="brand-section-heading"><div><span className="brand-eyebrow">WHAT WE DO</span><h2>Three capabilities.<br /><em>One connected direction.</em></h2></div><p>Choose a focused service or bring them together around a larger business goal.</p></div>
+      <div className="brand-card-grid four">{capabilities.map(item=><article className="brand-glass-card brand-capability-card" key={item.number}><span>{item.number} / CAPABILITY</span><div className="brand-card-glyph">{item.number}</div><h3>{item.title}</h3><p>{item.body}</p><Link href={item.href}>{item.label} <Arrow /></Link></article>)}</div>
+    </section>
+    <section className="brand-section brand-process">
+      <div className="brand-section-heading"><div><span className="brand-eyebrow">HOW WE WORK</span><h2>From a real challenge<br /><em>to a useful outcome.</em></h2></div><p>Clear thinking first. Thoughtful engineering next. Progress that can be evaluated.</p></div>
+      <div className="brand-process-grid">
+        <article><span>01 / UNDERSTAND</span><h3>Find the opportunity.</h3><p>Understand the people, process and business problem before choosing a technology.</p></article>
+        <article><span>02 / ENGINEER</span><h3>Build with purpose.</h3><p>Design and develop a solution around usability, reliability, accessibility and performance.</p></article>
+        <article><span>03 / IMPROVE</span><h3>Keep making it better.</h3><p>Review how the experience works and identify the next practical improvement.</p></article>
+      </div>
+    </section>
+    <section className="brand-section brand-vision">
+      <div className="brand-vision-panel glass-panel"><div><span className="brand-eyebrow">OUR POINT OF VIEW</span><h2>Useful technology.<br /><em>Human direction.</em></h2></div><p>Good technology should make the next step clearer. We value transparent systems, thoughtful experiences and people staying in control.</p><Link className="brand-secondary-button" href="/about">Discover DOFACLE <Arrow /></Link></div>
+    </section>
+    <section className="brand-final-cta">
+      <span className="brand-eyebrow light">START WITH A CONVERSATION</span>
+      <h2>What could work<br /><em>better for you?</em></h2>
+      <p>Tell us what you are trying to improve. We’ll help you explore a practical next step.</p>
+      <div><Link href="/book-a-demo" className="brand-demo-button">Book a Demo <Arrow /></Link><Link href="/contact" className="brand-secondary-button light-button">Contact DOFACLE <Arrow /></Link></div>
+    </section>
   </>;
 }
 
@@ -300,7 +337,8 @@ function DetailPage({ page }: { page: Exclude<PageKey, "home" | "contact" | "dem
     <section className="brand-page-hero"><span className="brand-eyebrow">{data.eyebrow}</span><h1>{data.title}</h1><p>{data.description}</p><div className="brand-breadcrumb"><Link href="/">Home</Link><span>/</span><span>{data.eyebrow.split(" / ")[0]}</span></div></section>
     <section className="brand-section brand-detail-lead"><span className="brand-eyebrow">THE DOFACLE PERSPECTIVE</span><p>{data.lead}</p></section>
     <section className="brand-section"><div className="brand-card-grid three">{data.cards.map((card, i)=><article className="brand-glass-card" key={card.title}><span>{card.tag}</span><div className="brand-card-glyph">{String(i + 1).padStart(2, "0")}</div><h2>{card.title}</h2><p>{card.body}</p>{card.points && <ul>{card.points.map(point=><li key={point}>{point}</li>)}</ul>}{page === "products" && <Link href="/contact">Enquire about this product <Arrow /></Link>}</article>)}</div></section>
-    {page === "services" && <section className="brand-section brand-service-detail-list">{[["ai-agents","AI Agents","AI agents can help manage repetitive conversations and assist defined workflows while keeping people in control."],["seo","SEO","Search engine optimisation makes your digital presence easier to discover through useful content and sound technical foundations."],["ai-websites","AI-Powered Websites","Responsive, conversion-focused websites with AI-enabled features where they create real value."],["business-process-automation","Business Process Automation","Connect routine business steps, tools and approvals to reduce repetitive manual work and improve process consistency."]].map(([id,title,body])=><article id={id} className="brand-service-detail glass-panel" key={id}><span className="brand-eyebrow">DOFACLE SERVICE</span><h2>{title}</h2><p>{body}</p><ul><li>Thoughtful strategy and clear scope</li><li>Responsive, user-centred experience</li><li>Ongoing refinement around your goals</li></ul><Link href="/contact" className="brand-secondary-button">Enquire <Arrow /></Link></article>)}</section>}
+    {page === "projects" && <section className="brand-section"><Link className="brand-secondary-button" href="/work">Explore concept demonstrations <Arrow /></Link></section>}
+    {page === "services" && <section className="brand-section brand-service-detail-list">{[["ai-agents","AI Agents","AI agents can help manage repetitive conversations and assist defined workflows while keeping people in control."],["seo","SEO","Search engine optimisation makes your digital presence easier to discover through useful content and sound technical foundations."],["ai-websites","AI-Powered Websites","Responsive, conversion-focused websites with AI-enabled features where they create real value."],["business-process-automation","Business Process Automation","Connect tools, approvals and repeatable tasks to reduce manual hand-offs and make operations more consistent."]].map(([id,title,body])=><article id={id} className="brand-service-detail glass-panel" key={id}><span className="brand-eyebrow">DOFACLE SERVICE</span><h2>{title}</h2><p>{body}</p><ul><li>Thoughtful strategy and clear scope</li><li>Responsive, user-centred experience</li><li>Ongoing refinement around your goals</li></ul><Link href="/contact" className="brand-secondary-button">Enquire <Arrow /></Link></article>)}</section>}
     {page === "technology" && <section className="brand-section"><div className="brand-section-heading"><div><span className="brand-eyebrow">THE EXPERIENCE STACK</span><h2>From information<br /><em>to impact.</em></h2></div></div><div className="brand-flow">{["Data","Models","Agents","Experiences"].map((step,i)=><div key={step}><span>0{i+1}</span><strong>{step}</strong>{i<3&&<Arrow/>}</div>)}</div><TechnologyTabs /></section>}
     {page === "ai" && <section className="brand-section brand-responsible"><div className="brand-vision-panel glass-panel"><div><span className="brand-eyebrow">RESPONSIBLE AI</span><h2>Useful intelligence.<br /><em>Human judgement.</em></h2></div><p>We value clear boundaries, privacy-aware design, thoughtful evaluation, transparent experiences and appropriate human oversight.</p></div></section>}
     <section className="brand-final-cta"><span className="brand-eyebrow light">LET’S EXPLORE WHAT’S POSSIBLE</span><h2>Make the next step<br /><em>clear.</em></h2><p>Start a conversation about AI agents, SEO, AI-powered websites or business process automation.</p><div><Link href="/book-a-demo" className="brand-demo-button">Book a Demo <Arrow /></Link><Link href="/contact" className="brand-secondary-button light-button">Contact DOFACLE <Arrow /></Link></div></section>
