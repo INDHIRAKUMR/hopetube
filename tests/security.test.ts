@@ -28,16 +28,29 @@ test("rate limiting prefers Cloudflare's edge-provided client IP", () => {
   assert.equal(requestAddressKey(request), "198.51.100.11");
 });
 
-test("rate limiting supports a configured trusted reverse proxy but ignores forwarded chains", () => {
-  const trusted = new NextRequest("https://dofacle.com/api/leads", {
-    headers: { "x-real-ip": "203.0.113.20", "x-forwarded-for": "198.51.100.10" },
-  });
-  assert.equal(requestAddressKey(trusted), "203.0.113.20");
+test("x-real-ip is accepted only outside production and forwarded chains are ignored", () => {
+  const previous = process.env.NODE_ENV;
+  try {
+    process.env.NODE_ENV = "development";
+    const trustedLocalProxy = new NextRequest("https://dofacle.com/api/leads", {
+      headers: { "x-real-ip": "203.0.113.20", "x-forwarded-for": "198.51.100.10" },
+    });
+    assert.equal(requestAddressKey(trustedLocalProxy), "203.0.113.20");
 
-  const untrusted = new NextRequest("https://dofacle.com/api/leads", {
-    headers: { "x-forwarded-for": "198.51.100.10" },
-  });
-  assert.equal(requestAddressKey(untrusted), "unknown-client");
+    process.env.NODE_ENV = "production";
+    const spoofedProxyHeader = new NextRequest("https://dofacle.com/api/leads", {
+      headers: { "x-real-ip": "203.0.113.20", "x-forwarded-for": "198.51.100.10" },
+    });
+    assert.equal(requestAddressKey(spoofedProxyHeader), "unknown-client");
+
+    const cloudflareEdgeHeader = new NextRequest("https://dofacle.com/api/leads", {
+      headers: { "cf-connecting-ip": "198.51.100.11", "x-real-ip": "203.0.113.20" },
+    });
+    assert.equal(requestAddressKey(cloudflareEdgeHeader), "198.51.100.11");
+  } finally {
+    if (previous === undefined) delete process.env.NODE_ENV;
+    else process.env.NODE_ENV = previous;
+  }
 });
 
 test("state-changing requests require the configured same origin", () => {
