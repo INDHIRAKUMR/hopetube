@@ -116,3 +116,5 @@ h1,h2,h3,h4{font-family:Sora,Inter,sans-serif;letter-spacing:-.065em}p{line-heig
 .brand-statement.is-lit .brand-statement-word{color:#343651}
 @media(max-width:600px){.brand-hero-card{flex:0 0 47%}}
 @media(prefers-reduced-motion:reduce){.brand-statement-word{color:#343651;transition:none}}
+
+/* Responsive DOFACLE brand-site finish: QA checkpoint */
