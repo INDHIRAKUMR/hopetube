@@ -33,6 +33,9 @@ const pageData: Record<Exclude<PageKey, "home" | "contact" | "demo">, { eyebrow:
       { tag: "02 / PRINCIPLE", title: "Trustworthy", body: "Be clear about what a system does, how it behaves and where people remain in control." },
       { tag: "03 / PRINCIPLE", title: "Craft", body: "Sweat the details: performance, usability, clarity, accessibility and long-term maintainability." },
       { tag: "04 / PRINCIPLE", title: "Global mindset", body: "Build with the ambition, quality and adaptability expected of products serving a connected world." },
+      { tag: "OUR MISSION", title: "Make intelligence useful", body: "Help businesses apply AI, search and digital experiences to real challenges with clarity and care." },
+      { tag: "OUR VISION", title: "A more effortless digital world", body: "Make useful technology feel natural, accessible and dependable in everyday work." },
+      { tag: "LOOKING AHEAD", title: "Ambition without boundaries", body: "Keep learning, experimenting and creating technology experiences that can serve a connected world." },
     ],
   },
   vision: {
@@ -279,14 +282,25 @@ function HomePage() {
   </>;
 }
 
+function TechnologyTabs() {
+  const [active, setActive] = useState("Reliability");
+  const details: Record<string, string> = {
+    Reliability: "Design for predictable behaviour, useful fallbacks and clear expectations. Systems should communicate what they can and cannot do.",
+    Security: "Treat data protection, access boundaries and responsible handling as foundational design decisions, not afterthoughts.",
+    Scalability: "Choose proportionate foundations that can evolve as usage, content and business needs change.",
+    Usability: "Make powerful technology understandable through clear interfaces, helpful guidance and accessible interactions.",
+  };
+  return <div className="brand-tech-tabs"><div role="tablist" aria-label="Technology principles">{Object.keys(details).map(label=><button type="button" role="tab" aria-selected={active===label} className={active===label?"is-active":""} key={label} onClick={()=>setActive(label)}>{label}</button>)}</div><article role="tabpanel"><span className="brand-eyebrow">DESIGN PRINCIPLE / {active.toUpperCase()}</span><p>{details[active]}</p></article></div>;
+}
+
 function DetailPage({ page }: { page: Exclude<PageKey, "home" | "contact" | "demo"> }) {
   const data = pageData[page];
   return <main id="main-content" className="brand-main">
     <section className="brand-page-hero"><span className="brand-eyebrow">{data.eyebrow}</span><h1>{data.title}</h1><p>{data.description}</p><div className="brand-breadcrumb"><Link href="/">Home</Link><span>/</span><span>{data.eyebrow.split(" / ")[0]}</span></div></section>
     <section className="brand-section brand-detail-lead"><span className="brand-eyebrow">THE DOFACLE PERSPECTIVE</span><p>{data.lead}</p></section>
-    <section className="brand-section"><div className="brand-card-grid three">{data.cards.map((card, i)=><article className="brand-glass-card" key={card.title}><span>{card.tag}</span><div className="brand-card-glyph">{String(i + 1).padStart(2, "0")}</div><h2>{card.title}</h2><p>{card.body}</p>{card.points && <ul>{card.points.map(point=><li key={point}>{point}</li>)}</ul>}</article>)}</div></section>
+    <section className="brand-section"><div className="brand-card-grid three">{data.cards.map((card, i)=><article className="brand-glass-card" key={card.title}><span>{card.tag}</span><div className="brand-card-glyph">{String(i + 1).padStart(2, "0")}</div><h2>{card.title}</h2><p>{card.body}</p>{card.points && <ul>{card.points.map(point=><li key={point}>{point}</li>)}</ul>}{page === "products" && <Link href="/contact">Enquire about this product <Arrow /></Link>}</article>)}</div></section>
     {page === "services" && <section className="brand-section brand-service-detail-list">{[["ai-agents","AI Agents","AI agents can help manage repetitive conversations and assist defined workflows while keeping people in control."],["seo","SEO","Search engine optimisation makes your digital presence easier to discover through useful content and sound technical foundations."],["ai-websites","AI-Powered Websites","Responsive, conversion-focused websites with AI-enabled features where they create real value."]].map(([id,title,body])=><article id={id} className="brand-service-detail glass-panel" key={id}><span className="brand-eyebrow">DOFACLE SERVICE</span><h2>{title}</h2><p>{body}</p><ul><li>Thoughtful strategy and clear scope</li><li>Responsive, user-centred experience</li><li>Ongoing refinement around your goals</li></ul><Link href="/contact" className="brand-secondary-button">Enquire <Arrow /></Link></article>)}</section>}
-    {page === "technology" && <section className="brand-section"><div className="brand-section-heading"><div><span className="brand-eyebrow">THE EXPERIENCE STACK</span><h2>From information<br /><em>to impact.</em></h2></div></div><div className="brand-flow">{["Data","Models","Agents","Experiences"].map((step,i)=><div key={step}><span>0{i+1}</span><strong>{step}</strong>{i<3&&<Arrow/>}</div>)}</div></section>}
+    {page === "technology" && <section className="brand-section"><div className="brand-section-heading"><div><span className="brand-eyebrow">THE EXPERIENCE STACK</span><h2>From information<br /><em>to impact.</em></h2></div></div><div className="brand-flow">{["Data","Models","Agents","Experiences"].map((step,i)=><div key={step}><span>0{i+1}</span><strong>{step}</strong>{i<3&&<Arrow/>}</div>)}</div><TechnologyTabs /></section>}
     {page === "ai" && <section className="brand-section brand-responsible"><div className="brand-vision-panel glass-panel"><div><span className="brand-eyebrow">RESPONSIBLE AI</span><h2>Useful intelligence.<br /><em>Human judgement.</em></h2></div><p>We value clear boundaries, privacy-aware design, thoughtful evaluation, transparent experiences and appropriate human oversight.</p></div></section>}
     <section className="brand-final-cta"><span className="brand-eyebrow light">LET’S EXPLORE WHAT’S POSSIBLE</span><h2>Make the next step<br /><em>clear.</em></h2><p>Start a conversation about AI agents, SEO or an AI-powered website.</p><div><Link href="/book-a-demo" className="brand-demo-button">Book a Demo <Arrow /></Link><Link href="/contact" className="brand-secondary-button light-button">Contact DOFACLE <Arrow /></Link></div></section>
   </main>;
