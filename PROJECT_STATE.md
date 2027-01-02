@@ -1,6 +1,6 @@
 # DOFACLE — Project State
 
-Last updated: 2026-12-31
+Last updated: 2027-01-02
 
 ## Executive status
 
@@ -10,7 +10,7 @@ The implementation baseline for all seven engineering phases is committed to `ma
 
 ## Repository and product
 
-- Repository: `INDHIRAKUMR/hopetube`
+- Repository: `dofacle/hopetube`
 - Confirmed by project owner as the intended DOFACLE repository.
 - Default branch: `main`
 - Product: DOFACLE, a technology and digital engineering company building intelligent digital products and business growth systems.
@@ -66,7 +66,7 @@ Database, hosting, email, analytics, and monitoring providers remain unselected.
 
 ## Verification
 
-Latest full GitHub Actions run verified at commit `0eda9a9df391ec08f01a47f3ab31813ea8da55c4`:
+Latest full GitHub Actions run verified at commit `d310985c2a0d393dc26ceb21386274269830faed` on `cloudflare-workers-deploy` (run `53322288327`):
 
 - Dependency installation — passed
 - `npm audit --audit-level=high` — passed; **0 vulnerabilities reported**
@@ -82,7 +82,7 @@ Latest full GitHub Actions run verified at commit `0eda9a9df391ec08f01a47f3ab318
 
 CI integration coverage includes safe CMS rendering, service data/metadata, role helper boundaries, same-origin checks, HMAC rate-limit identity, lead validation/consent persistence/audit, database-backed rate limiting, and verification that the app role cannot insert admin users.
 
-The CI run built the container image but did not deploy it to a live host or perform a production container/database smoke test. The npm audit gate passed with zero reported vulnerabilities after a patched PostCSS override was added. The CodeQL workflow completed successfully; review any findings in GitHub Security before release.
+The CI run built the container image but did not deploy it to a live host or perform a production container/database smoke test. A subsequent database-grants hardening change is committed as `cf657e2c7f26b36a276c110a3c87429aeb413dfb`; its CI run is pending at the time of this update. The npm audit gate passed with zero reported vulnerabilities after a patched PostCSS override was added. The CodeQL workflow completed successfully; review any findings in GitHub Security before release.
 
 ## Known gaps and launch blockers
 
