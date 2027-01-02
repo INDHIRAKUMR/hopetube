@@ -127,3 +127,182 @@ h1,h2,h3,h4{font-family:Sora,Inter,sans-serif;letter-spacing:-.065em}p{line-heig
 @keyframes brand-card-shine{from{left:-120%}to{left:140%}}
 .brand-service-row:hover>.brand-arrow{transform:rotate(45deg)}
 @media(prefers-reduced-motion:reduce){.brand-word{opacity:1;transform:none;filter:none;animation:none}}
+
+
+/* DOFACLE design refinement — calm, structured, editorial */
+:root{
+  --brand-bg:#f0f2fa;
+  --brand-ink:#171a35;
+  --brand-muted:#666b86;
+  --brand-blue:#3548d8;
+  --brand-content:1240px;
+}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(205,213,255,.48),transparent 34rem),
+    radial-gradient(ellipse at 94% 28%,rgba(226,218,255,.36),transparent 32rem),
+    #f0f2fa;
+}
+body:before,body:after{display:none!important;animation:none!important}
+.brand-scroll-progress{box-shadow:none;background:#3548d8}
+.brand-header{
+  width:min(calc(100% - 56px),1320px);
+  margin:18px auto 0;
+  border-radius:18px;
+  background:rgba(255,255,255,.82);
+  box-shadow:0 8px 30px rgba(31,39,94,.07),inset 0 1px 0 #fff;
+  backdrop-filter:blur(18px);
+}
+.brand-header-inner{min-height:70px;padding:8px 18px 8px 22px}
+.brand-logo{flex-basis:148px;height:42px}
+.brand-desktop-nav{gap:clamp(10px,1.15vw,18px)}
+.brand-desktop-nav>a,.brand-more-trigger{font-size:.73rem}
+.brand-demo-button{min-height:46px;padding:0 19px}
+.brand-hero{
+  min-height:690px;
+  width:min(calc(100% - 56px),1320px);
+  margin:22px auto 0;
+  padding:90px clamp(34px,5vw,76px) 38px;
+  border-radius:30px;
+  background:linear-gradient(120deg,rgba(255,255,255,.84),rgba(235,238,255,.7));
+  box-shadow:0 24px 70px rgba(40,49,116,.08),inset 0 1px 0 #fff;
+}
+.brand-hero:before{
+  right:1%;top:10%;width:46%;border:0;
+  background:radial-gradient(circle at 50% 48%,rgba(183,193,255,.42),rgba(213,217,255,.16) 48%,transparent 72%);
+  box-shadow:none;
+}
+.brand-hero:after{display:none}
+.brand-hero-orbit{display:none}
+.brand-hero-content{max-width:650px;animation:none}
+.brand-hero h1{font-size:clamp(3.8rem,7.3vw,7rem);line-height:1.01;letter-spacing:-.085em}
+.brand-hero-description{max-width:490px;font-size:.98rem}
+.brand-hero-cards{
+  right:5%;top:24%;width:37%;height:350px;
+  display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;
+  gap:14px;align-content:center;
+}
+.brand-hero-card{
+  position:relative;inset:auto!important;width:auto;min-height:0;height:158px;
+  padding:17px;border-radius:20px;transform:none!important;
+  animation:none!important;backdrop-filter:blur(14px);
+  box-shadow:0 12px 34px rgba(41,49,132,.09),inset 0 1px 0 #fff;
+}
+.hero-card-1{grid-column:1;grid-row:1}
+.hero-card-2{grid-column:2;grid-row:1}
+.hero-card-3{grid-column:1/-1;grid-row:2;height:145px}
+.brand-card-icon{width:40px;height:40px;margin-top:14px;border-radius:13px;font-size:1.25rem}
+.brand-hero-card h3{margin-top:9px;font-size:1rem}
+.brand-hero-card p{font-size:.7rem}
+.brand-card-top i{animation:none;box-shadow:0 0 0 4px rgba(69,187,131,.1)}
+.brand-hero-bottom{font-size:.55rem}
+.brand-marquee>div{animation:none!important}
+.brand-marquee{width:min(calc(100% - 56px),1320px);background:rgba(255,255,255,.5)}
+.brand-marquee span{padding:19px 15px}
+.brand-section{width:min(calc(100% - 64px),var(--brand-content));padding:88px 0}
+.brand-section-heading{margin-bottom:32px}
+.brand-section-heading h2,.brand-why h2,.brand-vision-panel h2,.brand-final-cta h2,.brand-contact-aside h2{font-size:clamp(2.5rem,4.5vw,4.6rem)}
+.brand-glass-card,.glass-panel{
+  border-radius:22px;
+  background:rgba(255,255,255,.76);
+  box-shadow:0 12px 36px rgba(38,49,126,.065),inset 0 1px 0 #fff;
+  backdrop-filter:blur(16px);
+}
+.brand-glass-card{min-height:270px;padding:25px;transition:transform .22s ease,box-shadow .22s ease}
+.brand-glass-card:hover{transform:translateY(-4px);box-shadow:0 18px 42px rgba(38,49,126,.1)}
+.brand-glass-card:after{display:none}
+.brand-card-glyph{margin:22px 0 18px}
+.brand-why{background:#11152f}
+.brand-why-inner{gap:48px}
+.brand-stat-grid{gap:10px}
+.brand-stat-grid article{min-height:175px;border-radius:18px;background:rgba(255,255,255,.055);backdrop-filter:none}
+.brand-service-row{grid-template-columns:58px 1fr 1fr 24px;min-height:104px}
+.brand-service-row:hover{padding-inline:16px}
+.brand-vision-panel{border-radius:24px}
+.brand-final-cta{background:#11152f}
+.brand-page-hero{width:min(calc(100% - 64px),var(--brand-content));padding:88px 0 60px}
+.brand-page-hero h1{font-size:clamp(3.4rem,7vw,6.5rem)}
+.brand-detail-lead>p{font-size:clamp(1.7rem,3.3vw,3rem)}
+.brand-service-detail{border-radius:22px}
+.brand-reveal{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+.brand-word{opacity:1;transform:none;filter:none;animation:none!important}
+.brand-statement-word{color:#343651!important;transition:none!important}
+.brand-glass-doors{display:none!important}
+.brand-mobile-backdrop{inset:82px 0 0;background:rgba(19,23,52,.12);backdrop-filter:blur(7px)}
+.brand-mobile-panel{border-radius:20px;background:rgba(250,251,255,.97);box-shadow:0 18px 50px rgba(27,32,97,.13);backdrop-filter:blur(18px)}
+.brand-mobile-panel a{animation:none!important}
+.brand-mobile-panel a:hover,.brand-mobile-panel a.is-current{background:#edf0ff}
+@media(max-width:1100px){
+  .brand-desktop-nav{gap:10px}
+  .brand-desktop-nav>a,.brand-more-trigger{font-size:.68rem}
+  .brand-logo{flex-basis:125px}
+  .desktop-demo{padding-inline:14px;font-size:.7rem}
+  .brand-hero-cards{right:3%;width:39%}
+  .brand-hero h1{font-size:clamp(3.5rem,6.6vw,5.6rem)}
+}
+@media(max-width:900px){
+  .brand-header{width:calc(100% - 32px);top:8px;margin-top:8px}
+  .brand-desktop-nav,.desktop-demo{display:none}
+  .brand-mobile-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
+  .brand-menu-toggle{display:grid;place-content:center;gap:5px;width:44px;height:44px;border:1px solid rgba(53,72,216,.13);border-radius:14px;background:#f2f3ff}
+  .brand-menu-toggle span{display:block;width:17px;height:2px;border-radius:3px;background:#20264d;transition:transform .2s ease}
+  .brand-menu-toggle.is-open span:first-child{transform:translateY(7px) rotate(45deg)}
+  .brand-menu-toggle.is-open span:nth-child(2){opacity:0}
+  .brand-menu-toggle.is-open span:last-child{transform:translateY(-7px) rotate(-45deg)}
+  .brand-hero{min-height:0;padding:72px 38px 92px}
+  .brand-hero-content{max-width:100%}
+  .brand-hero h1{max-width:700px;font-size:clamp(3.7rem,9vw,6rem)}
+  .brand-hero-cards{position:relative;right:auto;top:auto;width:100%;height:auto;margin:44px 0 0;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto}
+  .brand-hero-card,.hero-card-3{grid-column:auto;grid-row:auto;height:160px}
+  .brand-hero-bottom{left:38px;right:38px}
+  .brand-why-inner{grid-template-columns:1fr}
+  .brand-stat-grid article{min-height:145px}
+}
+@media(max-width:700px){
+  .brand-header{width:calc(100% - 24px);border-radius:16px}
+  .brand-header-inner{min-height:62px;padding:7px 10px 7px 14px}
+  .brand-logo{flex-basis:116px;height:36px}
+  .brand-mobile-actions .brand-demo-button{min-height:39px;padding:0 13px;font-size:.68rem}
+  .brand-menu-toggle{width:40px;height:40px;border-radius:12px}
+  .brand-hero{width:calc(100% - 24px);padding:52px 22px 78px;border-radius:23px}
+  .brand-hero h1{font-size:clamp(3rem,12vw,4.5rem);line-height:1.02}
+  .brand-hero-description{font-size:.9rem}
+  .brand-hero-cards{grid-template-columns:1fr 1fr;gap:10px;margin-top:34px}
+  .brand-hero-card,.hero-card-3{height:145px;padding:14px;border-radius:16px}
+  .hero-card-3{grid-column:1/-1;height:130px}
+  .brand-hero-bottom{left:22px;right:22px;bottom:18px;font-size:.48rem;letter-spacing:.08em}
+  .brand-marquee{width:calc(100% - 24px)}
+  .brand-marquee span{gap:15px;padding:16px 10px;font-size:.58rem}
+  .brand-section{width:calc(100% - 40px);padding:64px 0}
+  .brand-section-heading{display:block}
+  .brand-section-heading>p{margin-top:18px}
+  .brand-section-heading h2,.brand-why h2,.brand-vision-panel h2,.brand-final-cta h2,.brand-contact-aside h2{font-size:clamp(2.25rem,9vw,3.5rem)}
+  .brand-card-grid.three{grid-template-columns:1fr}
+  .brand-glass-card{min-height:0;padding:23px}
+  .brand-why{padding:66px 0}
+  .brand-why-inner{width:calc(100% - 40px);gap:30px}
+  .brand-stat-grid{grid-template-columns:1fr;gap:9px}
+  .brand-stat-grid article{min-height:110px}
+  .brand-service-row{grid-template-columns:34px 1fr 20px;gap:10px;padding:17px 3px}
+  .brand-service-row p{grid-column:2;grid-row:2;font-size:.78rem}
+  .brand-service-row>.brand-arrow{grid-column:3;grid-row:1}
+  .brand-vision-panel{grid-template-columns:1fr;gap:12px;padding:25px}
+  .brand-vision-panel>.brand-secondary-button{grid-column:1}
+  .brand-page-hero{width:calc(100% - 40px);padding:64px 0 42px}
+  .brand-page-hero h1{font-size:clamp(2.8rem,11vw,4.5rem)}
+  .brand-page-hero>p{font-size:.92rem}
+  .brand-detail-lead>p{font-size:1.8rem}
+  .brand-flow{grid-template-columns:1fr 1fr}
+  .brand-flow>div{padding:15px}
+  .brand-service-detail,.brand-service-detail:nth-child(even){padding:23px}
+  .brand-form-section{grid-template-columns:1fr}
+  .brand-form-grid{grid-template-columns:1fr}
+  .brand-field.field-wide{grid-column:auto}
+  .brand-final-cta{padding:78px 20px}
+  .brand-final-cta>div{flex-direction:column}
+  .brand-final-cta>div>*{width:min(100%,280px)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
