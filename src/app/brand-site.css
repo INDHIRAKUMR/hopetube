@@ -110,3 +110,9 @@ h1,h2,h3,h4{font-family:Sora,Inter,sans-serif;letter-spacing:-.065em}p{line-heig
 .brand-service-detail:nth-child(even)>.brand-eyebrow,.brand-service-detail:nth-child(even)>h2{grid-column:2}
 .brand-service-detail:nth-child(even)>p,.brand-service-detail:nth-child(even)>ul,.brand-service-detail:nth-child(even)>.brand-secondary-button{grid-column:1}
 @media(max-width:700px){.brand-service-detail,.brand-service-detail:nth-child(even){grid-template-columns:1fr;padding:24px}.brand-service-detail>.brand-eyebrow,.brand-service-detail>h2,.brand-service-detail>p,.brand-service-detail>ul,.brand-service-detail>.brand-secondary-button,.brand-service-detail:nth-child(even)>.brand-eyebrow,.brand-service-detail:nth-child(even)>h2,.brand-service-detail:nth-child(even)>p,.brand-service-detail:nth-child(even)>ul,.brand-service-detail:nth-child(even)>.brand-secondary-button{grid-column:1}}
+
+
+.brand-statement-word{color:#a2a4b8;transition:color .5s ease}
+.brand-statement.is-lit .brand-statement-word{color:#343651}
+@media(max-width:600px){.brand-hero-card{flex:0 0 47%}}
+@media(prefers-reduced-motion:reduce){.brand-statement-word{color:#343651;transition:none}}
