@@ -1,7 +1,7 @@
 # DOFACLE — Brand Design System
 
 **Version:** 1.0 planning specification  
-**Status:** Implementation baseline; visual QA pending  
+**Status:** Refined implementation baseline; cross-device visual QA pending  
 **Source of truth:** Product strategy in `docs/product-strategy-and-content-model.md`
 
 ## Brand character
@@ -10,25 +10,24 @@ Precise, intelligent, considered, quietly confident, human, and commercially awa
 ## Design principles
 1. **Clarity before spectacle:** layout and typography explain the offer before motion or decoration.
 2. **Editorial confidence:** strong type, asymmetry, deliberate whitespace, and clear reading rhythm.
-3. **Useful contrast:** warm paper, dark ink, and a restrained acid-lime signal colour.
+3. **Useful contrast:** pearl surfaces, confident ink, and a restrained cobalt signal colour.
 4. **Evidence over ornament:** diagrams and demonstrations must explain a capability; no decorative fake dashboards.
 5. **One obvious next action:** conversion actions are consistent and never deceptive.
+8. **Glass with restraint:** use translucent glass for navigation and meaningful grouped surfaces, not as a default wrapper for every section.
 6. **Responsive by composition:** each breakpoint gets an intentional layout, not a squeezed desktop grid.
 7. **Accessible by default:** keyboard, contrast, focus, reduced motion, labels, and semantic structure are requirements.
 
 ## Colour tokens
 | Token | Value | Use |
 |---|---|---|
-| Ink 950 | #171A16 | Main text, strong surfaces |
-| Ink 800 | #2B3328 | Dark section, headings |
-| Ink 600 | #596154 | Secondary text |
-| Paper 50 | #F7F7F2 | Main canvas |
-| Paper 100 | #EFEFE7 | Alternate canvas |
-| White | #FFFFFF | Elevated content surfaces |
-| Line | #DCDDD3 | Borders and separators |
-| Moss | #75865A | Quiet brand accent |
-| Lime | #C8EE68 | Primary action and selected states |
-| Lime dark | #26321C | Text on lime |
+| Ink | #171B2B | Main text and headings |
+| Ink muted | #626B7D | Secondary text and supporting copy |
+| Pearl | #F4F5F8 | Main canvas |
+| Paper | #FBFBFD | Elevated and quiet surfaces |
+| White | #FFFFFF | Glass highlights and content surfaces |
+| Line | rgba(43,57,102,.12) | Borders and separators |
+| Cobalt | #3348B8 | Primary brand accent and links |
+| Cobalt light | #586BD2 | Secondary accent and restrained emphasis |
 | Error | #A33D32 | Errors only |
 | Success | #2F6B45 | Confirmed success only |
 
@@ -57,7 +56,7 @@ Do not use lime as body text on a light surface. Maintain WCAG contrast for all 
 - Cards: prefer open layouts and separators; use bordered surfaces selectively.
 - Border: 1px solid Line.
 - Shadows: rare, soft, low-opacity; no floating-card stacks or heavy glassmorphism.
-- Do not add blur/glow gradients as a substitute for composition.
+- Do not add blur/glow gradients as a substitute for composition. Ambient background animations, floating decorative objects, and continuously moving marquees are not part of the public brand experience.
 
 ## Motion
 - Default duration: 160–240ms; larger transitions 300–450ms.
@@ -73,6 +72,7 @@ Do not use lime as body text on a light surface. Maintain WCAG contrast for all 
 
 ## Core components
 - Header: wordmark, compact navigation, single CTA; sticky only if it improves wayfinding.
+- Mobile navigation: a fixed, bottom-centred glass dock with a small set of primary destinations and a separate expandable list for the remaining routes; keep the Book a Demo action visible in the top header.
 - Mobile navigation: explicit button, expanded state, Escape support, focus management, aria-expanded/controls.
 - Buttons: primary lime, secondary outlined, text link; clear hover/focus/disabled states.
 - Section heading: eyebrow + headline + optional explanatory paragraph.
