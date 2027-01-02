@@ -23,6 +23,7 @@ try {
     "GRANT CONNECT ON DATABASE dofacle_test TO dofacle_app",
     "GRANT USAGE ON SCHEMA public TO dofacle_app",
     "GRANT SELECT ON TABLE admin_users TO dofacle_app",
+    "REVOKE UPDATE ON TABLE admin_users FROM dofacle_app",
     "GRANT UPDATE (last_login_at, updated_at) ON TABLE admin_users TO dofacle_app",
     "GRANT SELECT, INSERT, UPDATE ON TABLE admin_sessions TO dofacle_app",
     "GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE content_entries TO dofacle_app",
