@@ -12,7 +12,7 @@ export default function PrivacyPolicyPage() {
       <section className="brand-page-hero">
         <span className="brand-eyebrow">LEGAL / DRAFT</span>
         <h1>Privacy Policy</h1>
-        <p>This page is a publication placeholder. It must be completed and reviewed against DOFACLE's actual services, data flows, processors and applicable law before launch.</p>
+        <p>This page is a publication placeholder. It must be completed and reviewed against DOFACLE&apos;s actual services, data flows, processors and applicable law before launch.</p>
       </section>
       <section className="brand-section">
         <article className="brand-glass-card">
