@@ -16,7 +16,11 @@ export function requestAddressKey(request: NextRequest) {
   // Cloudflare overwrites CF-Connecting-IP at its edge. The x-real-ip fallback
   // supports trusted local reverse proxies; never use arbitrary X-Forwarded-For.
   const cloudflareAddress = request.headers.get("cf-connecting-ip")?.trim();
-  const trustedProxyAddress = request.headers.get("x-real-ip")?.trim();
+  // In production, only trust Cloudflare's edge-controlled header. x-real-ip
+  // is accepted only in local development behind a deliberately trusted proxy.
+  const trustedProxyAddress = process.env.NODE_ENV !== "production"
+    ? request.headers.get("x-real-ip")?.trim()
+    : undefined;
   const address = cloudflareAddress || trustedProxyAddress;
   return address && address.length <= 128 ? address : "unknown-client";
 }
