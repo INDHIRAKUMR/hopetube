@@ -28,8 +28,8 @@ Never put production secrets in Git, Docker images, build args, screenshots, or 
 
 ## First deployment checklist
 
-1. Confirm the Supabase project, least-privilege `dofacle_app` role, and schema are provisioned.
-2. Confirm the Cloudflare Hyperdrive configuration points to the Supabase Session Pooler using the restricted application role.
+1. Confirm the Supabase project, `dofacle_app` role, and schema are provisioned. For an existing database, apply `database/migrations/20270102-restrict-admin-user-updates.sql` as the database owner before deploying; it removes table-wide admin-account UPDATE access and grants only login-metadata updates.
+2. Confirm the Cloudflare Hyperdrive configuration points to the Supabase Session Pooler using the restricted application role. Verify the effective grants with the database privilege checks in `tests/leads.integration.test.ts` in a staging environment.
 3. Keep the `HYPERDRIVE` binding in `wrangler.jsonc` linked to the existing Hyperdrive configuration ID.
 4. Add `RATE_LIMIT_SECRET` as a Cloudflare Worker secret (at least 32 random characters) and `SITE_URL=https://dofacle.com` as a Worker variable. Never commit either secret or the database connection string.
 5. Build the Worker with `npx opennextjs-cloudflare build` and deploy it with `npx wrangler deploy` (or use the equivalent `npm run deploy` script from a trusted terminal).
