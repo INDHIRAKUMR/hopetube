@@ -119,12 +119,20 @@ test("lead API enforces its database-backed request limit", { skip: !enabled }, 
   }
 });
 
-test("runtime database role cannot create privileged admin accounts", { skip: !enabled }, async () => {
+test("runtime database role cannot create or modify privileged admin accounts", { skip: !enabled }, async () => {
   const { db } = await import("../src/lib/db");
   appPool = db;
-  const result = await db.query<{can_insert_admin:boolean;can_read_admin:boolean}>(
-    "SELECT has_table_privilege(current_user,'admin_users','INSERT') AS can_insert_admin, has_table_privilege(current_user,'admin_users','SELECT') AS can_read_admin",
+  const result = await db.query<{can_insert_admin:boolean;can_read_admin:boolean;can_update_role:boolean;can_update_password:boolean;can_update_login:boolean}>(
+    `SELECT
+      has_table_privilege(current_user,'admin_users','INSERT') AS can_insert_admin,
+      has_table_privilege(current_user,'admin_users','SELECT') AS can_read_admin,
+      has_column_privilege(current_user,'admin_users','role','UPDATE') AS can_update_role,
+      has_column_privilege(current_user,'admin_users','password_hash','UPDATE') AS can_update_password,
+      has_column_privilege(current_user,'admin_users','last_login_at','UPDATE') AS can_update_login`,
   );
   assert.equal(result.rows[0]?.can_insert_admin, false);
   assert.equal(result.rows[0]?.can_read_admin, true);
+  assert.equal(result.rows[0]?.can_update_role, false);
+  assert.equal(result.rows[0]?.can_update_password, false);
+  assert.equal(result.rows[0]?.can_update_login, true);
 });
