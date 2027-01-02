@@ -179,13 +179,13 @@ export function BrandHeader() {
           <button className={open ? "brand-menu-toggle is-open" : "brand-menu-toggle"} type="button" aria-label={open ? "Close navigation menu" : "Open navigation menu"} aria-expanded={open} onClick={() => setOpen(v => !v)}><span /><span /><span /></button>
         </div>
       </div>
-      {open && <div className="brand-mobile-backdrop" onClick={() => setOpen(false)}>
-        <div className="brand-mobile-panel" onClick={event => event.stopPropagation()}>
-          <p className="brand-mobile-kicker">EXPLORE DOFACLE</p>
-          {nav.map((item, index) => <Link key={item.key} href={item.href} style={{ animationDelay: (index * 35) + "ms" }} className={active(item.href) ? "is-current" : ""} aria-current={active(item.href) ? "page" : undefined}><span>{String(index + 1).padStart(2, "0")}</span>{item.label}<Arrow /></Link>)}
-        </div>
-      </div>}
     </header>
+    {open && <div className="brand-mobile-backdrop" onClick={() => setOpen(false)}>
+      <div className="brand-mobile-panel" onClick={event => event.stopPropagation()}>
+        <p className="brand-mobile-kicker">EXPLORE DOFACLE</p>
+        {nav.map((item, index) => <Link key={item.key} href={item.href} style={{ animationDelay: (index * 35) + "ms" }} className={active(item.href) ? "is-current" : ""} aria-current={active(item.href) ? "page" : undefined}><span>{String(index + 1).padStart(2, "0")}</span>{item.label}<Arrow /></Link>)}
+      </div>
+    </div>}
   </>;
 }
 
