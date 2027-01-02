@@ -264,11 +264,6 @@ function LeadForm({ kind }: { kind: "contact" | "demo" }) {
   </form>;
 }
 
-function HeroCards() {
-  const items = [{ n: "01", title: "AI Agents", status: "Always on", icon: "✳" }, { n: "02", title: "SEO", status: "Found first", icon: "⌕" }, { n: "03", title: "AI Websites", status: "Converting", icon: "↗" }];
-  return <div className="brand-hero-cards">{items.map((item, i) => <article className={"brand-hero-card hero-card-" + (i + 1)} key={item.title}><div className="brand-card-top"><span>{item.n} / CAPABILITY</span><i /></div><div className="brand-card-icon">{item.icon}</div><h3>{item.title}</h3><p>{item.status}</p></article>)}</div>;
-}
-
 function HomePage() {
   const statementWords = "DOFACLE turns intelligence into practical advantage. We connect AI, search and digital experiences to help businesses work smarter and grow with clarity.".split(" ");
   const capabilities = [
