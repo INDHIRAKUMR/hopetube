@@ -97,14 +97,15 @@ const pageData: Record<Exclude<PageKey, "home" | "contact" | "demo">, { eyebrow:
     ],
   },
   services: {
-    eyebrow: "Services / Three focused capabilities",
+    eyebrow: "Services / Four connected capabilities",
     title: "The capabilities to move your business forward.",
-    description: "AI agents, SEO and AI-powered websites — three focused services designed around practical digital outcomes.",
-    lead: "We combine intelligent automation, search strategy and modern web experiences to help businesses serve people better and grow their digital presence.",
+    description: "AI agents, SEO, AI-powered websites and business process automation — four connected capabilities designed around practical digital outcomes.",
+    lead: "We combine AI, search strategy, modern web experiences and connected workflows to help businesses reduce repetitive work and serve people better.",
     cards: [
       { tag: "01 / AI AGENTS", title: "Always-on assistance.", body: "AI agents can support conversations, answer common questions and assist defined workflows, with clear boundaries and human hand-off.", points: ["Customer enquiry assistance", "Knowledge-based responses", "Workflow support and escalation"] },
       { tag: "02 / SEO", title: "Be found when it matters.", body: "Search engine optimisation helps the right audience discover your business through useful content and a technically sound website.", points: ["Technical SEO foundations", "On-page structure and content", "Search visibility improvements"] },
       { tag: "03 / AI-POWERED WEBSITES", title: "A smarter digital presence.", body: "Modern websites that combine thoughtful design, clear messaging and AI-powered experiences where they add genuine value.", points: ["Responsive website experiences", "Conversion-focused structure", "AI-enabled features where appropriate"] },
+      { tag: "04 / BUSINESS PROCESS AUTOMATION", title: "Less repetitive work. More momentum.", body: "Connect the tools and steps behind everyday operations to reduce manual hand-offs and make repeatable processes more consistent.", points: ["Workflow mapping and automation", "App and data integrations", "Approvals, notifications and reporting"] },
     ],
   },
   innovation: {
@@ -265,25 +266,26 @@ function LeadForm({ kind }: { kind: "contact" | "demo" }) {
 }
 
 function HomePage() {
-  const statementWords = "DOFACLE turns intelligence into practical advantage. We connect AI, search and digital experiences to help businesses work smarter and grow with clarity.".split(" ");
+  const statementWords = "DOFACLE turns intelligence into practical advantage. We connect AI, search, digital experiences and business workflows to help businesses work smarter and grow with clarity.".split(" ");
   const capabilities = [
     { number: "01", title: "AI agents", body: "Make customer conversations and repeatable workflows easier to manage, with clear human hand-off when it matters.", href: "/services#ai-agents", label: "Explore AI agents" },
     { number: "02", title: "Search visibility", body: "Build a stronger foundation for discovery through useful content, technical SEO and measurable improvements.", href: "/services#seo", label: "Explore SEO" },
     { number: "03", title: "Intelligent websites", body: "Create fast, responsive digital experiences that explain your value and guide visitors towards the next step.", href: "/services#ai-websites", label: "Explore websites" },
+    { number: "04", title: "Process automation", body: "Connect tools, approvals and repeatable tasks to reduce manual hand-offs and make operations more consistent.", href: "/services#business-process-automation", label: "Explore automation" },
   ];
   return <>
     <section className="brand-hero">
       <div className="brand-hero-content">
         <p className="brand-eyebrow"><span /> DOFACLE / INTELLIGENCE, ENGINEERED</p>
         <h1>Make technology work <em>smarter.</em></h1>
-        <p className="brand-hero-description">AI agents, search visibility and intelligent websites — engineered around the way your business needs to move forward.</p>
+        <p className="brand-hero-description">AI agents, search visibility, intelligent websites and business process automation — engineered around the way your business needs to move forward.</p>
         <div className="brand-hero-actions">
           <Link href="/book-a-demo" className="brand-demo-button">Book a Demo <Arrow /></Link>
           <Link href="/services" className="brand-secondary-button">Explore Services <Arrow /></Link>
         </div>
         <div className="brand-hero-trust"><span>BUILT AROUND REAL BUSINESS NEEDS</span><span>AI · DIGITAL · ENGINEERING</span></div>
       </div>
-      <div className="brand-hero-visual" role="img" aria-label="Three connected DOFACLE capabilities">
+      <div className="brand-hero-visual" role="img" aria-label="Four connected DOFACLE capabilities">
         <div className="brand-visual-orbit orbit-one" />
         <div className="brand-visual-orbit orbit-two" />
         <div className="brand-visual-core"><span>D</span><small>INTELLIGENCE<br />IN MOTION</small></div>
@@ -296,7 +298,7 @@ function HomePage() {
     </section>
     <section className="brand-section brand-capabilities">
       <div className="brand-section-heading"><div><span className="brand-eyebrow">WHAT WE DO</span><h2>Three capabilities.<br /><em>One connected direction.</em></h2></div><p>Choose a focused service or bring them together around a larger business goal.</p></div>
-      <div className="brand-card-grid three">{capabilities.map(item=><article className="brand-glass-card brand-capability-card" key={item.number}><span>{item.number} / CAPABILITY</span><div className="brand-card-glyph">{item.number}</div><h3>{item.title}</h3><p>{item.body}</p><Link href={item.href}>{item.label} <Arrow /></Link></article>)}</div>
+      <div className="brand-card-grid four">{capabilities.map(item=><article className="brand-glass-card brand-capability-card" key={item.number}><span>{item.number} / CAPABILITY</span><div className="brand-card-glyph">{item.number}</div><h3>{item.title}</h3><p>{item.body}</p><Link href={item.href}>{item.label} <Arrow /></Link></article>)}</div>
     </section>
     <section className="brand-section brand-process">
       <div className="brand-section-heading"><div><span className="brand-eyebrow">HOW WE WORK</span><h2>From a real challenge<br /><em>to a useful outcome.</em></h2></div><p>Clear thinking first. Thoughtful engineering next. Progress that can be evaluated.</p></div>
@@ -336,10 +338,10 @@ function DetailPage({ page }: { page: Exclude<PageKey, "home" | "contact" | "dem
     <section className="brand-section brand-detail-lead"><span className="brand-eyebrow">THE DOFACLE PERSPECTIVE</span><p>{data.lead}</p></section>
     <section className="brand-section"><div className="brand-card-grid three">{data.cards.map((card, i)=><article className="brand-glass-card" key={card.title}><span>{card.tag}</span><div className="brand-card-glyph">{String(i + 1).padStart(2, "0")}</div><h2>{card.title}</h2><p>{card.body}</p>{card.points && <ul>{card.points.map(point=><li key={point}>{point}</li>)}</ul>}{page === "products" && <Link href="/contact">Enquire about this product <Arrow /></Link>}</article>)}</div></section>
     {page === "projects" && <section className="brand-section"><Link className="brand-secondary-button" href="/work">Explore concept demonstrations <Arrow /></Link></section>}
-    {page === "services" && <section className="brand-section brand-service-detail-list">{[["ai-agents","AI Agents","AI agents can help manage repetitive conversations and assist defined workflows while keeping people in control."],["seo","SEO","Search engine optimisation makes your digital presence easier to discover through useful content and sound technical foundations."],["ai-websites","AI-Powered Websites","Responsive, conversion-focused websites with AI-enabled features where they create real value."]].map(([id,title,body])=><article id={id} className="brand-service-detail glass-panel" key={id}><span className="brand-eyebrow">DOFACLE SERVICE</span><h2>{title}</h2><p>{body}</p><ul><li>Thoughtful strategy and clear scope</li><li>Responsive, user-centred experience</li><li>Ongoing refinement around your goals</li></ul><Link href="/contact" className="brand-secondary-button">Enquire <Arrow /></Link></article>)}</section>}
+    {page === "services" && <section className="brand-section brand-service-detail-list">{[["ai-agents","AI Agents","AI agents can help manage repetitive conversations and assist defined workflows while keeping people in control."],["seo","SEO","Search engine optimisation makes your digital presence easier to discover through useful content and sound technical foundations."],["ai-websites","AI-Powered Websites","Responsive, conversion-focused websites with AI-enabled features where they create real value."],["business-process-automation","Business Process Automation","Connect tools, approvals and repeatable tasks to reduce manual hand-offs and make operations more consistent."]].map(([id,title,body])=><article id={id} className="brand-service-detail glass-panel" key={id}><span className="brand-eyebrow">DOFACLE SERVICE</span><h2>{title}</h2><p>{body}</p><ul><li>Thoughtful strategy and clear scope</li><li>Responsive, user-centred experience</li><li>Ongoing refinement around your goals</li></ul><Link href="/contact" className="brand-secondary-button">Enquire <Arrow /></Link></article>)}</section>}
     {page === "technology" && <section className="brand-section"><div className="brand-section-heading"><div><span className="brand-eyebrow">THE EXPERIENCE STACK</span><h2>From information<br /><em>to impact.</em></h2></div></div><div className="brand-flow">{["Data","Models","Agents","Experiences"].map((step,i)=><div key={step}><span>0{i+1}</span><strong>{step}</strong>{i<3&&<Arrow/>}</div>)}</div><TechnologyTabs /></section>}
     {page === "ai" && <section className="brand-section brand-responsible"><div className="brand-vision-panel glass-panel"><div><span className="brand-eyebrow">RESPONSIBLE AI</span><h2>Useful intelligence.<br /><em>Human judgement.</em></h2></div><p>We value clear boundaries, privacy-aware design, thoughtful evaluation, transparent experiences and appropriate human oversight.</p></div></section>}
-    <section className="brand-final-cta"><span className="brand-eyebrow light">LET’S EXPLORE WHAT’S POSSIBLE</span><h2>Make the next step<br /><em>clear.</em></h2><p>Start a conversation about AI agents, SEO or an AI-powered website.</p><div><Link href="/book-a-demo" className="brand-demo-button">Book a Demo <Arrow /></Link><Link href="/contact" className="brand-secondary-button light-button">Contact DOFACLE <Arrow /></Link></div></section>
+    <section className="brand-final-cta"><span className="brand-eyebrow light">LET’S EXPLORE WHAT’S POSSIBLE</span><h2>Make the next step<br /><em>clear.</em></h2><p>Start a conversation about AI agents, SEO, AI-powered websites or business process automation.</p><div><Link href="/book-a-demo" className="brand-demo-button">Book a Demo <Arrow /></Link><Link href="/contact" className="brand-secondary-button light-button">Contact DOFACLE <Arrow /></Link></div></section>
   </main>;
 }
 
