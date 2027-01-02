@@ -74,14 +74,14 @@ const pageData: Record<Exclude<PageKey, "home" | "contact" | "demo">, { eyebrow:
     ],
   },
   products: {
-    eyebrow: "Products / A growing portfolio",
-    title: "Purpose-built products. Clear outcomes.",
-    description: "A place for DOFACLE products and digital tools designed to make intelligent work more accessible.",
-    lead: "Our product portfolio is evolving. The concepts below are editable placeholders until product names, features and availability are confirmed.",
+    eyebrow: "Products / Built around useful outcomes",
+    title: "Purpose-built ideas. Thoughtful engineering.",
+    description: "DOFACLE explores digital products that make intelligent work more accessible and everyday tasks easier to complete.",
+    lead: "A useful product begins with a clear problem, a considered experience and dependable engineering. Product announcements will be made when an offering is ready to be explained accurately.",
     cards: [
-      { tag: "PRODUCT 01 / EDITABLE PLACEHOLDER", title: "Product name to be announced", body: "Add the confirmed product value proposition and audience here.", points: ["Capability one — placeholder", "Capability two — placeholder", "Capability three — placeholder"] },
-      { tag: "PRODUCT 02 / EDITABLE PLACEHOLDER", title: "Product name to be announced", body: "Add a concise description of the problem this product solves.", points: ["Capability one — placeholder", "Capability two — placeholder", "Capability three — placeholder"] },
-      { tag: "PRODUCT 03 / EDITABLE PLACEHOLDER", title: "Product name to be announced", body: "Add product positioning, intended users and expected value.", points: ["Capability one — placeholder", "Capability two — placeholder", "Capability three — placeholder"] },
+      { tag: "PRODUCT PRINCIPLE 01", title: "Useful by design", body: "Start with a real user need and make the value understandable from the first interaction.", points: ["Clear purpose", "Simple user journeys", "Accessible experiences"] },
+      { tag: "PRODUCT PRINCIPLE 02", title: "Connected by default", body: "Bring information, tools and workflows together where that connection creates practical value.", points: ["Thoughtful integrations", "Consistent information", "Useful automation"] },
+      { tag: "PRODUCT PRINCIPLE 03", title: "Trustworthy in practice", body: "Build with reliability, privacy, security and human oversight as part of the product experience.", points: ["Clear system boundaries", "Responsible data handling", "Dependable operation"] },
     ],
   },
   solutions: {
@@ -93,7 +93,7 @@ const pageData: Record<Exclude<PageKey, "home" | "contact" | "demo">, { eyebrow:
       { tag: "SOLUTION 01", title: "Customer engagement", body: "Help customers get timely answers and a more consistent experience through AI-powered conversations." },
       { tag: "SOLUTION 02", title: "Search visibility", body: "Make your business easier to discover with thoughtful SEO and search-focused content structure." },
       { tag: "SOLUTION 03", title: "Digital presence", body: "Create a modern, high-performing website that communicates value and supports conversion." },
-      { tag: "SOLUTION 04 / PLACEHOLDER", title: "A solution shaped around you", body: "Describe a custom solution here once its scope and capabilities are confirmed." },
+      { tag: "SOLUTION 04", title: "Connected operations", body: "Bring business information and repeatable processes into clearer, more manageable workflows." },
     ],
   },
   services: {
@@ -108,23 +108,26 @@ const pageData: Record<Exclude<PageKey, "home" | "contact" | "demo">, { eyebrow:
     ],
   },
   innovation: {
-    eyebrow: "Innovation & Research / Explore what is next",
+    eyebrow: "Innovation & Research / Practical exploration",
     title: "Curiosity, translated into useful progress.",
     description: "We explore emerging ideas with a practical question: how can this make an experience or workflow meaningfully better?",
-    lead: "Innovation is not novelty for its own sake. It is a disciplined process of learning, testing and turning promising ideas into useful experiences.",
+    lead: "Innovation is not novelty for its own sake. It is a disciplined way to evaluate ideas, understand limitations and turn promising approaches into useful experiences.",
     cards: [
-      { tag: "RESEARCH THEME 01 / PLACEHOLDER", title: "Agentic experiences", body: "Add confirmed research focus, experiments and learnings here." },
-      { tag: "RESEARCH THEME 02 / PLACEHOLDER", title: "Search and discovery", body: "Add confirmed research focus, experiments and learnings here." },
-      { tag: "RESEARCH THEME 03 / PLACEHOLDER", title: "Human-centred AI", body: "Add confirmed research focus, experiments and learnings here." },
-      { tag: "PUBLICATIONS / PLACEHOLDER", title: "Ideas worth sharing", body: "Publication titles, authors and dates will be added when confirmed." },
+      { tag: "EXPLORATION AREA 01", title: "Agentic experiences", body: "Explore how task-focused agents can support people and workflows while keeping permissions and human decisions clear." },
+      { tag: "EXPLORATION AREA 02", title: "Search and discovery", body: "Study how people find information and how useful content, structure and technology can make discovery easier." },
+      { tag: "EXPLORATION AREA 03", title: "Human-centred AI", body: "Keep usability, transparency, privacy and appropriate human oversight central to intelligent experiences." },
     ],
   },
   projects: {
-    eyebrow: "Projects / Selected work",
+    eyebrow: "Projects / Demonstrations",
     title: "Ideas made tangible.",
-    description: "A showcase for thoughtful digital work, intelligent experiences and measurable progress.",
-    lead: "Project stories will be published here as work is approved for public sharing. The cards below are placeholders, not client claims or completed case studies.",
-    cards: Array.from({ length: 6 }, (_, i) => ({ tag: `PROJECT 0${i + 1} / EDITABLE PLACEHOLDER`, title: "Project title to be added", body: "Add an approved project summary, the challenge, the approach and verified outcomes here." })),
+    description: "Explore illustrative concepts that show how thoughtful design and connected technology can improve everyday work.",
+    lead: "These demonstrations are concept work created to explain our approach. They are not presented as client engagements, production deployments or measured customer outcomes.",
+    cards: [
+      { tag: "CONCEPT 01 / CONNECTED WORKFLOW", title: "A clearer enquiry journey", body: "An illustrative flow for capturing requests, assigning ownership and making follow-up steps easier to understand." },
+      { tag: "CONCEPT 02 / DIGITAL EXPERIENCE", title: "A more useful website", body: "A concept for bringing clear messaging, accessible navigation and focused actions into one coherent experience." },
+      { tag: "CONCEPT 03 / OPERATIONAL SYSTEM", title: "Information into insight", body: "An illustrative view of how connected information can help a team understand status and decide what needs attention." },
+    ],
   },
 };
 
