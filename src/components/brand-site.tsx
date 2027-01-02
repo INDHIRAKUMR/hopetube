@@ -187,10 +187,10 @@ export function BrandHeader() {
       <Link href="/services" aria-current={active("/services") ? "page" : undefined}><span aria-hidden="true">◇</span><small>Services</small></Link>
       <Link href="/solutions" aria-current={active("/solutions") ? "page" : undefined}><span aria-hidden="true">◎</span><small>Solutions</small></Link>
       <Link href="/projects" aria-current={active("/projects") ? "page" : undefined}><span aria-hidden="true">▤</span><small>Projects</small></Link>
-      <button type="button" aria-expanded={open} aria-label={open ? "Hide more navigation links" : "Show more navigation links"} onClick={() => setOpen(v => !v)}><span aria-hidden="true">•••</span><small>More</small></button>
+      <button type="button" aria-expanded={open} aria-controls="brand-mobile-more-panel" aria-label={open ? "Hide more navigation links" : "Show more navigation links"} onClick={() => setOpen(v => !v)}><span aria-hidden="true">•••</span><small>More</small></button>
     </nav>
     {open && <div className="brand-mobile-backdrop" onClick={() => setOpen(false)}>
-      <div className="brand-mobile-panel" onClick={event => event.stopPropagation()}>
+      <div id="brand-mobile-more-panel" className="brand-mobile-panel" onClick={event => event.stopPropagation()}>
         <p className="brand-mobile-kicker">EXPLORE DOFACLE</p>
         {nav.map((item, index) => <Link key={item.key} href={item.href} style={{ animationDelay: (index * 35) + "ms" }} className={active(item.href) ? "is-current" : ""} aria-current={active(item.href) ? "page" : undefined}><span>{String(index + 1).padStart(2, "0")}</span>{item.label}<Arrow /></Link>)}
       </div>
@@ -279,7 +279,7 @@ function LeadForm({ kind }: { kind: "contact" | "demo" }) {
         </div>
         <div className="brand-hero-trust"><span>BUILT AROUND REAL BUSINESS NEEDS</span><span>AI · DIGITAL · ENGINEERING</span></div>
       </div>
-      <div className="brand-hero-visual" aria-label="Three connected DOFACLE capabilities">
+      <div className="brand-hero-visual" role="img" aria-label="Three connected DOFACLE capabilities">
         <div className="brand-visual-orbit orbit-one" />
         <div className="brand-visual-orbit orbit-two" />
         <div className="brand-visual-core"><span>D</span><small>INTELLIGENCE<br />IN MOTION</small></div>
