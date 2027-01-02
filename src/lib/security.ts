@@ -12,13 +12,13 @@ export function hashRateLimitKey(value: string) {
   return createHmac("sha256", secret).update(value).digest("hex");
 }
 
-export function requestAddressKey(request: NextRequest) {
+export function requestAddressKey(request: NextRequest, environment = process.env.NODE_ENV) {
   // Cloudflare overwrites CF-Connecting-IP at its edge. The x-real-ip fallback
   // supports trusted local reverse proxies; never use arbitrary X-Forwarded-For.
   const cloudflareAddress = request.headers.get("cf-connecting-ip")?.trim();
   // In production, only trust Cloudflare's edge-controlled header. x-real-ip
   // is accepted only in local development behind a deliberately trusted proxy.
-  const trustedProxyAddress = process.env.NODE_ENV !== "production"
+  const trustedProxyAddress = environment !== "production"
     ? request.headers.get("x-real-ip")?.trim()
     : undefined;
   const address = cloudflareAddress || trustedProxyAddress;
