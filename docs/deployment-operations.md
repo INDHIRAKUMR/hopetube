@@ -22,7 +22,7 @@ Do not add a load balancer or multiple application replicas until traffic and av
 - `DATABASE_SSL`: local direct-connection option; Hyperdrive manages its upstream connection.
 - `RATE_LIMIT_SECRET`: at least 32 cryptographically random characters; used to HMAC rate-limit identifiers, not to sign admin sessions. Rotating it resets existing rate-limit buckets.
 - `SITE_URL`: exact public origin (scheme + host, no trailing slash).
-- Trusted reverse proxy must overwrite `x-real-ip` for rate limiting. The application intentionally ignores `x-forwarded-for` and `cf-connecting-ip`; do not expose the origin directly to untrusted clients or allow them to supply this header.
+- On Cloudflare Workers, rate limiting uses Cloudflare's edge-provided `cf-connecting-ip`; the app ignores `x-forwarded-for` and `x-real-ip` in production. For local non-production runs only, `x-real-ip` may be used behind a trusted local reverse proxy. Do not expose a self-hosted origin directly to untrusted clients or allow clients to supply proxy identity headers.
 
 Never put production secrets in Git, Docker images, build args, screenshots, or CI output.
 
