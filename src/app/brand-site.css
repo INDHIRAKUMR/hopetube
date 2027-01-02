@@ -88,3 +88,12 @@ h1,h2,h3,h4{font-family:Sora,Inter,sans-serif;letter-spacing:-.065em}p{line-heig
 .brand-client-placeholders span{display:grid;place-items:center;min-height:76px;padding:10px;border:1px dashed rgba(90,96,165,.25);border-radius:13px;background:rgba(255,255,255,.32);color:#9092aa;font-size:.52rem;font-weight:800;letter-spacing:.1em;text-align:center}
 @media(max-width:700px){.brand-case-panel{grid-template-columns:1fr}.brand-client-placeholders span{min-height:58px;font-size:.45rem}}
 @media(prefers-reduced-motion:reduce){.brand-reveal{opacity:1;transform:none;filter:none;transition:none}}
+
+
+.brand-tech-tabs{margin-top:34px;padding:24px;border:1px solid rgba(255,255,255,.9);border-radius:23px;background:rgba(255,255,255,.48);box-shadow:var(--brand-shadow);backdrop-filter:blur(18px)}
+.brand-tech-tabs [role=tablist]{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:18px;border-bottom:1px solid rgba(73,79,150,.13)}
+.brand-tech-tabs [role=tab]{min-height:40px;padding:0 17px;border:1px solid transparent;border-radius:999px;background:transparent;color:#6d6f89;font-size:.77rem;font-weight:700;cursor:pointer}
+.brand-tech-tabs [role=tab].is-active{border-color:rgba(36,56,216,.15);background:#e9ebff;color:#293bc5}
+.brand-tech-tabs [role=tabpanel]{padding:24px 5px 5px}
+.brand-tech-tabs [role=tabpanel] p{max-width:850px;margin:13px 0 0;color:#62657e;font-size:1rem;line-height:1.85}
+@media(max-width:600px){.brand-tech-tabs{padding:16px}.brand-tech-tabs [role=tablist]{gap:5px}.brand-tech-tabs [role=tab]{padding-inline:11px;font-size:.68rem}.brand-tech-tabs [role=tabpanel] p{font-size:.86rem}}
