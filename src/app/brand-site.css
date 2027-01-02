@@ -499,6 +499,7 @@ body:before,body:after{display:none!important;animation:none!important}
     backdrop-filter:blur(26px) saturate(170%);transform:translateX(-50%);
   }
   .brand-mobile-dock>a,.brand-mobile-dock>button{
+    cursor:pointer;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
     min-width:0;min-height:54px;padding:5px 2px;border:0;border-radius:14px;
     color:#68738c;background:transparent;font:inherit;text-decoration:none;
