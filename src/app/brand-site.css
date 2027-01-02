@@ -118,3 +118,12 @@ h1,h2,h3,h4{font-family:Sora,Inter,sans-serif;letter-spacing:-.065em}p{line-heig
 @media(prefers-reduced-motion:reduce){.brand-statement-word{color:#343651;transition:none}}
 
 /* Responsive DOFACLE brand-site finish: QA checkpoint */
+
+
+.brand-word-mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.05em}
+.brand-word{display:inline-block;opacity:0;transform:translateY(110%);filter:blur(7px);animation:brand-word-in .8s cubic-bezier(.18,.72,.2,1) forwards}
+@keyframes brand-word-in{to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.brand-glass-card.is-visible:after{animation:brand-card-shine 1.15s .2s ease both}
+@keyframes brand-card-shine{from{left:-120%}to{left:140%}}
+.brand-service-row:hover>.brand-arrow{transform:rotate(45deg)}
+@media(prefers-reduced-motion:reduce){.brand-word{opacity:1;transform:none;filter:none;animation:none}}
